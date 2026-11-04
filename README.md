@@ -2,8 +2,8 @@
 
 **Every place has a voice.**
 
-Live map: https://told-here.vercel.app
-Demo video: VIDEO_LINK
+Live map: https://toldhere.co.uk
+Demo video: https://youtu.be/-ZlaLJkM5cY
 
 ![G. T. Hawkins on the map in 3D, with the first shared memory on its card](map/img/og-told-here.jpg)
 
@@ -76,7 +76,7 @@ All of it is in one file, `web/lib/ask.js`. The live site (`web/api/ask.js`) and
    built by `web/scripts/build-search-pack.mjs`): the factory cards, trade buildings, confirmed Historic England and
    HER facts, archive facts and facts about the town's trade written in our own words
    (`sources/ask/archive-passages.json`, `sources/ask/town-passages.json`). The live site publishes the pack at
-   https://told-here.vercel.app/data/search-pack.json.
+   https://toldhere.co.uk/data/search-pack.json.
    Ask also searches the memories people approved for the map: their own lines about the place, word for word. These
    sit in a separate, git-ignored file (`web/lib/memory-pack.json`), rebuilt before every deploy, so this public repo
    never holds anyone's words, and a memory taken down leaves Ask too.
