@@ -1,0 +1,105 @@
+{
+  "building": "trickers",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 29.7,
+  "usage": {
+    "completion_tokens": 7760,
+    "prompt_tokens": 3826,
+    "total_tokens": 11586,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 5395,
+      "audio_tokens": 0,
+      "reasoning_tokens": 6699,
+      "rejected_prediction_tokens": 11195,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "trickers-model-v1-three-quarter.png",
+    "trickers-model-v1-front.png",
+    "geograph-8417884.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "geograph-8417884.jpg",
+        "shows_this_building": true,
+        "side_shown": "main street front (south elevation), from the south-west in oblique view along St Michael's Road",
+        "useful_for": "clear view of the 4-bay dark glazed-brick factory block and the adjoining 2-storey house, showing roofline with railing, window subdivision, ground-floor openings and brick detailing"
+      }
+    ],
+    "best_front": {
+      "photo": "geograph-8417884.jpg",
+      "side": "main street front (south elevation)",
+      "why": "only reference that shows the front; it clearly shows the 4-bay glazed-brick block and the 2-storey house with roof, windows and ground-floor details for direct comparison"
+    },
+    "overall_match": "6",
+    "differences": [
+      {
+        "what": "Missing metal roof railing on 4-bay block",
+        "category": "roof",
+        "where": "top of the 4-bay dark glazed-brick factory block, immediately left of the two-storey house, centre-right of front",
+        "model_shows": "flat grey roof with plain parapet and no railing",
+        "photo_shows": "thin metal railing running around the entire flat roof edge",
+        "photo": "geograph-8417884.jpg",
+        "confidence": "high",
+        "fix": "Add a thin metal railing around the flat roof perimeter of the 4-bay block."
+      },
+      {
+        "what": "House first-floor bay window shown flat",
+        "category": "windows",
+        "where": "far right two-storey house, first floor, centre of its front",
+        "model_shows": "flat rectangular window flush with brick wall with white frame",
+        "photo_shows": "projecting canted bay window with white frames, multiple casements and transom, projecting from the wall",
+        "photo": "geograph-8417884.jpg",
+        "confidence": "high",
+        "fix": "Replace the flat first-floor window with a projecting canted bay window."
+      },
+      {
+        "what": "House ground-floor arched entrance missing",
+        "category": "other",
+        "where": "far right house, ground floor, right side (eastern end of front)",
+        "model_shows": "plain brown door flush with wall, no arch or stone surround",
+        "photo_shows": "recessed arched carriage entrance with stone voussoirs and imposts, plus separate doorway",
+        "photo": "geograph-8417884.jpg",
+        "confidence": "high",
+        "fix": "Model the arched carriage entrance with stone arch surround instead of a plain door."
+      },
+      {
+        "what": "Extra narrow recessed bay at junction",
+        "category": "bays",
+        "where": "junction between the 4-bay dark block and the middle range, centre-right of front, full height",
+        "model_shows": "narrow full-height recessed bay with brown interior set back from facade",
+        "photo_shows": "continuous flush brick facade with vertical pier and downpipe, no recess, regular window bays on both sides",
+        "photo": "geograph-8417884.jpg",
+        "confidence": "medium",
+        "fix": "Remove the recessed bay and make the facade flush with regular window bays."
+      },
+      {
+        "what": "Window glazing subdivision and frame colour wrong",
+        "category": "windows",
+        "where": "all factory windows, especially the 4-bay block, all three floors",
+        "model_shows": "white-framed windows with large panes in approx 3x4 grid and no transom",
+        "photo_shows": "dark-framed steel windows with many small panes in approx 3x6+ grid and horizontal transoms",
+        "photo": "geograph-8417884.jpg",
+        "confidence": "medium",
+        "fix": "Change window frames to dark colour and increase glazing bars to match the small-pane steel windows."
+      }
+    ],
+    "matches_well": [
+      "Three-storey height and flat-roof form of the factory ranges",
+      "Four-bay width and vertical pier rhythm of the dark glazed-brick block immediately left of the house",
+      "Two-storey house at far right in correct position with pitched slate roof",
+      "Overall brick colour contrast with darker 4-bay block versus lighter middle range",
+      "Large multi-pane window openings on all floors in broadly correct bays"
+    ],
+    "fix_first": "Replace the flat first-floor window on the far-right house with the projecting canted bay window and arched entrance and add the missing metal railing around the flat roof of the adjacent 4-bay block."
+  }
+}

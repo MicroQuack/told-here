@@ -1,0 +1,26 @@
+.env
+.venv/
+__pycache__/
+*.wav
+*.ogg
+out/
+node_modules/
+.vercel
+.env*.local
+private/
+film/assets/story/
+film/.hyperframes/
+**/.hyperframes/artifacts/
+editor/__pycache__/
+private/stories/*/editor-job.*
+map/films/
+map/data/published.json
+# Ask's memory pack: people's own words, rebuilt before every deploy, never in the public repo
+map/data/memory-pack.json
+web/lib/memory-pack.json
+tools/sam3d/*.log
+
+# backups (Steve backs up before every change; keep them local)
+*.bak
+*.bak-*
+map/sounds/bak-1nov-soften/

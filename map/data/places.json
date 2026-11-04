@@ -1,0 +1,621 @@
+{
+  "town": "Northampton",
+  "updated": "2026-10-29",
+  "places": [
+    {
+      "id": "hutton-baring-road",
+      "name": "Hutton's",
+      "kind": "shoe factory",
+      "address": "Vicarage Road, at the corner of Baring Road, St James, Northampton",
+      "lat": 52.24356,
+      "lon": -0.9163,
+      "precision": "street",
+      "precision_note": "The family remembers Hutton's on Baring Road, and records put it at the corner of Baring Road and Vicarage Road. The building was very likely St James' Works (1900). Only its front block still stands on Vicarage Road, with the stone 'St James Works AD 1900' (Street View April 2026; photographed 31 October 2026). Most of the works has gone; newer homes stand where it was. That it was Hutton's is not proved.",
+      "facts": [
+        {
+          "text": "Built in 1900 for A. E. Marlow as a large single-storey boot and shoe factory, and extended in 1916. Only the front block on Vicarage Road still stands, with its stone dated 1900.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN171327"
+        },
+        {
+          "text": "Northampton Carnival programmes for 1958 and 1960 list Hutton Welted Footwear on Vicarage Road.",
+          "kind": "reported",
+          "source": "http://www.carnivalarchive.org.uk/northamptonshire-archive?browse=CAP%2FNPT%2F24&item=CAP%2FNPT%2F24%2F1%2F5%2F3&uplink=1"
+        },
+        {
+          "text": "From 1966 to 1972 Hutton of Northampton was on the corner of Baring Road and Vicarage Road.",
+          "kind": "reported",
+          "source": "https://www.northamptonchron.co.uk/health/former-northampton-shoe-factory-worker-looks-for-answers-after-falling-ill-with-asbestos-cancer-5371919"
+        },
+        {
+          "text": "Hutton of Northampton won the Queen's Award to Industry for export in 1970.",
+          "kind": "record",
+          "source": "https://www.thegazette.co.uk/London/issue/45080/supplement/4286"
+        }
+      ],
+      "stories": [],
+      "short": "Hutton's, Baring Road",
+      "shown_by_model": true,
+      "facts_note": "1 Nov (Steve): plain style. Left out: the 'Not proven' line and the January 1979 Chronicle & Echo photo that still calls it A.E. Marlow's (NCEP/26/769). The model's own note in Sources still says the Hutton's link is very likely, not proved."
+    },
+    {
+      "id": "barker-earls-barton",
+      "name": "Barker's",
+      "kind": "shoe factory",
+      "address": "Station Road, Earls Barton (8 miles east of Northampton)",
+      "lat": 52.2613,
+      "lon": -0.7525,
+      "precision": "street",
+      "precision_note": "Barker's factories were on Station Road; which building is not known yet.",
+      "facts": [
+        {
+          "text": "Arthur Barker founded the firm in Earls Barton in 1880. In 1905 it moved to a factory on Station Road, and in 1945 it built a new one there for ladies' shoes.",
+          "kind": "reported",
+          "source": "https://us.barkershoes.com/pages/our-history"
+        }
+      ],
+      "stories": [],
+      "short": "Barker's, Earls Barton",
+      "outside_town": true
+    },
+    {
+      "id": "barratt-footshape-kingsthorpe-road",
+      "name": "Barratt's, Footshape Boot Works",
+      "kind": "shoe factory",
+      "address": "Kingsthorpe Road, Northampton (the site runs back towards Barrack Road)",
+      "lat": 52.25035,
+      "lon": -0.89783,
+      "precision": "building",
+      "photo": {
+        "src": "img/barratts-2024.jpg",
+        "caption": "Barratt's Footshape Boot Works, 2024",
+        "credit": "Bearas, CC BY 4.0, Wikimedia Commons",
+        "link": "https://commons.wikimedia.org/wiki/File:Barratt_Shoe_Factory_2024.jpg"
+      },
+      "facts": [
+        {
+          "text": "Built 1913 for W. Barratt & Co.'s mail-order 'Footshape' boots. Listed Grade II.",
+          "kind": "record",
+          "source": "https://historicengland.org.uk/listing/the-list/list-entry/1249269"
+        },
+        {
+          "text": "In the early 1960s, 200 to 300 people worked in its closing room.",
+          "kind": "reported",
+          "source": "https://www.northantslive.news/news/northamptonshire-news/northampton-shoe-factory-used-kit-8359478"
+        },
+        {
+          "text": "Stylo bought W. Barratt & Co. in 1964 and moved out of the factory in 1968.",
+          "kind": "record",
+          "source": "https://nro-apw.adlibhosting.com/",
+          "also": "https://www.gracesguide.co.uk/W._Barratt_and_Co"
+        }
+      ],
+      "stories": [],
+      "short": "Barratt's, Kingsthorpe Road",
+      "then_now": {
+        "confirmed": false,
+        "note": "Slot for the then-and-now slider. Shown only when confirmed is true and both photos have a recorded licence that allows public display. Waiting for an old photo (Steve's photo trip 30 Oct, archive visit 3 Nov, cloud round 20).",
+        "then": null,
+        "now": {
+          "src": "img/barratts-2024.jpg",
+          "year": "2024",
+          "caption": "Barratt's Footshape Boot Works, 2024",
+          "credit": "Bearas, Wikimedia Commons",
+          "link": "https://commons.wikimedia.org/wiki/File:Barratt_Shoe_Factory_2024.jpg",
+          "licence": "CC BY 4.0"
+        }
+      },
+      "facts_note": "1 Nov (Steve): no 'one source says, another says'. The closing date is left out because sources disagree (archive ZB1064: about 1979; heritageofindustry.co.uk: about 1998).",
+      "firms": [
+        {
+          "name": "W. Barratt & Co. (mail-order 'Footshape' boots)",
+          "years": "built for them in 1913",
+          "source": "https://historicengland.org.uk/listing/the-list/list-entry/1249269"
+        },
+        {
+          "name": "Stylo",
+          "years": "bought W. Barratt & Co. in 1964; moved out in 1968",
+          "source": "https://nro-apw.adlibhosting.com/"
+        }
+      ],
+      "photos": [
+        {
+          "src": "img/barratts-front-1nov-v3.jpg",
+          "thumb": "img/thumbs/barratts-front-1nov-v3.jpg",
+          "caption": "Barratt's Footshape Boot Works, straight on",
+          "date": "31 October 2026",
+          "credit": "Steve Hodges"
+        },
+        {
+          "src": "img/barratts-magerius.jpg",
+          "thumb": "img/thumbs/barratts-magerius.jpg",
+          "caption": "Barratt's factory, Kingsthorpe Road",
+          "credit": "Magerius",
+          "licence": "CC BY-SA 3.0",
+          "licence_link": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "link": "https://commons.wikimedia.org/wiki/File:Barratts_factory,_Northampton.jpg"
+        }
+      ]
+    },
+    {
+      "id": "churchs-st-james-road",
+      "name": "Church's, St James",
+      "kind": "shoe factory",
+      "address": "St James Road, St James' End, Northampton",
+      "lat": 52.23728,
+      "lon": -0.91345,
+      "precision": "building",
+      "photo": {
+        "src": "img/churchs-2011.jpg",
+        "caption": "Church's shoe factory, St James, 2011",
+        "credit": "Oast House Archive, CC BY-SA 2.0, Geograph / Wikimedia Commons",
+        "link": "https://commons.wikimedia.org/wiki/File:Church's_shoe_factory_-_geograph.org.uk_-_2487875.jpg"
+      },
+      "facts": [
+        {
+          "text": "Built in the late 1890s as Padmore & Barnes' Moccasin Works. The 1905 front, by Mosley & Anderson, carries the firm's carved heads.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN172440"
+        },
+        {
+          "text": "Church's took it over in 1956-57.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN172440"
+        },
+        {
+          "text": "The Queen and the Duke of Edinburgh visited Church's here on 9 July 1965, on a tour of Northamptonshire.",
+          "kind": "reported",
+          "source": "https://www.satra.com/bulletin/article.php?id=2951"
+        },
+        {
+          "text": "Church's won a Queen's Award in 1984.",
+          "kind": "record",
+          "source": "https://www.thegazette.co.uk/London/issue/49713"
+        }
+      ],
+      "stories": [],
+      "short": "Church's, St James",
+      "firms": [
+        {
+          "name": "Padmore & Barnes (the Moccasin Works)",
+          "years": "from the late 1890s",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN172440"
+        },
+        {
+          "name": "Church & Co.",
+          "years": "from 1956-57",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN172440"
+        }
+      ],
+      "firms_today": {
+        "text": "Church's still makes shoes here.",
+        "source": "https://her.northamptonshire.gov.uk/Monument/MNN172440"
+      },
+      "photos": [
+        {
+          "src": "img/churchs-offices-steve-2026.jpg",
+          "thumb": "img/thumbs/churchs-offices-steve-2026.jpg",
+          "caption": "The office block and tower",
+          "date": "31 October 2026",
+          "credit": "Steve Hodges"
+        },
+        {
+          "src": "img/churchs-chimney-steve-2026.jpg",
+          "thumb": "img/thumbs/churchs-chimney-steve-2026.jpg",
+          "caption": "The chimney and the Church's lantern",
+          "date": "31 October 2026",
+          "credit": "Steve Hodges"
+        },
+        {
+          "src": "img/churchs-long-range-steve-2026.jpg",
+          "thumb": "img/thumbs/churchs-long-range-steve-2026.jpg",
+          "caption": "The long factory range",
+          "date": "31 October 2026",
+          "credit": "Steve Hodges"
+        }
+      ]
+    },
+    {
+      "id": "true-form-stimpson-avenue",
+      "name": "True-Form",
+      "kind": "shoe factory",
+      "address": "Stimpson Avenue, Northampton",
+      "lat": 52.24602,
+      "lon": -0.87677,
+      "precision": "building",
+      "facts": [
+        {
+          "text": "The True-Form factory ran here from 1903 to 1967.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN172423"
+        }
+      ],
+      "stories": [
+        {
+          "id": "first-job",
+          "title": "A first job, 1964",
+          "status": "invited",
+          "summary": "A school leaver who started here three years before it closed."
+        }
+      ],
+      "short": "True-Form, Stimpson Avenue",
+      "firms": [
+        {
+          "name": "J. Sears & Co. (True-Form Boot Co.)",
+          "years": "1903-1967",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN172423"
+        }
+      ],
+      "firms_today": {
+        "text": "Flats. The Stimpson Avenue block was converted in about 1995.",
+        "source": "https://her.northamptonshire.gov.uk/Monument/MNN172422"
+      },
+      "photos": [
+        {
+          "src": "img/true-form-sears-house-allen-2026.jpg",
+          "thumb": "img/thumbs/true-form-sears-house-allen-2026.jpg",
+          "caption": "Sears House, part of the former True-Form factory",
+          "credit": "Chris Allen",
+          "licence": "CC BY-SA 2.0",
+          "licence_link": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "link": "https://www.geograph.org.uk/photo/8418813",
+          "date": "18 September 2026"
+        }
+      ]
+    },
+    {
+      "id": "hollis-silver-street",
+      "name": "Hollis' factory",
+      "short": "Hollis'",
+      "kind": "shoe factory",
+      "address": "Silver Street, Northampton town centre",
+      "lat": 52.23885,
+      "lon": -0.89875,
+      "precision": "street",
+      "precision_note": "James Ward names Hollis' factory in Silver Street in the 1850s and 1860s. The exact building is not known.",
+      "facts": [],
+      "stories": [
+        {
+          "id": "ward-stabbing-boy",
+          "status": "example",
+          "title": "Starting work as a stabbing boy, 1855",
+          "quote": "My earliest recollection is of the year 1855, when I began work as a stabbing boy.",
+          "who": "James Ward (1847-1925), writing in 1920 about starting work aged about eight",
+          "summary": "As a boy he stitched by hand, making holes with an awl and feeling for them with his other hand.",
+          "source": {
+            "name": "Trade Memories: The Boot Industry 60 years ago (Miscellanea Edintone)",
+            "link": "https://edintone.com/boot-industry/",
+            "credit": "James Ward, Northampton Daily Echo, 1920. Transcribed by Graham Ward, Miscellanea Edintone",
+            "licence": "Ward's words are out of copyright (he died in 1925)"
+          }
+        },
+        {
+          "id": "ward-closing-hollis",
+          "status": "example",
+          "title": "Sent out with work for closing",
+          "quote": "Among other factories to which I was sent for closing was Hollis' in Silver Street",
+          "who": "James Ward, remembering the 1850s and 60s",
+          "summary": "As a boy he was sent round Northampton's factories with uppers to be closed.",
+          "source": {
+            "name": "Trade Memories: The Boot Industry 60 years ago (Miscellanea Edintone)",
+            "link": "https://edintone.com/boot-industry/",
+            "credit": "James Ward, Northampton Daily Echo, 1920. Transcribed by Graham Ward, Miscellanea Edintone",
+            "licence": "Ward's words are out of copyright (he died in 1925)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "speedwell-works-oliver-street",
+      "name": "Speedwell Works (now Westminster Works)",
+      "short": "Speedwell Works",
+      "kind": "shoe factory",
+      "address": "Oliver Street, Kingsthorpe Hollow, Northampton",
+      "lat": 52.2517,
+      "lon": -0.8801,
+      "precision": "building",
+      "facts": [
+        {
+          "text": "Built in the late 1800s as a boot and shoe factory. Listed Grade II in 2004.",
+          "kind": "record",
+          "source": "https://britishlistedbuildings.co.uk/101391019-speedwell-works-j-l-and-co-ltd-northampton"
+        },
+        {
+          "text": "Inside, the clicking, making and finishing rooms and the last stores still keep their old layout.",
+          "kind": "record",
+          "source": "https://britishlistedbuildings.co.uk/101391019-speedwell-works-j-l-and-co-ltd-northampton"
+        },
+        {
+          "text": "Today it is Westminster Works, where John Lobb makes its ready-to-wear shoes.",
+          "kind": "record",
+          "source": "https://www.geograph.org.uk/photo/5546451"
+        }
+      ],
+      "stories": [],
+      "facts_note": "1 Nov (Steve): plain style. Left out: the build date (listing: about 1895; county record: about 1880) and 'Edward Green is said to have worked here until the early 1990s' (a forum post).",
+      "firms": [
+        {
+          "name": "Singlehurst & Gulliver",
+          "years": "the first firm here",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN135065"
+        },
+        {
+          "name": "Edward Green",
+          "years": "from 1929",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN135065"
+        },
+        {
+          "name": "John Lobb",
+          "years": "since 1993",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN135065"
+        }
+      ],
+      "firms_today": {
+        "text": "Westminster Works, where John Lobb makes its ready-to-wear shoes.",
+        "source": "https://www.geograph.org.uk/photo/5546451"
+      },
+      "photos": [
+        {
+          "src": "img/speedwell-sutton-2017.jpg",
+          "thumb": "img/thumbs/speedwell-sutton-2017.jpg",
+          "caption": "John Lobb's Westminster Works, the former Speedwell Works",
+          "credit": "John Sutton",
+          "licence": "CC BY-SA 2.0",
+          "licence_link": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "link": "https://www.geograph.org.uk/photo/5546451",
+          "date": "21 September 2017"
+        }
+      ]
+    },
+    {
+      "id": "vulcan-works-guildhall-road",
+      "name": "Vulcan Works",
+      "short": "Vulcan Works",
+      "kind": "shoe machinery works",
+      "address": "34-38 Guildhall Road, Northampton",
+      "lat": 52.2358,
+      "lon": -0.8948,
+      "precision": "building",
+      "facts": [
+        {
+          "text": "Built in the 1870s for Henry Mobbs, who made boot and shoe machinery. From the late 1890s Phipps & Co. made laces, eyelets and other shoe parts here, and had the whole site by 1937.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN134961"
+        },
+        {
+          "text": "Of the county's 14 boot-and-shoe machinery works, this is the best that survives. Listed Grade II.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN134961"
+        },
+        {
+          "text": "It reopened in February 2023 as a home for creative and digital businesses.",
+          "kind": "record",
+          "source": "https://www.westnorthants.gov.uk/news/vulcan-works-opens-northampton"
+        }
+      ],
+      "stories": [],
+      "plan": {
+        "src": "img/vulcan-guildhall-road-1899-plan.jpg",
+        "year": "1899",
+        "sheet": "7",
+        "caption": "Goad's fire-insurance plan, April 1899 (sheet 7): the works between Nos. 32 and 40 Guildhall Road, labelled \"Phipps & Son, Leather Whse.\", with two parts marked vacant in April 1899",
+        "credit": "Charles E. Goad, 1899, British Library, via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1899);_sheet_7_(BL_148672).tiff"
+      },
+      "firms": [
+        {
+          "name": "Henry Mobbs, engineers (boot and shoe machinery)",
+          "years": "built for them about 1875; until the later 1890s",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN134961"
+        },
+        {
+          "name": "Sphincter Grip Armoured Hose Company",
+          "years": "bought the main factory in 1891",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN134961"
+        },
+        {
+          "name": "Phipps & Co., shoe mercers",
+          "years": "from the later 1890s; the whole site by 1937; still here in 1961",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN134961"
+        }
+      ],
+      "firms_today": {
+        "text": "A home for creative and digital businesses, opened in February 2023.",
+        "source": "https://www.westnorthants.gov.uk/news/vulcan-works-opens-northampton"
+      },
+      "photos": [
+        {
+          "src": "img/vulcan-allen-2026.jpg",
+          "thumb": "img/thumbs/vulcan-allen-2026.jpg",
+          "caption": "Vulcan Works",
+          "credit": "Chris Allen",
+          "licence": "CC BY-SA 2.0",
+          "licence_link": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "link": "https://www.geograph.org.uk/photo/8418615",
+          "date": "18 September 2026"
+        }
+      ]
+    },
+    {
+      "id": "miller-last-works-bunting-road",
+      "name": "Miller Last Works",
+      "short": "Miller Last Works",
+      "kind": "last works",
+      "address": "Arthur Street and Bunting Road, Northampton",
+      "lat": 52.2523,
+      "lon": -0.8957,
+      "precision": "building",
+      "facts": [
+        {
+          "text": "Built in 1896 by Oliver Ammi Miller of Brockton, Massachusetts, to make lasts: the foot-shaped blocks a shoe is made on. In 1902 he sold most of the firm to British United Shoe Machinery.",
+          "kind": "record",
+          "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+        },
+        {
+          "text": "Extended in 1903 and 1923. A water tower of 1903 fed the sprinklers. Lasts were made here until the late 1960s.",
+          "kind": "record",
+          "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+        },
+        {
+          "text": "It is the only last works in the county that survives almost complete. Listed Grade II in 2004.",
+          "kind": "record",
+          "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+        }
+      ],
+      "stories": [],
+      "firms": [
+        {
+          "name": "O. A. Miller, last makers",
+          "years": "1896-1902",
+          "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+        },
+        {
+          "name": "British United Shoe Machinery Co.",
+          "years": "from 1902; lasts made here until the late 1960s",
+          "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+        },
+        {
+          "name": "Rushton Ablett Ltd and Park Lane Windows",
+          "years": "here when it was listed in 2004",
+          "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+        }
+      ]
+    },
+    {
+      "id": "crown-86-bunting-road",
+      "name": "Crown Northampton, 86 Bunting Road",
+      "short": "Crown",
+      "kind": "shoe factory",
+      "address": "86 Bunting Road, Kingsthorpe, Northampton",
+      "lat": 52.2515694,
+      "lon": -0.8959,
+      "precision": "approximate",
+      "precision_note": "Pin on the unit at 86 Bunting Road, placed from aerial photos. Which part of the building Crown uses is not known.",
+      "facts": [
+        {
+          "text": "Crown is a family firm that began in London in 1908. Chris Woodford, the founder's great-great-grandson, runs it today.",
+          "kind": "record",
+          "source": "https://crownnorthampton.com/pages/our-story"
+        },
+        {
+          "text": "Its shoes are made here by Chancery Footwear, a company set up in 1984.",
+          "kind": "record",
+          "source": "https://find-and-update.company-information.service.gov.uk/company/01803215"
+        },
+        {
+          "text": "Crown Northampton Ltd, set up in 2016 to make footwear, is registered at Unit 86 Bunting Road.",
+          "kind": "record",
+          "source": "https://find-and-update.company-information.service.gov.uk/company/10467697"
+        }
+      ],
+      "model_coming": true,
+      "stories": []
+    },
+    {
+      "id": "express-boot-factory-bunting-road",
+      "name": "Express Boot Factory (George Webb & Sons, Mentone Works)",
+      "short": "Express Boot Factory",
+      "kind": "shoe factory",
+      "address": "Bunting Road, Kingsthorpe Hollow, Northampton",
+      "lat": 52.2527,
+      "lon": -0.895,
+      "precision": "approximate",
+      "precision_note": "Approximate pin, worked out from the county's grid reference.",
+      "facts": [
+        {
+          "text": "Built in 1896-97 to designs by Mosley & Anderson. From 1927 George Webb & Sons made men's shoes here as Mentone Works. It closed in 1982.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN136808"
+        },
+        {
+          "text": "The front has Dutch gables, Anderson's rose patterns and a stone crest on the middle gable. Behind the kept front it is now apartments.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN136808"
+        },
+        {
+          "text": "The front was added to the local list in 2024.",
+          "kind": "record",
+          "source": "https://her.northamptonshire.gov.uk/Designation/DNN20982"
+        }
+      ],
+      "stories": [],
+      "firms": [
+        {
+          "name": "George Swan",
+          "years": "recorded in 1907",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN136808"
+        },
+        {
+          "name": "George Webb & Sons (Mentone Works)",
+          "years": "1927 to the 1960s",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN136808"
+        },
+        {
+          "name": "Ward-White footwear group",
+          "years": "1960s to 1982",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN136808"
+        }
+      ],
+      "firms_today": {
+        "text": "Flats behind the kept front, converted in 1999.",
+        "source": "https://her.northamptonshire.gov.uk/Monument/MNN136808"
+      }
+    },
+    {
+      "id": "globe-leather-works-dunster-street",
+      "name": "Former Globe Leather Works",
+      "short": "Globe Leather Works",
+      "kind": "leather works",
+      "address": "4-6 Dunster Street, Northampton",
+      "lat": 52.2413,
+      "lon": -0.8903,
+      "precision": "building",
+      "facts": [
+        {
+          "text": "Built in the late 1880s. Until the 1950s James Collier & Co. made leather here, dressing hides with oils and finishing fancy leathers.",
+          "kind": "record",
+          "source": "https://britishlistedbuildings.co.uk/101390678-former-globe-leather-works-northampton"
+        },
+        {
+          "text": "Its gables are in the London 'Pont Street Dutch' style. Hides were dried on the upper floors. Listed Grade II in 2003.",
+          "kind": "record",
+          "source": "https://britishlistedbuildings.co.uk/101390678-former-globe-leather-works-northampton"
+        }
+      ],
+      "stories": [],
+      "plan": {
+        "src": "img/overstone-dunster-1899-plan.jpg",
+        "year": "1899",
+        "sheet": "13",
+        "caption": "Goad's fire-insurance plan, April 1899 (sheet 13): Globe Leather Works on Dunster Street, marked as a factory with drying floors above, next to Hornby & West's and Hawkins' (\"Waukerz\") boot factories",
+        "credit": "Charles E. Goad, 1899, British Library, via Wikimedia Commons, public domain",
+        "link": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1899);_sheet_13_(BL_148681).tiff"
+      },
+      "firms": [
+        {
+          "name": "James Collier & Co., curriers and fancy-leather merchants",
+          "years": "late 1880s to the 1950s",
+          "source": "https://britishlistedbuildings.co.uk/101390678-former-globe-leather-works-northampton"
+        },
+        {
+          "name": "EMF, electrical suppliers",
+          "years": "from the 1960s",
+          "source": "https://her.northamptonshire.gov.uk/Monument/MNN134824"
+        }
+      ],
+      "photos": [
+        {
+          "src": "img/globe-allen-2026.jpg",
+          "thumb": "img/thumbs/globe-allen-2026.jpg",
+          "caption": "The former Globe Leather Works, Dunster Street",
+          "credit": "Chris Allen",
+          "licence": "CC BY-SA 2.0",
+          "licence_link": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "link": "https://www.geograph.org.uk/photo/8417663",
+          "date": "18 September 2026"
+        }
+      ]
+    }
+  ],
+  "pictures": {}
+}

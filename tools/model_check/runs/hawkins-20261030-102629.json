@@ -1,0 +1,104 @@
+{
+  "building": "hawkins",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 32.8,
+  "usage": {
+    "completion_tokens": 6787,
+    "prompt_tokens": 3844,
+    "total_tokens": 10631,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 4717,
+      "audio_tokens": 0,
+      "reasoning_tokens": 5731,
+      "rejected_prediction_tokens": 9773,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "hawkins-model-v1-three-quarter.png",
+    "hawkins-model-v1-front.png",
+    "geograph-8417643.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "geograph-8417643.jpg",
+        "shows_this_building": true,
+        "side_shown": "chamfered corner and both street elevations (Overstone Road and St Michael's Road) viewed from the south",
+        "useful_for": "clearly shows 3-storey height, segmental-arched upper windows, polychrome brickwork with yellow dressings and dark plinth, hipped slate roof without gables on the near block, and bay rhythm along the long elevation"
+      }
+    ],
+    "best_front": {
+      "photo": "geograph-8417643.jpg",
+      "side": "chamfered corner with both Overstone Road (left) and St Michael's Road (right) elevations",
+      "why": "only reference provided that shows the building; gives clear oblique view of corner, storeys, window arches, materials and roof form"
+    },
+    "overall_match": "4",
+    "differences": [
+      {
+        "what": "Extra storey on street wings adjoining corner",
+        "category": "storeys",
+        "where": "both street elevations immediately adjoining the chamfered corner (left and right wings in three-quarter view; centre-right in front view)",
+        "model_shows": "four levels of windows (ground + three upper floors) on the wings directly behind the corner",
+        "photo_shows": "three storeys only (ground + two upper floors) on the near block along both streets; four storeys only on separate taller block further back",
+        "photo": "geograph-8417643.jpg",
+        "confidence": "high",
+        "fix": "Reduce the near wings adjoining the corner to three storeys total"
+      },
+      {
+        "what": "Wrong window head shape on upper floors",
+        "category": "windows",
+        "where": "upper floors of chamfered corner and both street elevations",
+        "model_shows": "rectangular flat-headed windows with plain surrounds in a regular grid",
+        "photo_shows": "segmental-arched windows with contrasting yellow-brick arch heads and stone sills on first and second floors",
+        "photo": "geograph-8417643.jpg",
+        "confidence": "high",
+        "fix": "Change all upper-floor windows to segmental arches with yellow-brick heads"
+      },
+      {
+        "what": "Uniform red brick instead of polychrome brickwork",
+        "category": "materials",
+        "where": "all street elevations, especially window dressings, string courses and base",
+        "model_shows": "plain uniform red brick with light coping and no plinth contrast",
+        "photo_shows": "red brick with yellow-brick dressings around windows and eaves and a dark blue/black engineering-brick plinth at ground level",
+        "photo": "geograph-8417643.jpg",
+        "confidence": "high",
+        "fix": "Add yellow-brick window surrounds and string courses and a dark brick plinth"
+      },
+      {
+        "what": "Extra gables on near block",
+        "category": "gables",
+        "where": "St Michael's Road elevation, near section directly north of the corner (right side in three-quarter view, centre in front view)",
+        "model_shows": "two prominent triangular gables breaking the eaves line on the near wing",
+        "photo_shows": "plain hipped roof with continuous eaves and no gables on the near 3-storey block; gables belong to separate taller block further north",
+        "photo": "geograph-8417643.jpg",
+        "confidence": "high",
+        "fix": "Remove the two gables from the near wing and restore a continuous hipped roof"
+      },
+      {
+        "what": "Blank end wall instead of adjoining taller gabled range",
+        "category": "bays",
+        "where": "north end of long St Michael's Road elevation (far right end in front view, far background in photo)",
+        "model_shows": "plain blank brick wall closing the elevation",
+        "photo_shows": "elevation continues into a taller 4-storey gabled block with its own gables and bays",
+        "photo": "geograph-8417643.jpg",
+        "confidence": "medium",
+        "fix": "Replace blank end wall with continuation into the taller gabled block"
+      }
+    ],
+    "matches_well": [
+      "chamfered corner form and position at road junction",
+      "overall L-shaped footprint with hipped slate roof on corner block",
+      "red brick as base material and regular bay rhythm along long elevation",
+      "taller gabled block set back to the north correctly shown as taller than near block in front view"
+    ],
+    "fix_first": "Reduce the near street wings from four storeys to three storeys to match the photo."
+  }
+}

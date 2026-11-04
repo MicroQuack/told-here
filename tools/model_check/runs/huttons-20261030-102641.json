@@ -1,0 +1,50 @@
+{
+  "building": "huttons",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 12.6,
+  "usage": {
+    "completion_tokens": 2313,
+    "prompt_tokens": 4036,
+    "total_tokens": 6349,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 1607,
+      "audio_tokens": 0,
+      "reasoning_tokens": 1993,
+      "rejected_prediction_tokens": 3335,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "huttons-model-v1-three-quarter.png",
+    "huttons-model-v1-front.png",
+    "geograph-5857914.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "geograph-5857914.jpg",
+        "shows_this_building": false,
+        "side_shown": "none - view north along Baring Road showing semi-detached houses, road and parked cars; St James' Works on Vicarage Road is not visible",
+        "useful_for": "only general residential context; not usable for factory frontage, gables, bays, windows, materials or roof"
+      }
+    ],
+    "best_front": {
+      "photo": "geograph-5857914.jpg",
+      "side": "none - no reference photo shows this building",
+      "why": "The sole reference image provided is Baring Road on 28 July 2018 and does not contain St James' Works on Vicarage Road, so no side of the factory can be assessed from visible evidence"
+    },
+    "overall_match": "N/A - cannot assess, no photo shows the building to compare",
+    "differences": [],
+    "matches_well": [
+      "No verifiable matches - reference photo does not show St James' Works so frontage, gables, bays, windows and materials cannot be confirmed or denied from visible evidence"
+    ],
+    "fix_first": "No verifiable fix from this reference - obtain a true Vicarage Road frontage photo of St James' Works before making any model changes, as geograph-5857914.jpg does not show the building."
+  }
+}

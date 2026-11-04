@@ -1,0 +1,23 @@
+{
+  "origin_lon": -0.8979884499999999,
+  "origin_lat": 52.25032315,
+  "axis_east": 0.22829748429147806,
+  "axis_north": -0.9735914228598064,
+  "inward_east": 0.9735914228598064,
+  "inward_north": 0.22829748429147806,
+  "frontage_m": 40.80778349842539,
+  "depth_m": 10.0,
+  "max_height_m": 14.0,
+  "x_left_to_right": "north end to south end",
+  "model_origin": "middle of front edge at ground level",
+  "front_edge_endpoints_lon_lat": [
+    [
+      -0.8980568,
+      52.2505016
+    ],
+    [
+      -0.8979201,
+      52.2501447
+    ]
+  ]
+}

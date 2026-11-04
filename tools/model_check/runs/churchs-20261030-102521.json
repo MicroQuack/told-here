@@ -1,0 +1,125 @@
+{
+  "building": "churchs",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 28.7,
+  "usage": {
+    "completion_tokens": 6742,
+    "prompt_tokens": 4631,
+    "total_tokens": 11373,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 4702,
+      "audio_tokens": 0,
+      "reasoning_tokens": 5397,
+      "rejected_prediction_tokens": 9578,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "churchs-model-v3-three-quarter.png",
+    "churchs-model-v3-front.png",
+    "churchs-works-2014-cj1340-ccbysa3.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "churchs-works-2014-cj1340-ccbysa3.jpg",
+        "shows_this_building": true,
+        "side_shown": "south-east corner showing St James Road front and Chapman Road side, from the south-east",
+        "useful_for": "front and side window rhythm, tower and gable details, roof monitor with chimney, brick/stone materials and colours"
+      }
+    ],
+    "best_front": {
+      "photo": "churchs-works-2014-cj1340-ccbysa3.jpg",
+      "side": "St James Road front and Chapman Road side corner",
+      "why": "only reference is a clear three-quarter view showing both main elevations, the roof monitor, tower and gable"
+    },
+    "overall_match": "6/10",
+    "differences": [
+      {
+        "what": "missing central chimney stack",
+        "category": "chimney",
+        "where": "centre of roof, just behind the glazed monitor, on the ridge",
+        "model_shows": "no chimney, roof ridge is clear behind the long glazed monitor",
+        "photo_shows": "small brick chimney stack with pot protruding above the roof behind the glazed monitor",
+        "photo": "churchs-works-2014-cj1340-ccbysa3.jpg",
+        "confidence": "high",
+        "fix": "add small brick chimney stack on the ridge behind the glazed monitor"
+      },
+      {
+        "what": "tower top oversimplified",
+        "category": "other",
+        "where": "left end of St James Road front, the narrow tower",
+        "model_shows": "plain beige arched pediment with simple side piers and two large grid windows stacked",
+        "photo_shows": "ornate stone curved pediment with side pinnacles, stone string courses and oriel windows with stone mullions and transoms",
+        "photo": "churchs-works-2014-cj1340-ccbysa3.jpg",
+        "confidence": "high",
+        "fix": "remodel tower top to match the ornate stone pediment, pinnacles and oriel window mullions"
+      },
+      {
+        "what": "missing gable signage and wrong medallion",
+        "category": "other",
+        "where": "right gable on Chapman Road side, upper brickwork",
+        "model_shows": "plain red brick gable with small white circular medallion and no sign",
+        "photo_shows": "large white circular blank with cross details and a dark blue Church's sign to its left",
+        "photo": "churchs-works-2014-cj1340-ccbysa3.jpg",
+        "confidence": "high",
+        "fix": "add the large white circular blank and the blue Church's sign to the gable"
+      },
+      {
+        "what": "wrong roof monitor glazing",
+        "category": "roof",
+        "where": "top of main roof, the long glazed clerestory",
+        "model_shows": "low continuous monitor with many small uniform panes and dark grey pitched roof below",
+        "photo_shows": "taller monitor with larger panes, some open sections, sitting on a dark slate roof with slight eaves curve",
+        "photo": "churchs-works-2014-cj1340-ccbysa3.jpg",
+        "confidence": "high",
+        "fix": "raise the monitor and remodel glazing to larger panes to match the photo"
+      },
+      {
+        "what": "wrong bay count and roof on eastern extension",
+        "category": "bays",
+        "where": "eastern extension to the right of the main corner block along Chapman Road",
+        "model_shows": "single 2-storey extension with 4 bays upper and 4 bays lower and a pitched slate gable roof",
+        "photo_shows": "immediate 2-storey extension with 3 bays upper and 3 lower with flat roof, plus a separate building further east with corrugated metal roof",
+        "photo": "churchs-works-2014-cj1340-ccbysa3.jpg",
+        "confidence": "medium",
+        "fix": "reduce the immediate eastern extension to 3 bays and correct the roof to flat, separate from the corrugated building"
+      },
+      {
+        "what": "wrong window detailing and proportions",
+        "category": "windows",
+        "where": "St James Road front, both ground and first floors, and Chapman Road side",
+        "model_shows": "uniform white-framed windows with 4 panes, no stone surrounds, ground floor pairs all identical",
+        "photo_shows": "taller windows with white frames, multiple panes, stone sills and lintels, arched heads on ground floor and varied spacing",
+        "photo": "churchs-works-2014-cj1340-ccbysa3.jpg",
+        "confidence": "high",
+        "fix": "remodel all windows to match the photo's taller proportions, glazing pattern and stone dressings"
+      },
+      {
+        "what": "wrong brick and trim colours",
+        "category": "materials",
+        "where": "all brickwork, stone trim and roof",
+        "model_shows": "uniform bright red brick with stark white trim and flat dark grey roof",
+        "photo_shows": "darker weathered red brick with cream limestone dressings and dark slate roof",
+        "photo": "churchs-works-2014-cj1340-ccbysa3.jpg",
+        "confidence": "medium",
+        "fix": "adjust brick to darker weathered red and trim to cream limestone"
+      }
+    ],
+    "matches_well": [
+      "overall two-storey massing with long glazed roof monitor is correct",
+      "tower at left end of front and gable at right corner in correct positions",
+      "five windows on first floor front and paired windows on ground floor in correct rhythm",
+      "corner chamfer and two-storey height correct",
+      "red brick with light trim broadly correct"
+    ],
+    "fix_first": "Add the missing central chimney and remodel the left tower top to match the ornate stone pediment and oriel windows."
+  }
+}

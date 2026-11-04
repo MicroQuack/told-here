@@ -1,0 +1,1 @@
+Two short sound effects separated by silence: clip A starts at 0.0 s, clip B at 3.7 s. Purpose: a soft continuous low rumble as a 3D brick factory rises out of a map and settles, played quietly under narration. For each, describe what you hear in one line, flag thuds, knocks, clicks, hiss or harsh transients, then pick the better one.

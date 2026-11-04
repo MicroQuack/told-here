@@ -1,0 +1,37 @@
+{
+  "about": "Facts about the town's shoe trade and its firms, in our own words, each with its source. Ask searches them (web/scripts/build-search-pack.mjs). Added 3 Nov 2026 so Ask can answer the questions a first-time visitor asks: why Northampton, how big the trade was, and when the firms began. A passage with no place is about the town, so the map does not move for it.",
+  "passages": [
+    {
+      "record": "T001",
+      "place": null,
+      "name": "Northampton's shoe trade: why here",
+      "text": "Northampton made shoes from at least the 12th century. The town had what leather needs close at hand: cattle for hides, and oak bark and water from the River Nene for tanning. Tanning and shoemaking were big trades at the western end of the town.",
+      "kind": "record",
+      "sources": ["https://www.westnorthants.gov.uk/castle-park-heritage-timeline/castle-park-heritage-part-13-shoe-industry"]
+    },
+    {
+      "record": "T002",
+      "place": null,
+      "name": "Northampton's shoe trade: army boots",
+      "text": "In 1642, 13 Northampton shoemakers were hired to make 46,900 pairs of shoes and boots for Oliver Cromwell's parliamentary army on its way to Ireland. The town went on making army boots for wars from the English Civil War to the Boer War.",
+      "kind": "record",
+      "sources": ["https://www.westnorthants.gov.uk/castle-park-heritage-timeline/castle-park-heritage-part-13-shoe-industry"]
+    },
+    {
+      "record": "T003",
+      "place": null,
+      "name": "Northampton's shoe trade: the factories",
+      "text": "Shoe factories grew in Northampton from the 1850s. Isaac Campbell and Company, set up in the Mounts area in 1859, was one of the earliest purpose-built ones. By 1894 there were over 500 shoe factories in the town, and just before the First World War nearly half of the town's people worked in the shoe and leather trades. From the 1970s cheaper imports from abroad brought a long decline.",
+      "kind": "record",
+      "sources": ["https://www.westnorthants.gov.uk/castle-park-heritage-timeline/castle-park-heritage-part-13-shoe-industry"]
+    },
+    {
+      "record": "T004",
+      "place": "churchs-st-james-road",
+      "name": "Church's",
+      "text": "Church's was founded in Northampton in 1873 by Thomas Church.",
+      "kind": "reported",
+      "sources": ["https://en.wikipedia.org/wiki/Church%27s"]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barratt Shoe Factory, Kingsthorpe Road",
+        "attribution": "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+        "source": "https://www.openstreetmap.org/way/358545773",
+        "source_way": "358545773",
+        "source_version": "1",
+        "accessed": "2026-10-28",
+        "scope": "OSM outline of the connected building, including irregular rear parts",
+        "height_m": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -0.8980568,
+              52.2505016
+            ],
+            [
+              -0.8979201,
+              52.2501447
+            ],
+            [
+              -0.897755,
+              52.2501724
+            ],
+            [
+              -0.8977825,
+              52.2502149
+            ],
+            [
+              -0.8977055,
+              52.2502149
+            ],
+            [
+              -0.8976963,
+              52.2502545
+            ],
+            [
+              -0.8975915,
+              52.250279
+            ],
+            [
+              -0.8976531,
+              52.2503356
+            ],
+            [
+              -0.8977979,
+              52.2502771
+            ],
+            [
+              -0.8978288,
+              52.2503356
+            ],
+            [
+              -0.8977671,
+              52.2503601
+            ],
+            [
+              -0.8977764,
+              52.2504148
+            ],
+            [
+              -0.897724,
+              52.2504242
+            ],
+            [
+              -0.8977394,
+              52.2504676
+            ],
+            [
+              -0.8978657,
+              52.2504412
+            ],
+            [
+              -0.8979181,
+              52.2505318
+            ],
+            [
+              -0.8980568,
+              52.2505016
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

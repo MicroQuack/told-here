@@ -1,0 +1,104 @@
+{
+  "building": "vulcan-works",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 20.8,
+  "usage": {
+    "completion_tokens": 4631,
+    "prompt_tokens": 3719,
+    "total_tokens": 8350,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 3189,
+      "audio_tokens": 0,
+      "reasoning_tokens": 3663,
+      "rejected_prediction_tokens": 6905,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "vulcan-works-model-v1-three-quarter.png",
+    "vulcan-works-model-v1-front.png",
+    "chris-allen-2026.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "chris-allen-2026.jpg",
+        "shows_this_building": true,
+        "side_shown": "main Guildhall Street front, oblique view from the south-east",
+        "useful_for": "first-floor window rhythm and arch shapes, parapet/corbelling and brickwork, ground-floor entrance and openings"
+      }
+    ],
+    "best_front": {
+      "photo": "chris-allen-2026.jpg",
+      "side": "main Guildhall Street front",
+      "why": "only reference that shows the building, gives clear oblique view of the entire first-floor arcade, parapet and ground-floor entrance"
+    },
+    "overall_match": 5,
+    "differences": [
+      {
+        "what": "Wrong number and rhythm of first-floor bays",
+        "category": "bays",
+        "where": "main front, first floor, full width",
+        "model_shows": "9 evenly spaced identical round-arched windows",
+        "photo_shows": "8 arched bays: 5 narrow arches on the left, then 2 markedly taller/wider arches centre-right, then 1 infilled arch on the far right",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Reduce first floor to 8 bays grouped as 5 small + 2 large + 1 infilled and re-space to match photo"
+      },
+      {
+        "what": "Central first-floor windows too small",
+        "category": "windows",
+        "where": "main front, first floor, centre-right bays 6-7",
+        "model_shows": "all 9 windows same height and width with identical arches",
+        "photo_shows": "two central arches are taller and wider than the five left arches, with higher springing and larger glazing",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Enlarge the two central arches to be taller and wider than the left five"
+      },
+      {
+        "what": "Far-right arch should be brick-infilled",
+        "category": "windows",
+        "where": "main front, first floor, far right bay (8th arch)",
+        "model_shows": "full arched window with white frame and glazing like the others",
+        "photo_shows": "arch is brick-infilled with a smaller rectangular window set inside the arch head",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Brick up the far-right arch and insert a small rectangular window inside it"
+      },
+      {
+        "what": "Missing recessed entrance under central arch",
+        "category": "other",
+        "where": "ground floor, centre under the 6th arch",
+        "model_shows": "flat brown door flush with wall with small white lintel",
+        "photo_shows": "deep recessed entrance with dark canopy/sign reading VULCAN set back under the arch",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Recess the ground-floor entrance under the 6th arch and add the dark canopy"
+      },
+      {
+        "what": "Missing chimney stack on rear gable",
+        "category": "chimney",
+        "where": "rear left, gable end behind main front",
+        "model_shows": "plain red wall and grey roof with no chimney",
+        "photo_shows": "tall rectangular brick chimney stack rising above the rear gable on the left",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "medium",
+        "fix": "Add the brick chimney stack on the rear left gable"
+      }
+    ],
+    "matches_well": [
+      "two-storey red-brick street front with parapet and dentil/corbel course",
+      "round-arched first-floor windows with white stone surrounds and sills",
+      "grey slate roof mass behind parapet and overall height/proportions of front",
+      "general brick colour and plain side/rear massing not contradicted by photo"
+    ],
+    "fix_first": "Correct the first-floor to 8 bays with 5 small left arches and 2 larger central arches instead of 9 identical windows."
+  }
+}

@@ -1,0 +1,7 @@
+# Never deploy backups, tests or the inbox script
+*.bak
+*.bak-*
+*.bak.*
+test/
+scripts/
+.env*

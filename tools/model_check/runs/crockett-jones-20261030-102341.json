@@ -1,0 +1,114 @@
+{
+  "building": "crockett-jones",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 24.7,
+  "usage": {
+    "completion_tokens": 5188,
+    "prompt_tokens": 3906,
+    "total_tokens": 9094,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 3472,
+      "audio_tokens": 0,
+      "reasoning_tokens": 4044,
+      "rejected_prediction_tokens": 8540,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 768,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "crockett-jones-model-v1-three-quarter.png",
+    "crockett-jones-model-v1-front.png",
+    "geograph-4127399.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "geograph-4127399.jpg",
+        "shows_this_building": true,
+        "side_shown": "Magee Street main frontage from the south-east corner, looking north-west, with side-street corner visible on right",
+        "useful_for": "front elevation bay rhythm, window shape and count, brick and stone materials/colour, central gable detail, roof pitch and hipped corner"
+      }
+    ],
+    "best_front": {
+      "photo": "geograph-4127399.jpg",
+      "side": "Magee Street frontage (south-east elevation)",
+      "why": "only reference that clearly shows the main front, its bays, windows, materials and central gable"
+    },
+    "overall_match": "5",
+    "differences": [
+      {
+        "what": "roof pitch and form too flat",
+        "category": "roof",
+        "where": "entire Magee Street front - left wing, right wing and central block, centre and left/right",
+        "model_shows": "flat/low-pitch uniform grey roofs with no ridge, no hips, no ridge tiles",
+        "photo_shows": "pitched slate roofs with visible ridge line, ridge tiles, and hipped roof on the south-east corner bay",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "high",
+        "fix": "replace flat roofs on front range with pitched slate roofs with ridge and hipped corner"
+      },
+      {
+        "what": "window shape and glazing wrong",
+        "category": "windows",
+        "where": "across Magee Street front, ground and first floors, left/centre/right",
+        "model_shows": "short rectangular windows with 4-6 panes, flat heads, grey glass, uniform size",
+        "photo_shows": "tall multi-pane industrial windows with many panes, white frames, stone sills, segmental arched heads on ground floor and taller proportions on first floor",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "high",
+        "fix": "remodel all front windows taller with multi-pane glazing and arched ground-floor heads"
+      },
+      {
+        "what": "central gable detail oversimplified",
+        "category": "gables",
+        "where": "centre of Magee Street front, above the 3-bay projection",
+        "model_shows": "plain white triangular pediment with simple scrolls at base",
+        "photo_shows": "ornate stone-coped gable with stepped brickwork, stone dressings, finial on apex and more elaborate pediment",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "high",
+        "fix": "remodel central gable to ornate stone-coped gable with finial and stone dressings"
+      },
+      {
+        "what": "brick colour and stone dressings inaccurate",
+        "category": "materials",
+        "where": "entire Magee Street front, left/centre/right and corner",
+        "model_shows": "dark uniform red-brown brick with thin cream string courses",
+        "photo_shows": "brighter orange-red brick with buff stone string courses, stone window surrounds and stone detailing on central bay",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "medium",
+        "fix": "lighten brick to orange-red and add buff stone string courses and window surrounds"
+      },
+      {
+        "what": "extra tall rear block too high",
+        "category": "storeys",
+        "where": "left rear behind Magee Street front, north-west side of site",
+        "model_shows": "4-storey flat-roofed block with grid of large windows rising well above front roofline",
+        "photo_shows": "no 4-storey block visible above front roofline; front range continues as 2 storeys with pitched roof",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "medium",
+        "fix": "remove or lower left rear block to 2 storeys with pitched roof to match front"
+      },
+      {
+        "what": "extra glazed arched extension in courtyard",
+        "category": "other",
+        "where": "courtyard side immediately behind Magee Street front, left of centre",
+        "model_shows": "single-storey extension with three arches and glazed saw-tooth roof projecting into courtyard",
+        "photo_shows": "no such arched glazed extension visible; front range appears continuous",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "medium",
+        "fix": "remove courtyard arched glazed extension"
+      }
+    ],
+    "matches_well": [
+      "overall two-storey frontage with central three-storey pedimented projection in correct position",
+      "general bay rhythm along Magee Street front (5 bays left, 4 bays centre, 4 bays right plus entrance)",
+      "corner location and L-shaped plan with side-street return on south-east",
+      "brick building character with contrasting string courses"
+    ],
+    "fix_first": "Replace flat grey roofs with pitched slate roofs with ridge and hipped corner as seen in the photo."
+  }
+}

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Share a memory · Told Here</title>
+<link rel="icon" type="image/svg+xml" href="img/told-here-pin.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* The Told Here look (1 Nov): white cards on pale stone, charcoal text, deep green buttons, as on the map. */
+  :root {
+    --ink: #202725; --muted: #56615d; --paper: #f5f3ee; --card: #fff; --line: #dce0db; --field: #87938d;
+    --leather: #245b50; --leather-dark: #19483f; --leather-soft: #eaf1ee; --bad: #9b2c22;
+    --serif: "Outfit", system-ui, -apple-system, sans-serif; /* headings, as on the map */
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --shadow: 0 3px 18px #20272514;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 19px; }
+  html.big { font-size: 23px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--sans); }
+  .top { background: #fff; border-bottom: 1px solid var(--line); }
+  .top-in { max-width: 640px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logo { display: block; flex: none; }
+  .logo img { display: block; height: 52px; width: auto; }
+  main { max-width: 640px; margin: 0 auto; padding: 22px 16px 60px; }
+  a { color: var(--leather); }
+  .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 .8rem/1.2 var(--sans); text-decoration: none; color: var(--leather); white-space: nowrap; }
+  .back:hover { text-decoration: underline; }
+  .kicker { font-size: .68rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--leather); }
+  h1 { font: 600 1.75rem/1.15 var(--serif); letter-spacing: -.01em; margin: 6px 0 8px; }
+  .lede { margin: 0 0 6px; color: var(--muted); }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 20px 20px 22px; margin-top: 16px; }
+  h2 { display: flex; align-items: center; gap: 12px; font: 600 1.2rem/1.2 var(--serif); margin: 0 0 12px; }
+  h2 .n { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--leather);
+    color: #fff; font: 600 .95rem/1 var(--serif); }
+  label, legend { font-weight: 600; display: block; margin: 14px 0 6px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  input[type=text], input[type=tel], select, textarea { width: 100%; font: 1rem/1.4 var(--sans); padding: 12px 14px; min-height: 52px;
+    border: 1px solid var(--field); border-radius: 6px; background: #fff; color: var(--ink); }
+  textarea { min-height: 160px; }
+  input:focus, select:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #2b6cb0; outline-offset: 2px; }
+  .choice { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 14px; margin: 8px 0 0; font-weight: 400;
+    border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+  .choice input { width: 24px; height: 24px; flex: none; accent-color: var(--leather); margin: 0; }
+  .choice:has(input:checked) { border-color: var(--leather); background: var(--leather-soft); box-shadow: inset 0 0 0 1px var(--leather); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px;
+    border-radius: 6px; border: 1px solid var(--field); background: #fff; color: var(--leather);
+    font: 600 1rem/1.1 var(--sans); cursor: pointer; text-decoration: none; }
+  .btn.primary { background: var(--leather); border-color: var(--leather); color: #fff; }
+  .btn.primary:hover { background: var(--leather-dark); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .send { width: 100%; min-height: 60px; font-size: 1.1rem; margin-top: 18px; }
+  .hint { color: var(--muted); font-size: .85rem; margin: 6px 0 0; }
+
+  /* The recorder: one big round button. */
+  .rec { display: grid; justify-items: center; gap: 10px; text-align: center; }
+  #rec-btn { position: relative; width: 120px; height: 120px; border-radius: 50%; border: 0; background: var(--leather); color: #fff;
+    cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 16px rgba(36, 91, 80, .32); margin-top: 6px; }
+  #rec-btn:hover { background: var(--leather-dark); }
+  #rec-btn svg { width: 48px; height: 48px; }
+  #rec-btn::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 6px solid rgba(36, 91, 80, .22);
+    transform: scale(var(--level, 1)); transition: transform .08s; pointer-events: none; opacity: 0; }
+  #rec-btn.on::after { opacity: 1; }
+  #rec-label { font-weight: 600; font-size: 1.05rem; }
+  #rec-time { font: 600 1.6rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+  #rec-time:empty { display: none; }
+  .playback { width: 100%; }
+  .playback audio { width: 100%; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+  .or { margin: 16px 0 0; padding-top: 10px; border-top: 1px solid var(--line); text-align: center; }
+  .linkish { background: none; border: 0; color: var(--leather); font: 600 1rem var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
+  .msg { margin-top: 12px; font-weight: 600; color: var(--bad); }
+  .msg:empty { display: none; }
+  .note { background: var(--leather-soft); border-radius: 6px; padding: 12px 14px; margin-top: 12px; font-size: .9rem; }
+  .consent { align-items: flex-start; font-weight: 600; }
+  .consent input { margin-top: 3px; }
+  .done { text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); padding: 8px 20px 24px; }
+  .done h1 { margin-top: 20px; }
+  .privacy { font-size: .8rem; color: var(--muted); margin-top: 18px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) {
+    .logo img { height: 38px; }
+    .top-in { padding: 8px 14px; }
+    section { padding: 18px 16px 20px; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="./" aria-label="Told Here: back to the map"><picture><source media="(max-width:520px)" srcset="img/told-here-lockup-phone.svg" /><img src="img/told-here-lockup.svg" alt="" /></picture></a>
+  <a class="back" href="./"><span aria-hidden="true">←</span> Back to the map</a>
+</div></header>
+<main>
+  <div id="form-view">
+    <div class="kicker">Told Here · Northampton's shoe trade</div>
+    <h1>Share a memory</h1>
+    <p class="lede">Did you or your family work in a shoe factory? Tell us about it in your own words. It takes three steps.</p>
+    <p class="note" id="offline-note" hidden>This is a test copy of the map. Sending is switched off here, so nothing you record will be saved.</p>
+
+    <section aria-labelledby="s1">
+      <h2 id="s1"><span class="n">1</span>Your memory</h2>
+      <div id="rec-area" class="rec">
+        <p class="hint" style="margin:0">Talk for as long as you like, up to <span id="max-min">10</span> minutes. What you did, who you worked with, what it was like.</p>
+        <button id="rec-btn" type="button" aria-label="Start recording">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div id="rec-label">Tap to record</div>
+        <div id="rec-time" aria-live="polite"></div>
+        <div class="playback" id="playback" hidden>
+          <p class="hint" style="margin:0 0 6px">Listen back to check it:</p>
+          <audio id="player" controls></audio>
+          <div class="row"><button class="btn" id="again-btn" type="button">Record again</button></div>
+        </div>
+      </div>
+      <p class="note" id="no-mic" hidden>Recording does not work on this page here. Please type your memory instead.</p>
+      <div class="or" id="or-type"><button class="linkish" id="type-btn" type="button">Or type your memory instead</button></div>
+      <div id="type-area" hidden>
+        <label for="typed">Your memory</label>
+        <textarea id="typed" placeholder="For example: I started at Barratt's in 1958 as a closer..."></textarea>
+      </div>
+    </section>
+
+    <section aria-labelledby="s2">
+      <h2 id="s2"><span class="n">2</span>About you</h2>
+      <label for="name">Your name</label>
+      <input type="text" id="name" autocomplete="name" />
+      <fieldset>
+        <legend>How should we name you on the map?</legend>
+        <label class="choice"><input type="radio" name="naming" value="full" />My full name</label>
+        <label class="choice"><input type="radio" name="naming" value="first" checked />My first name only</label>
+        <label class="choice"><input type="radio" name="naming" value="former" />Just "a former worker"</label>
+      </fieldset>
+      <fieldset>
+        <legend>Whose memory is it?</legend>
+        <label class="choice"><input type="radio" name="whose" value="own" checked />My own</label>
+        <label class="choice"><input type="radio" name="whose" value="family" />Someone in my family's</label>
+      </fieldset>
+      <div id="about-area" hidden>
+        <label for="about">Who was it? (optional)</label>
+        <input type="text" id="about" placeholder="For example: my mum, Joan" />
+      </div>
+      <label for="place">Which factory?</label>
+      <select id="place"><option value="">Somewhere else, or not sure</option></select>
+      <div id="place-text-area">
+        <label for="place-text">Where was it? (optional)</label>
+        <input type="text" id="place-text" placeholder="The factory's name or the street" />
+      </div>
+    </section>
+
+    <section aria-labelledby="s3">
+      <h2 id="s3"><span class="n">3</span>Your say</h2>
+      <label class="choice consent"><input type="checkbox" id="consent" />
+        <span>I'm happy for Told Here to contact me about this memory. Nothing goes on the map until I've seen it and said yes.</span></label>
+      <label for="contact">Your phone number or email (optional), so we can reply</label>
+      <input type="text" id="contact" autocomplete="email" />
+      <button class="btn primary send" id="send" type="button">Send my memory</button>
+      <div class="msg" id="msg" role="alert"></div>
+      <p class="privacy">Your memory is kept privately, never on the public map until you say yes. Meta's AI models write a
+        recording down and suggest a tidy version and a place on the map; we check every word. You can ask for it to be
+        deleted at any time.</p>
+    </section>
+  </div>
+
+  <div id="done-view" class="done" hidden>
+    <h1 id="done-title">Thank you</h1>
+    <p>Your memory has reached Told Here. We will listen to it and get in touch.</p>
+    <p><b>Nothing goes on the map until you've seen it and said yes.</b></p>
+    <p><a class="btn primary" href="./">Back to the map</a></p>
+  </div>
+</main>
+<script>
+// Where a memory is sent: the editor on this Mac, or the site's own function once it is online. On a test copy
+// opened over the home network (Steve's phone) there is nowhere to send it, so sending is switched off.
+const LOCAL = ["127.0.0.1", "localhost"].includes(location.hostname);
+// Online sending is on (Steve, 3 Nov): memories go to the private store, and nothing reaches the map without the person's yes.
+// Set this to false (and remove SHARE_OPEN from the project) to switch it off again: the page then says "coming soon".
+const ONLINE_SHARING = true;
+const ENDPOINT = LOCAL ? "http://127.0.0.1:8771/api/memory" : ONLINE_SHARING && location.protocol === "https:" ? "/api/memory" : null;
+// The online function takes about 4 MB in one go: two minutes of 16 kHz voice. On this Mac, up to ten minutes.
+const MAX_S = LOCAL ? 600 : 120;
+const RATE = 16000; // Muse Voice Transcribe takes 16-bit mono WAV at 16 or 24 kHz
+const $ = (s) => document.querySelector(s);
+try { if (localStorage.getItem("lm-text-size") === "big") document.documentElement.classList.add("big"); } catch (e) {}
+$("#max-min").textContent = Math.round(MAX_S / 60);
+if (!ENDPOINT) {
+  if (location.protocol === "https:") $("#offline-note").textContent = "Recording memories online is coming soon. You can try the steps, but nothing you record or type here is sent or saved yet.";
+  $("#offline-note").hidden = false; $("#send").disabled = true;
+}
+
+// ---------- Which factory: the same names as the map ----------
+const wanted = new URLSearchParams(location.search).get("place");
+Promise.all([fetch("data/places.json").then((r) => r.json()), fetch("data/models.json").then((r) => r.json())]).then(([p, m]) => {
+  const list = p.places.map((x) => ({ id: x.id, name: x.short || x.name }));
+  for (const x of m.models) if (x.pin && !x.place) list.push({ id: `works-${x.id}`, name: x.pin.name });
+  list.sort((a, b) => a.name.localeCompare(b.name));
+  $("#place").insertAdjacentHTML("afterbegin", list.map((x) => `<option value="${x.id}">${x.name.replace(/[&<>"]/g, "")}</option>`).join(""));
+  $("#place").value = list.some((x) => x.id === wanted) ? wanted : "";
+  placeText();
+});
+const placeText = () => ($("#place-text-area").hidden = !!$("#place").value);
+$("#place").onchange = placeText;
+document.querySelectorAll("input[name=whose]").forEach((r) => (r.onchange = () => ($("#about-area").hidden = r.value !== "family" || !r.checked)));
+
+// ---------- Typing instead ----------
+function showTyping() {
+  $("#type-area").hidden = false;
+  $("#or-type").hidden = true;
+  $("#typed").focus();
+}
+$("#type-btn").onclick = showTyping;
+
+// ---------- The recorder: records 16 kHz mono WAV in the browser, so no conversion is needed later ----------
+let rec = null, wav = null, tick = 0;
+const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext));
+if (!canRecord) { $("#rec-area").hidden = true; $("#no-mic").hidden = false; showTyping(); }
+
+// Quiet sounds (1 Nov, ElevenLabs): a soft click as recording starts and stops, a warm chime when a memory is sent.
+// Only when the visitor turned sound on in the map (same setting). Web Audio, so the level also holds on iPhones.
+const CUES = { tap: 0.65, chime: 0.75 }; // about twice as loud (Steve, 1 Nov)
+let cueCtx = null;
+function cue(name) {
+  try { if (localStorage.getItem("lm-astra-sound") !== "on") return; } catch (e) { return; }
+  try {
+    cueCtx = cueCtx || new (window.AudioContext || window.webkitAudioContext)();
+    cueCtx.resume();
+    fetch(`sounds/${name}.mp3`).then((r) => r.arrayBuffer()).then((b) => cueCtx.decodeAudioData(b)).then((buf) => {
+      const src = cueCtx.createBufferSource(), g = cueCtx.createGain();
+      src.buffer = buf; g.gain.value = CUES[name];
+      src.connect(g).connect(cueCtx.destination); src.start();
+    }).catch(() => {});
+  } catch (e) { /* no sound on this browser */ }
+}
+
+function fmt(s) { return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`; }
+function setLabel(text, aria) { $("#rec-label").textContent = text; $("#rec-btn").setAttribute("aria-label", aria); }
+
+async function start() {
+  cue("tap");
+  $("#msg").textContent = "";
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+  } catch (e) {
+    $("#msg").textContent = "The microphone is not allowed. You can allow it in the browser, or type your memory instead.";
+    showTyping();
+    return;
+  }
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const src = ctx.createMediaStreamSource(stream);
+  const proc = ctx.createScriptProcessor(4096, 1, 1);
+  rec = { stream, ctx, src, proc, chunks: [], rate: ctx.sampleRate, t0: performance.now() };
+  proc.onaudioprocess = (e) => {
+    const d = e.inputBuffer.getChannelData(0);
+    if (performance.now() - rec.t0 > 350) rec.chunks.push(new Float32Array(d)); // leave out the start click
+    let sum = 0;
+    for (let i = 0; i < d.length; i += 8) sum += d[i] * d[i];
+    $("#rec-btn").style.setProperty("--level", (1 + Math.min(0.35, Math.sqrt(sum / (d.length / 8)) * 3)).toFixed(3));
+  };
+  src.connect(proc);
+  proc.connect(ctx.destination); // the processor only runs when connected; it writes silence
+  $("#rec-btn").classList.add("on");
+  $("#playback").hidden = true;
+  setLabel("Recording. Tap to stop", "Stop recording");
+  const step = () => {
+    const s = (performance.now() - rec.t0) / 1000;
+    $("#rec-time").textContent = fmt(s);
+    if (s >= MAX_S) return stop();
+    tick = setTimeout(step, 250);
+  };
+  step();
+}
+
+function stop() {
+  clearTimeout(tick);
+  const r = rec;
+  rec = null;
+  r.proc.disconnect(); r.src.disconnect();
+  r.stream.getTracks().forEach((t) => t.stop());
+  r.ctx.close();
+  cue("tap");
+  wav = encodeWav(downsample(r.chunks, r.rate, RATE), RATE);
+  $("#rec-btn").classList.remove("on");
+  $("#player").src = URL.createObjectURL(wav);
+  $("#playback").hidden = false;
+  $("#rec-btn").hidden = true;
+  setLabel(`Recorded: ${$("#rec-time").textContent}`, "Recorded");
+}
+
+$("#rec-btn").onclick = () => (rec ? stop() : start());
+$("#again-btn").onclick = () => {
+  wav = null;
+  $("#player").removeAttribute("src");
+  $("#playback").hidden = true;
+  $("#rec-btn").hidden = false;
+  $("#rec-time").textContent = "";
+  setLabel("Tap to record", "Start recording");
+};
+
+// Average each block of input samples into one output sample: simple, and enough to keep speech clear at 16 kHz.
+function downsample(chunks, from, to) {
+  const n = chunks.reduce((a, c) => a + c.length, 0);
+  const all = new Float32Array(n);
+  let o = 0;
+  for (const c of chunks) { all.set(c, o); o += c.length; }
+  if (from === to) return all;
+  const ratio = from / to, out = new Float32Array(Math.floor(n / ratio));
+  for (let i = 0; i < out.length; i++) {
+    const a = Math.floor(i * ratio), b = Math.min(n, Math.floor((i + 1) * ratio));
+    let s = 0;
+    for (let j = a; j < b; j++) s += all[j];
+    out[i] = s / Math.max(1, b - a);
+  }
+  return out;
+}
+
+function encodeWav(samples, rate) {
+  const buf = new ArrayBuffer(44 + samples.length * 2), v = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); str(8, "WAVE"); str(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, "data");
+  v.setUint32(40, samples.length * 2, true);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+// ---------- Send ----------
+$("#send").onclick = async () => {
+  const msg = $("#msg");
+  msg.textContent = "";
+  if (rec) stop();
+  const typed = $("#typed").value.trim();
+  if (!wav && !typed) { msg.textContent = "Please record your memory, or type it, in step 1."; return; }
+  if (!$("#name").value.trim()) { msg.textContent = "Please write your name in step 2."; $("#name").focus(); return; }
+  if (!$("#consent").checked) { msg.textContent = "Please tick the box in step 3."; $("#consent").focus(); return; }
+  const f = new FormData();
+  f.append("name", $("#name").value.trim());
+  f.append("naming", document.querySelector("input[name=naming]:checked").value);
+  f.append("whose", document.querySelector("input[name=whose]:checked").value);
+  f.append("about", $("#about").value.trim());
+  f.append("place_id", $("#place").value);
+  f.append("place_text", $("#place").value ? "" : $("#place-text").value.trim());
+  f.append("typed", typed);
+  f.append("contact", $("#contact").value.trim());
+  f.append("consent", "yes");
+  if (wav) f.append("audio", wav, "memory.wav");
+  const b = $("#send");
+  b.disabled = true;
+  b.textContent = "Sending…";
+  try {
+    const r = await fetch(ENDPOINT, { method: "POST", body: f });
+    const j = await r.json().catch(() => ({ ok: false }));
+    if (!j.ok) throw Object.assign(new Error(j.error || ""), { fromServer: true });
+    $("#form-view").hidden = true;
+    $("#done-view").hidden = false;
+    $("#done-title").textContent = `Thank you, ${$("#name").value.trim().split(" ")[0]}`;
+    cue("chime");
+    scrollTo(0, 0);
+  } catch (e) {
+    msg.textContent = (e.fromServer && e.message) || "Sorry, it did not send. Please check your internet connection and try again.";
+    b.disabled = false;
+    b.textContent = "Send my memory";
+  }
+};
+</script>
+</body>
+</html>

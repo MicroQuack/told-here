@@ -1,0 +1,1952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Told Here · Northampton</title>
+<meta name="description" content="A 3D map of Northampton's old shoe factories. Ask it a question: an agent on Meta's Muse Spark Open finds the answer in the map's sources and shows you the building. Memories go on only with the person's yes." />
+<meta property="og:title" content="Told Here · Northampton's shoe factories" />
+<meta property="og:description" content="A 3D map of Northampton's old shoe factories. Ask it a question: an agent on Meta's Muse Spark Open finds the answer in the map's sources and shows you the building." />
+<meta property="og:image" content="https://told-here.vercel.app/img/og-told-here.jpg" />
+<meta property="og:url" content="https://told-here.vercel.app/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="img/told-here-pin.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script type="importmap">
+{"imports": {"three": "https://unpkg.com/three@0.160.1/build/three.module.js",
+             "three/addons/": "https://unpkg.com/three@0.160.1/examples/jsm/"}}
+</script>
+<style>
+:root{--ink:#202725;--muted:#56615d;--paper:#f5f3ee;--card:#fff;--line:#dce0db;--leather:#245b50;--leather-dark:#19483f;--leather-soft:#eaf1ee;--example:#245b50;--example-soft:#edf4f0;--invited:#506579;--unsure:#716c65;--stone:#56615d;--brick:#8a4b24;--display:'Outfit',system-ui,-apple-system,sans-serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif;--shadow:0 3px 18px #20272514;--base:15px;--bar:72px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:var(--base)/1.5 var(--sans)}button,input,summary{font:inherit}button,a,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:wait;opacity:.65}a{color:var(--leather);text-underline-offset:3px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--leather);outline-offset:3px}button[hidden],[hidden]{display:none!important}.sr,.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}svg{width:20px;height:20px;flex:none}h1,h2,h3,p{margin-top:0}h2{font:600 28px/1.15 var(--display)}h3{font:650 17px/1.3 var(--sans);margin:24px 0 12px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 16px;border:1px solid #87938d;border-radius:6px;background:#fff;color:var(--leather);font-size:14px;font-weight:600;text-decoration:none;line-height:1.25}.btn:hover{background:var(--leather-soft)}.btn.primary{background:var(--leather);border-color:var(--leather);color:#fff}.btn.primary:hover{background:var(--leather-dark)}.text-btn{border:0;background:transparent;color:var(--leather);font-weight:600;display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:8px 0;text-align:left}.text-btn:hover{text-decoration:underline}.skip-link{position:absolute;top:-80px;left:14px;z-index:30;background:white;padding:10px}.skip-link:focus{top:8px}
+#map{position:absolute;inset:var(--bar) 0 0}#haze{position:absolute;inset:0 0 auto;height:42%;pointer-events:none;opacity:0;background:linear-gradient(#f5f3eec9,#f5f3ee00)}
+.app-bar{height:var(--bar);position:absolute;inset:0 0 auto;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:14px;color:var(--ink);border:0;background:transparent;padding:0;min-height:44px}.brand svg{width:30px;height:36px;color:var(--leather)}.brand h1{letter-spacing:-.015em}.brand h1{font:600 30px/1 var(--display);margin:0;white-space:nowrap}.bar-actions{display:flex;align-items:center;gap:18px}.bar-actions .bar-control{border:0;background:transparent;padding:10px 4px;min-height:44px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}.bar-actions .bar-control[aria-pressed=true]{color:var(--leather);background:var(--leather-soft);border-radius:5px}.size-ico{font-size:19px;font-weight:650;color:var(--ink)}#help-btn{border-left:1px solid var(--line);padding-left:18px}.share-top svg{width:22px}.bar-actions .share-top{min-height:42px}
+#intro{position:absolute;z-index:5;left:24px;top:96px;width:356px;max-height:calc(100% - 166px);overflow:auto;border:1px solid var(--line);border-radius:9px;background:white;padding:26px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.17em;margin:0 0 12px;text-transform:uppercase}.intro-title{font:600 41px/1.08 var(--display);letter-spacing:-.025em;margin:0 0 16px}.intro-copy{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 20px}.tour-start{width:100%;min-height:49px;font-size:16px}.tour-hint{font-size:12px;text-align:center;color:var(--muted);margin:9px 0 0}.intro-ask{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;margin:14px 0 0;padding:10px 14px;border:1.5px solid var(--leather);border-radius:8px;background:var(--leather-soft);color:var(--leather-dark);font:600 15px var(--sans);text-align:left;cursor:pointer}.intro-ask svg{width:19px;height:19px;flex:none}.intro-ask:hover{background:#dfeae5}.ask-hint{font-size:12px;text-align:center;color:var(--muted);margin:7px 0 0}.featured{margin:23px 0 0;border-top:1px solid var(--line);padding-top:22px}.feature-link{border:0;background:transparent;text-align:left;padding:0;width:100%;display:block;color:inherit}.feature-link img{width:100%;height:166px;object-fit:cover;object-position:center 52%;border-radius:5px;display:block;background:var(--paper)}.feature-title{font:600 25px/1.2 var(--display);display:block;margin-top:13px}.feature-meta{display:block;color:var(--muted);font-size:13px;margin-top:4px}.feature-go{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:650;color:var(--leather);margin:10px 0 0}.feature-go span{font-size:22px}.feature-link:hover .feature-go{text-decoration:underline}.browse-row{border-top:1px solid var(--line);margin-top:19px;padding-top:10px}#list-btn{width:100%;font-size:14px}body.panel-open #intro,body.touring #intro{display:none}
+#options{position:absolute;top:96px;right:24px;z-index:8}#options>summary,#map-key>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);cursor:pointer;font-size:14px;font-weight:600}summary::-webkit-details-marker{display:none}.chevron{font-size:15px;margin-left:5px}.options-list{width:240px;margin-top:8px;background:white;padding:8px;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}.options-list .btn{width:100%;justify-content:flex-start;border:0;font-weight:500;font-size:14px;margin:2px 0}.options-list .btn[aria-pressed=true]{background:var(--leather-soft);color:var(--leather)}.options-list .btn[aria-pressed=true]::after{content:'✓';margin-left:auto}.options-list .btn[aria-pressed=false]::after{content:''}.options-list hr{border:0;border-top:1px solid var(--line);margin:7px 6px}#sound-btn .waves{display:none}#sound-btn[aria-pressed=true] .waves{display:inline}#sound-btn[aria-pressed=true] .slash{display:none}#map-mode{position:absolute;z-index:4;top:98px;left:50%;transform:translateX(-50%);background:#fff;padding:8px 12px;border-radius:5px;box-shadow:var(--shadow);font-size:13px}body.panel-open #options{right:456px}
+#map-key{position:absolute;z-index:5;left:24px;bottom:36px}#map-key>summary{font-size:12px;font-weight:500;gap:7px}#map-key .factory-key{color:var(--brick)}#map-key .landmark-key{color:var(--stone)}.key-content{position:absolute;bottom:52px;left:0;background:white;padding:18px;border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);width:290px;font-size:13px;max-height:55vh;overflow:auto}.key-content h3{margin:0 0 12px;font-size:15px}.key-content p{margin:8px 0}.key-dot{width:10px;height:10px;display:inline-block;border-radius:50%;margin-right:7px}.key-dot.published{background:var(--brick)}.key-dot.example{background:var(--example)}.key-dot.invited{background:var(--invited)}.legend{list-style:none;padding:0;display:grid;gap:10px;font-size:14px;color:var(--muted)}.legend li{display:flex;align-items:center;gap:9px}.dot{width:13px;height:13px;flex:none;display:inline-block;border-radius:50%;background:var(--brick)}.dot.example{background:var(--example)}.dot.invited{background:var(--invited)}.dot.none{background:var(--unsure)}.dot.works,.dot.coming{border-radius:3px;border:2px solid var(--brick);background:white}.dot.coming{border-style:dashed}.dot.landmark{border-radius:2px;transform:rotate(45deg);background:var(--stone)}.dot.quarter{height:0;width:20px;border-top:2px dashed var(--brick);background:none}.dot.trade{background:#506579}.dot.street{border:2px dashed var(--brick);background:none}
+.pin{width:44px;height:44px;border:0;background:transparent;padding:7px;display:grid;place-items:center;cursor:pointer;position:relative}.pin svg{width:27px;height:27px;color:var(--brick);filter:drop-shadow(0 1px 1px #fff) drop-shadow(0 0 3px #ffffff)}.pin::after{content:'';width:5px;height:5px;background:var(--brick);border:1px solid white;border-radius:50%;position:absolute;bottom:1px;left:19px}.pin.landmark svg{width:21px;height:21px;color:var(--stone)}.pin.landmark::after{background:var(--stone)}.pin.invited::after{background:var(--invited);width:9px;height:9px;left:17px}.pin.example::after{background:var(--example);width:9px;height:9px;left:17px}.pin.memory::after,.pin.film::after{background:var(--brick);width:9px;height:9px;left:17px;border:2px solid #fff}.pin.selected svg{color:var(--leather);filter:drop-shadow(0 0 3px white)}.pin.up{opacity:0;pointer-events:none}.pin:hover svg{transform:scale(1.1)}.pin.trade{display:none}.show-trade .pin.trade{display:grid}.pin.trade::before{content:'';display:block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:#506579;box-shadow:0 0 0 1px #506579}.pin.trade::after{display:none}
+.name{position:absolute;left:0;top:0;z-index:2;display:none;align-items:center;white-space:nowrap;min-height:32px;padding:5px 9px;border:1px solid #dce0db;border-radius:5px;background:#fffffff7;color:var(--ink);font:600 13px/1.2 var(--sans);box-shadow:0 2px 5px #20272512;cursor:pointer}.name.on{display:inline-flex}.name:hover{background:var(--leather-soft)}.name.selected,.bldg-label{background:var(--leather);color:white;border-color:var(--leather)}.name.landmark-name{color:var(--muted);font-size:12px;font-weight:500}.name.quarter-name{border-style:dashed;color:var(--muted);font-size:12px}.bldg-label{padding:8px 12px;font-size:14px}.bldg-label::after{content:'';position:absolute;bottom:-5px;left:50%;width:8px;height:8px;transform:rotate(45deg);background:inherit}.bldg-label.landmark-name{background:#fff}.street-view .pin,.street-view .pin-name,.street-view .bldg-label{visibility:hidden}
+#panel{display:none;position:absolute;z-index:7;right:20px;top:92px;bottom:36px;width:416px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;flex-direction:column}#panel.open{display:flex}.panel-head{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:3px 12px;padding:20px 20px 16px;border-bottom:1px solid var(--line);background:white}.panel-head h2{font-size:26px;margin:0;outline-offset:4px}.panel-head .addr{font-size:13px;line-height:1.5;color:var(--muted);grid-column:1}.panel-head .addr:empty{display:none}#close{grid-column:2;grid-row:1/3;width:40px;height:40px;border:0;background:var(--paper);border-radius:50%;display:grid;place-items:center;align-self:start;color:var(--ink)}#close:hover{background:var(--leather-soft)}#close svg{width:17px;height:17px}#panel-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 24px;scrollbar-width:thin}.panel-summary{font-size:15px;line-height:1.55;margin-bottom:14px}.addr{color:var(--muted);font-size:14px}.model-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.model-btns .btn{font-size:13px;padding:9px 12px;min-height:40px}.model-btns .model-btn{border-color:transparent;padding:9px 4px}.model-slot:empty{display:none}.model-status{font-size:13px;color:var(--muted)}.model-status:empty{display:none}.model-instruction{font-size:12px;color:var(--muted);margin:0 0 10px}.note{background:var(--paper);border-left:3px solid #a6b8ad;padding:10px 12px;font-size:13px;line-height:1.5;margin:12px 0;border-radius:0 5px 5px 0}.note.impression{padding:8px 10px;font-size:12px;font-weight:500;background:#f5f3ee;border-color:#cbb294}.empty{font-size:14px;color:var(--muted)}.story{border:1px solid var(--line);border-radius:6px;padding:15px;margin:0 0 12px;background:#fff}.story strong{font:600 20px/1.3 var(--display);display:block}.story p{font-size:14px;margin:8px 0 0}.status{font-size:11px;display:inline-block;padding:3px 7px;background:var(--paper);border-radius:3px;margin:8px 0;color:var(--muted)}.status.example{background:var(--example-soft);color:var(--example)}.status.invited{background:#edf1f5;color:var(--invited)}.status.film,.status.memory{background:var(--leather-soft);color:var(--leather)}.story.example{background:#f7faf8}.story blockquote{font:italic 400 18px/1.5 var(--display);margin:10px 0;padding-left:12px;border-left:2px solid var(--leather)}.story .who,.film-label{font-size:12px;color:var(--muted)}.story video{width:100%;margin-top:12px;background:#000;border-radius:5px}.share-btn{width:100%;justify-content:flex-start;text-align:left;font-size:13px;min-height:46px}.facts{padding:0;list-style:none;font-size:14px;margin:0}.facts li{padding:12px 0;border-top:1px solid var(--line)}.kind{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-right:6px}.fact-ref{font-size:11px;white-space:nowrap}.sources,.about-place{border-top:1px solid var(--line);margin-top:24px;padding-top:4px}.sources>summary,.help-section>summary,.about-place>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--leather);font-size:14px;min-height:44px}.sources-content{font-size:13px;line-height:1.6}.sources-content h3{font-size:14px}.sources-content p{font-size:13px}.source-list{padding-left:20px}.source-list li{padding:5px 0}.sources .model-credit{font-size:12px}.sources .source{margin:8px 0;font-size:13px}.sources-content a{overflow-wrap:anywhere}figure{margin:20px 0 0}figure img{width:100%;display:block;border-radius:6px}.zoom{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:6px}.zoom-hint{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:600;color:var(--ink);background:#fffffff0;border-radius:4px;padding:4px 8px;box-shadow:var(--shadow)}figure.plan img{border:1px solid var(--line)}#zoom{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper);overflow:auto;overscroll-behavior:contain}#zoom::backdrop{background:#20272566}#zoom img{display:block;width:100%;height:calc(100dvh - 48px);object-fit:contain;cursor:zoom-in}#zoom.full img{width:auto;height:auto;max-width:none;cursor:zoom-out}.zoom-close{position:fixed;top:14px;right:14px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:var(--shadow);font-size:26px;line-height:1;color:var(--ink);cursor:pointer}.zoom-tip{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 16px;font-size:13px;text-align:center;color:var(--muted);background:#f5f3eef0}figcaption{font-size:12px;color:var(--muted);margin:7px 0}.read-footer{display:none}
+.ask-box form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ask-box label{grid-column:1/-1;font-size:12px;font-weight:600;color:var(--muted)}.ask-box input{min-width:0;min-height:44px;border:1px solid #87938d;border-radius:5px;background:#fff;padding:9px 10px;font-size:14px;color:var(--ink)}.ask-tries{display:grid;gap:6px;margin-top:12px}.ask-tries .btn{text-align:left;justify-content:flex-start;font-size:12px;min-height:38px;border-color:var(--line)}.answer{border-left:3px solid var(--leather);padding:12px;margin-top:16px;background:var(--example-soft);font-size:14px}.answer p{margin:0 0 10px}.answer .by{font-size:11px;color:var(--muted);margin-top:12px}.answer a{overflow-wrap:anywhere}.answer .asked{font-size:12px;color:var(--muted);margin-bottom:8px}.answer ul{margin:4px 0 0;padding-left:18px}.answer .agent{margin-top:12px;font-size:12px;color:var(--muted)}.answer .agent summary{cursor:pointer;min-height:28px;color:var(--leather);font-weight:600}.answer .agent ol{margin:6px 0 0;padding-left:18px;line-height:1.6}.ask-pic figure{margin:12px 0 0}.ask-pic{opacity:0;transition:opacity .8s ease}.ask-pic.shown{opacity:1}.ask-pinned{margin:-2px 0 18px}.ask-pinned .answer{margin-top:0}.ask-pinned .share-btn{margin-top:10px}.thinking i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--leather);margin-right:9px;vertical-align:1px;animation:askpulse 1.6s ease-in-out infinite}@keyframes askpulse{0%,100%{opacity:.25}50%{opacity:1}}@media(prefers-reduced-motion:reduce){.thinking i{animation:none}.ask-pic{transition:none}}.place-list{list-style:none;padding:0;margin:0}.place-card{width:100%;text-align:left;display:grid;grid-template-columns:1fr auto;gap:4px 10px;min-height:80px;padding:14px 0;background:white;border:0;border-bottom:1px solid var(--line);color:var(--ink)}.place-card:hover{background:var(--example-soft)}.place-card strong{font:600 20px/1.2 var(--display)}.place-card .addr{font-size:12px;grid-column:1}.place-card .list-status{font-size:11px;color:var(--muted);grid-column:1}.place-card .go{grid-column:2;grid-row:1/4;align-self:center;color:var(--leather);font-size:20px}.place-card.landmark-card strong{font-size:18px}
+.how,.flow{list-style:none;padding:0;margin:12px 0}.how li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.how svg{width:30px;height:30px}.flow li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:12px 0}.flow .ico{width:36px;height:36px;border-radius:50%;background:var(--leather-soft);color:var(--leather);display:grid;place-items:center}.flow b{font-size:15px}.flow p{font-size:13px;color:var(--muted);margin:5px 0}.flow .model{font-size:11px;color:var(--leather)}.version{font-size:13px;color:var(--muted)}.touch-only{display:none}body.touch .touch-only{display:inline}body.touch .mouse-only{display:none}.help-section{border-top:1px solid var(--line);margin-top:18px}.help-section .legend{font-size:13px}
+#tour{display:none;position:absolute;z-index:8;bottom:42px;left:50%;transform:translateX(-50%);align-items:center;gap:18px;padding:8px 8px 8px 20px;border:1px solid var(--line);border-radius:8px;background:white;box-shadow:var(--shadow);max-width:calc(100% - 40px)}#tour.on{display:flex}#tour strong{font:600 19px/1.2 var(--display)}#tour small{font-size:12px;color:var(--muted);margin-left:8px}#tour-stop{min-width:68px}.touring #map-key{display:none}.touring #options{right:24px}body.touring .maplibregl-ctrl-bottom-left{display:none}
+.maplibregl-ctrl-group button{width:38px;height:38px}.maplibregl-ctrl-bottom-left{left:auto;right:12px;bottom:38px}.maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0}.maplibregl-ctrl-bottom-right{right:4px;bottom:3px;z-index:8}.maplibregl-ctrl-attrib{font:10px/1.5 var(--sans);background:#fffffff0!important;border-radius:4px}.maplibregl-ctrl-attrib-inner{max-width:80vw}.maplibregl-ctrl-attrib-button{width:24px!important;height:24px!important}#loading{position:absolute;z-index:15;inset:var(--bar) 0 0;background:var(--paper);display:grid;place-items:center;transition:opacity .5s}#loading.done{opacity:0;pointer-events:none}#loading div{text-align:center;color:var(--muted);font-size:14px}#loading strong{display:block;font:600 30px var(--display);color:var(--ink);margin-bottom:12px}#loading i{display:block;width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--leather);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
+.thennow{margin-top:18px}.tn-frame{position:relative;overflow:hidden;border-radius:6px;touch-action:pan-y;cursor:ew-resize;user-select:none;aspect-ratio:4/3;background:#ddd}.tn-frame img{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;border-radius:0}.tn-then{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}.tn-line{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#fff;pointer-events:none}.tn-knob{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:var(--shadow)}.tn-knob:before{content:'◀ ▶';display:grid;place-items:center;height:100%;font-size:12px}.tn-tag{position:absolute;top:8px;padding:4px 8px;background:#202725bd;color:#fff;font-size:12px;border-radius:4px}.tn-tag-then{left:8px}.tn-tag-now{right:8px}.tn-range{position:absolute;left:0;bottom:0;width:100%;height:44px;opacity:0;pointer-events:none}.thennow:has(.tn-range:focus-visible) .tn-frame{outline:3px solid var(--leather);outline-offset:3px}.tn-btns{display:flex;gap:8px;margin-top:8px}.tn-btns .btn{flex:1}
+body.big{--base:18px}body.big :is(.intro-copy,.panel-summary,.facts,.story p,.ask-box input){font-size:18px}body.big :is(.btn,.text-btn,.addr,.feature-meta,.options-list .btn,.sources-content,.sources-content p,.version,.flow p,.how li){font-size:16px}body.big .panel-head h2{font-size:30px}body.big .name{font-size:16px;min-height:40px}body.big .intro-title{font-size:44px}body.big #intro{max-height:calc(100% - 155px)}
+@media(max-width:1000px) and (min-width:701px){#intro{width:310px;padding:22px}.intro-title{font-size:36px}.feature-link img{height:135px}.app-bar{padding:0 20px}.bar-actions{gap:12px}#panel{width:370px}body.panel-open #options{right:410px}}
+@media(max-height:780px) and (min-width:701px){#intro{padding:20px;top:88px;max-height:calc(100% - 143px)}.intro-title{font-size:34px;margin-bottom:10px}.intro-copy{margin-bottom:13px}.featured{margin-top:16px;padding-top:14px}.feature-link img{height:125px}.feature-title{font-size:23px}.browse-row{margin-top:13px}}
+@media(max-width:700px){:root{--bar:62px}.app-bar{padding:0 12px;gap:5px}.brand{gap:7px}.brand svg{width:22px;height:26px}.brand h1{font-size:20px}.bar-actions{gap:6px}.bar-actions .bar-control{padding:6px;min-width:36px;justify-content:center}.bar-actions .control-label{display:none}#help-btn{padding:6px;border:0}.bar-actions .share-top{min-width:36px;padding:7px;border:0}.bar-actions .share-label{display:none}.size-ico{font-size:17px}.app-bar .btn svg{width:21px}
+ #intro{top:74px;left:12px;right:12px;width:auto;padding:13px 15px;max-height:calc(40dvh - 12px);border-radius:8px}.eyebrow,.intro-copy{display:none}.intro-title{font-size:24px;line-height:1.1;letter-spacing:-.025em;margin:0 0 11px}.intro-title br{display:none}.tour-start{min-height:40px;font-size:14px;padding:8px}.tour-hint{font-size:11px;margin-top:5px}.intro-ask{min-height:38px;margin-top:8px;padding:6px 12px;font-size:14px}.ask-hint{display:none}.featured{padding-top:10px;margin-top:10px}.feature-link{display:grid;grid-template-columns:64px 1fr;gap:0 12px;align-items:center}.feature-link img{grid-column:1;grid-row:1/4;width:64px;height:52px;object-fit:cover}.feature-title{font-size:17px;margin:0}.feature-meta{font-size:10px;margin:1px 0}.feature-go{font-size:11px;margin:1px 0}.feature-go span{font-size:14px}.browse-row{margin-top:8px;padding-top:3px}#list-btn{min-height:30px;font-size:12px;padding:3px 0}.browse-row svg{width:17px;height:17px}
+ #options{top:auto;right:12px;bottom:112px}#options>summary{font-size:12px;min-height:40px;padding:7px 10px}.options-list{position:absolute;bottom:48px;right:0;max-height:52vh;overflow:auto;width:228px}body.panel-open #options,body.touring #options{right:12px;top:74px;bottom:auto}body.panel-open .options-list,body.touring .options-list{top:45px;bottom:auto}#map-mode{top:auto;bottom:160px;left:auto;right:12px;transform:none;font-size:11px}#map-key{left:12px;bottom:40px}#map-key>summary{font-size:10px;padding:7px 9px;gap:5px;min-height:36px}#map-key>summary svg{width:14px;height:14px}.key-content{width:270px;font-size:12px;bottom:44px}body.panel-open #map-key{display:none}
+ #panel{right:0;left:0;top:auto;bottom:28px;width:100%;height:42%;max-height:calc(100% - 110px);border-radius:15px 15px 0 0;border-width:1px 0 0}.panel-head{padding:15px 16px 12px;grid-template-columns:minmax(0,1fr) 38px;gap:4px 10px}.panel-head h2{font-size:22px}.panel-head .addr{font-size:12px}#close{width:38px;height:38px}.panel-summary{font-size:14px}#panel-body{padding:14px 16px 20px}.model-instruction{display:none}.model-btns{margin:8px 0}.model-btns .btn{font-size:12px;min-height:38px}.note.impression{font-size:11px;padding:7px 9px}.read-footer{display:flex;flex:none;border-top:1px solid var(--line);padding:3px 16px;background:white;justify-content:space-between;align-items:center}.read-footer button{font-size:12px;min-height:36px}#panel.expanded{height:75%}#panel[data-kind=content]{height:72%}#panel[data-kind=content] .read-footer{display:none}.read-footer small{font-size:10px;color:var(--muted)}#tour{left:12px;right:12px;bottom:40px;transform:none;max-width:none;justify-content:space-between;gap:8px;padding:7px 7px 7px 13px}#tour>span{min-width:0}#tour strong{font-size:16px;display:block}#tour small{margin:2px 0 0;font-size:11px;display:block}#tour .btn{font-size:13px;min-height:40px}.maplibregl-ctrl-bottom-left{bottom:40px;right:12px}.maplibregl-ctrl-group button{width:36px;height:36px}.maplibregl-ctrl-attrib{font-size:9px}.maplibregl-ctrl-attrib-inner{max-width:calc(100vw - 35px)}body.panel-open .maplibregl-ctrl-bottom-left{display:none}
+ body.big #intro{max-height:calc(47dvh - 30px)}body.big .intro-title{font-size:28px}body.big .feature-title{font-size:20px}body.big .feature-meta{font-size:12px}body.big .feature-go,body.big #list-btn{font-size:14px}body.big #panel{height:50%}body.big #panel.expanded,body.big #panel[data-kind=content]{height:77%}body.big .panel-head h2{font-size:25px}body.big .panel-head .addr{font-size:14px}body.big .read-footer button{font-size:14px}body.big .app-bar .bar-control{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#loading i{animation:none}*{scroll-behavior:auto!important}}
+/* MapLibre markers must remain absolute; relative positioning displaces later pins. */
+.pin{position:absolute}
+.pin.up{opacity:0!important;pointer-events:none;visibility:hidden}
+.pin:not(.film):not(.memory):not(.example):not(.invited):not(.landmark)::after{background:white;border-color:var(--brick)}
+.feature-image{display:block;height:166px;overflow:hidden;border-radius:5px;background:var(--paper)}
+.feature-image img{height:100%;transform:scale(1.35);object-position:50% 54%}
+@media(max-height:780px) and (min-width:701px){.feature-image{height:125px}}
+@media(max-width:1000px) and (min-width:701px){.feature-image{height:135px}}
+@media(max-width:700px){.feature-image{grid-column:1;grid-row:1/4;width:64px;height:52px}.feature-image img{width:100%;height:100%;transform:scale(1.4)}}
+/* The "Ask the map" button on the front card (3 Nov): on laptop-height screens the card gives it room, so "Browse all
+   places" still shows without scrolling the card. */
+@media(max-height:1000px) and (min-width:701px){.intro-copy{margin-bottom:16px}.intro-ask{margin-top:12px}.ask-hint{margin-top:5px}.featured{margin-top:16px;padding-top:14px}.feature-image{height:110px}}
+@media(max-height:780px) and (min-width:701px){.intro-title{margin-bottom:6px}.intro-ask{min-height:36px;margin-top:8px}.ask-hint{display:none}.featured{margin-top:12px;padding-top:10px}.feature-image{height:84px}}
+@media(max-width:700px) and (max-height:760px){.tour-hint{display:none}}
+
+body.big :is(.status,.kind,.fact-ref,.list-status,.note.impression,.model-instruction,.model-status,.story .who,.film-label,figcaption,.ask-box label,.ask-tries .btn,.answer .by,.sources .model-credit,.flow .model,.tour-hint,.read-footer small){font-size:14px}
+body.big :is(.answer,.empty,.key-content,.legend){font-size:16px}
+
+@media(max-width:700px){body.panel-open .bldg-label{display:none!important}}
+/* The cream haze over a tilted map reads as mist on a tall phone, where the buildings sit (Steve, 4 Nov) */
+@media(max-width:700px){#haze{display:none}}
+/* ?film: for filming a phone held up in front of a factory: no haze; once a card is open, no pins or labels */
+.th-film #haze{display:none}
+.th-film body.panel-open :is(.maplibregl-marker,.pin-name,.bldg-label,.landmark-name,.quarter-name){display:none!important}
+
+
+/* Told Here fix round */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.brand picture{display:block}.brand-logo{display:block;height:58px;width:auto}.brand-copy{display:block;text-align:left}.brand-tagline{display:block;font-size:12px;font-weight:400;line-height:1.4;color:var(--muted);margin-top:5px}.brand h1{font-size:28px}
+.feature-image{position:relative}.feature-image img{position:absolute;transform:none;width:175.5%;height:auto;max-width:none;left:-11.25%;top:-43.18%}
+.dot.quarter,.quarter-swatch{display:inline-block;width:20px;height:0;border:0;border-top:2px dashed #B4975A;background:none;vertical-align:middle;margin-right:5px}
+#panel-title:focus,#panel-title:focus-visible{outline:none}
+.name.quarter-name{border:1px solid #c79e48;background:#fffbef;color:#72510b;font-size:11px;font-weight:600;pointer-events:auto}
+.label-leaders{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden}.label-leaders line{stroke:#82796a;stroke-width:1;opacity:.65}
+@media(max-width:700px){.brand-logo{height:38px}.brand-tagline{display:none}.brand h1{font-size:22px}.feature-image img{transform:none;width:175.5%;height:auto;top:-29.23%}
+#panel{bottom:var(--credits-height,52px)}
+.maplibregl-ctrl-bottom-right{bottom:env(safe-area-inset-bottom,0px);max-width:100%;background:#fff}
+.maplibregl-ctrl-attrib{margin:0!important}.maplibregl-ctrl-attrib-inner{max-width:calc(100vw - 35px)}
+#map-key{bottom:calc(var(--credits-height,52px) + 8px)}
+.maplibregl-ctrl-bottom-left{bottom:calc(var(--credits-height,52px) + 8px)}
+#options{bottom:calc(var(--credits-height,52px) + 80px)}
+#tour{bottom:calc(var(--credits-height,52px) + 8px)}
+}
+
+.feature-image img.feature-photo{position:static;transform:none;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 10%}#intro .feature-credit{margin:8px 0 0;font-size:11px;color:var(--muted)}.feature-credit a{color:inherit}@media(max-width:700px){#intro .feature-credit{font-size:10px;margin:4px 0 0}}
+/* Intro (1 Nov): Steve's pin drops in, the speech mark sends out a voice ripple, and the last ripple opens the map
+   while the logo glides into the top bar. It doubles as the loading screen: it holds on the ripples until the map is ready. */
+#th-intro{position:fixed;inset:0;z-index:100;cursor:pointer}
+#th-intro .ti-white{position:absolute;inset:0;background:#fff}
+#th-intro .ti-logo{position:absolute;left:50%;top:50%;width:min(76vw,560px);aspect-ratio:1548/464;transform:translate(-50%,-50%);transform-origin:0 0}
+#th-intro .ti-logo img{position:absolute;display:block;max-width:none}
+#th-intro .ti-pin{left:-2.842%;top:0;width:29.974%;height:100%;animation:ti-drop 1s cubic-bezier(.3,.6,.4,1) both}
+#th-intro .ti-word{left:26.938%;top:21.552%;width:73.062%;height:47.198%;animation:ti-in .85s ease-out .85s both}
+#th-intro .ti-tag{left:30.362%;top:75%;width:62.984%;height:17.241%}
+#th-intro .ti-caret{position:absolute;left:30.362%;top:75%;width:.4%;height:17.241%;background:#1a4633;visibility:hidden;animation:tt-blink .8s steps(1) infinite}
+#th-intro .ti-ring{position:absolute;left:12.21%;top:40.95%;width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;border:2.5px solid #1a4633;border-radius:50%;opacity:0;animation:ti-ripple 2.2s cubic-bezier(.2,.6,.3,1) infinite;pointer-events:none}
+#th-intro .ti-ring:nth-child(2){animation-delay:1.45s}#th-intro .ti-ring:nth-child(3){animation-delay:2.15s}#th-intro .ti-ring:nth-child(1){animation-delay:.7s}
+#th-intro.opening .ti-ring{animation:none;opacity:0;transition:opacity .2s}
+#th-intro .ti-edge{position:absolute;border:3px solid #1a4633;border-radius:50%;pointer-events:none;opacity:0}
+@keyframes ti-drop{0%{transform:translateY(-70%);opacity:0}45%{opacity:1}70%{transform:translateY(3%)}85%{transform:translateY(-1.5%)}100%{transform:none;opacity:1}}
+@keyframes ti-in{from{opacity:0;transform:translateX(-2%)}to{opacity:1;transform:none}}
+@keyframes ti-ripple{0%{transform:scale(.55);opacity:0}12%{opacity:.7}100%{transform:scale(2.6);opacity:0}}
+html.th-intro-on .brand-logo{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#th-intro .ti-pin,#th-intro .ti-word,#th-intro .ti-tag{animation:none}#th-intro .ti-ring{display:none}}
+/* After the intro (Steve, 1 Nov): the front card slides in, its headline types itself, then the rest rises in turn. */
+html.th-card-wait #intro{opacity:0}
+#intro.th-card-in{animation:th-card .7s cubic-bezier(.2,.7,.2,1) both}
+#intro.th-card-in>.th-rise{animation:th-rise .55s ease-out both;animation-delay:calc(1.25s + var(--i) * .12s)}
+#intro .tt-ch{opacity:0}#intro .tt-ch.on{opacity:1}
+#intro .tt-caret{display:inline-block;width:0;position:relative}
+#intro .tt-caret::after{content:"";position:absolute;left:3px;top:-.8em;width:3px;height:.92em;background:#1a4633;animation:tt-blink .8s steps(1) infinite}
+@keyframes th-card{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes th-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tt-blink{50%{opacity:0}}
+/* 2 Nov: long memories fold to a short preview; more than 3 stories fold under "Show all" */
+.mem-more>summary,.more-stories>summary{cursor:pointer;color:var(--leather);font-weight:600;font-size:13px;padding:6px 0;min-height:36px;list-style:none}.mem-more>summary::-webkit-details-marker,.more-stories>summary::-webkit-details-marker{display:none}.mem-more[open]>summary{display:none}.mem-less{border:0;background:none;padding:6px 0;min-height:36px;color:var(--leather);font:600 13px var(--sans);cursor:pointer}.story.memory:has(.mem-more[open]) .mem-short{display:none}.more-stories{margin:0 0 12px}
+/* Who was here (firms, oldest first) and the photo strip with its viewer, 4 Nov */
+.firms{border-top:1px solid var(--line);margin-top:24px;padding-top:4px}.firms+.about-place{margin-top:0}.firms>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--leather);font-size:14px;min-height:44px}.firms-count{float:right;font-weight:500;font-size:12px;line-height:21px;color:var(--muted)}
+.firm-list{list-style:none;margin:0 0 6px;padding:0 0 0 18px;position:relative}.firm-list::before{content:'';position:absolute;left:4px;top:8px;bottom:14px;width:1.5px;background:var(--line)}.firm-list li{position:relative;padding:0 0 14px}.firm-list li::before{content:'';position:absolute;left:-18px;top:5px;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid var(--leather)}.firm-list li.today::before{background:var(--leather)}.firm-years{display:block;font-size:12px;font-weight:600;color:var(--muted)}.firm-name{display:block;font:600 16px/1.35 var(--display);margin:2px 0 1px;color:var(--ink)}.firm-list .today .firm-name{font:400 14px/1.5 var(--sans)}.firm-src{font-size:12px}.firm-note{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.photos{margin:22px 0 0}.photos-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 8px}.photos-head h3{margin:0}.photos-head span{font-size:12px;color:var(--muted)}.photo-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 6px;scrollbar-width:thin;overscroll-behavior-x:contain}.photo-strip .shot{flex:0 0 auto;width:148px;aspect-ratio:4/3;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--paper);cursor:zoom-in;scroll-snap-align:start;position:relative}.photo-strip.one .shot{width:100%;aspect-ratio:16/10}.photo-strip .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.photo-strip .shot:hover img{transform:scale(1.04)}.photo-strip .shot:focus-visible{outline:2px solid var(--leather);outline-offset:2px}.photos .strip-caption{font-size:12px;color:var(--muted);margin:2px 0 0}
+#viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#141917;color:#fff;overflow:hidden}#viewer::backdrop{background:#141917}#viewer .v-stage{position:absolute;inset:0 0 auto 0;bottom:var(--v-info,96px);display:flex;align-items:center;justify-content:center;padding:56px 64px 12px;touch-action:pan-y}#viewer .v-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:3px;user-select:none;-webkit-user-drag:none}#viewer .v-info{position:absolute;left:0;right:0;bottom:0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));background:#141917;font-size:13px;line-height:1.5;color:#c9d0cc}#viewer .v-info b{display:block;font:600 16px/1.35 var(--display);color:#fff}#viewer .v-info a{color:#d8e6e0}#viewer .v-count{position:absolute;top:22px;left:20px;font-size:12px;color:#a9b3ae;letter-spacing:.04em}#viewer .v-close,#viewer .v-nav{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}#viewer .v-close{top:12px;right:12px;font-size:26px}#viewer .v-nav{top:50%;transform:translateY(-50%)}#viewer .v-prev{left:12px}#viewer .v-next{right:12px}#viewer .v-nav[hidden]{display:none}#viewer button:hover{background:#ffffff33}#viewer button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:700px){.photo-strip .shot{width:132px}#viewer .v-stage{padding:52px 8px 8px}#viewer .v-nav{top:auto;bottom:calc(var(--v-info,96px) + 8px);transform:none;background:#00000066}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#list-btn">Skip to the place list</a>
+<div id="th-intro" aria-hidden="true" hidden><div class="ti-white"></div><div class="ti-edge"></div>
+ <div class="ti-logo"><div class="ti-rings"><i class="ti-ring"></i><i class="ti-ring"></i><i class="ti-ring"></i></div><img class="ti-pin" src="img/told-here-pin.svg" alt=""><img class="ti-word" src="img/told-here-wordmark.svg" alt=""><img class="ti-tag" src="img/told-here-tagline.svg" alt=""></div></div>
+<script>
+// The intro plays once per visit. ?nointro skips it, ?intro forces it; automated browsers (headless checks) skip it.
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (q.has("film")) document.documentElement.classList.add("th-film"); // filming a phone at a factory (4 Nov)
+  let seen = false; try { seen = sessionStorage.getItem("th-intro") === "seen"; } catch (e) {}
+  if (q.has("nointro") || (!q.has("intro") && (seen || navigator.webdriver))) return;
+  try { sessionStorage.setItem("th-intro", "seen"); } catch (e) {}
+  const root = document.documentElement, el = document.getElementById("th-intro");
+  const white = el.querySelector(".ti-white"), edge = el.querySelector(".ti-edge"), logo = el.querySelector(".ti-logo");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now();
+  el.hidden = false; root.classList.add("th-intro-on", "th-card-wait");
+  // "Every place has a voice." types itself under the name, a letter at a time, with a short pause between words.
+  // GLYPH_ENDS: where each letter ends, as a share of the tagline's width (measured from the SVG's letter shapes).
+  const tag = logo.querySelector(".ti-tag"), tagCaret = document.createElement("i");
+  const GLYPH_ENDS = [.0398, .0895, .1404, .1761, .2264, .3042, .3236, .3793, .4293, .483, .5581, .6126, .6564, .7317,
+    .8051, .8569, .8771, .9266, .9786, 1], WORD_ENDS = [4, 9, 12, 13];
+  tagCaret.className = "ti-caret"; logo.append(tagCaret);
+  if (!still) {
+    tag.style.clipPath = "inset(0 100% 0 0)";
+    let at = 1550;
+    setTimeout(() => (tagCaret.style.visibility = "visible"), 1250);
+    GLYPH_ENDS.forEach((f, i) => {
+      setTimeout(() => { tag.style.clipPath = `inset(0 ${(100 - f * 100).toFixed(2)}% 0 0)`;
+        tagCaret.style.left = `${(30.362 + f * 62.984 + 0.6).toFixed(2)}%`; }, at);
+      at += WORD_ENDS.includes(i) ? 190 : 65;
+    });
+    setTimeout(() => { tag.style.clipPath = "none"; tagCaret.remove(); }, at + 700);
+  }
+  let done = false, cardShown = false;
+  // The front card comes in as the map opens: it slides in, "Every factory has a story." types itself with a caret,
+  // then the rest rises in turn. A skipped intro just shows the card.
+  const cardIn = (quick) => {
+    if (cardShown) return; cardShown = true;
+    root.classList.remove("th-card-wait");
+    const c = document.getElementById("intro");
+    if (!c || quick || still) return;
+    const h = c.querySelector(".intro-title"), html = h.innerHTML, chars = [];
+    h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
+    [...h.childNodes].forEach((n) => {
+      if (n.nodeType !== 3) return;
+      const f = document.createDocumentFragment();
+      for (const ch of n.textContent) {
+        const sp = document.createElement("span"); sp.className = "tt-ch"; sp.setAttribute("aria-hidden", "true");
+        sp.textContent = ch; f.append(sp); chars.push(sp);
+      }
+      n.replaceWith(f);
+    });
+    const caret = document.createElement("span"); caret.className = "tt-caret"; caret.setAttribute("aria-hidden", "true");
+    h.prepend(caret);
+    const rest = [...c.children].slice([...c.children].indexOf(h) + 1);
+    rest.forEach((r, i) => { r.classList.add("th-rise"); r.style.setProperty("--i", i); });
+    c.classList.add("th-card-in");
+    const START = 380, PER = 50, typed = START + chars.length * PER;
+    chars.forEach((sp, i) => setTimeout(() => { sp.classList.add("on"); sp.after(caret); }, START + i * PER));
+    setTimeout(() => caret.remove(), typed + 1000);
+    setTimeout(() => { // back to the plain card, so nothing replays when the card is hidden and shown again
+      h.innerHTML = html; h.removeAttribute("aria-label"); c.classList.remove("th-card-in");
+      rest.forEach((r) => { r.classList.remove("th-rise"); r.style.removeProperty("--i"); });
+    }, typed + 1700);
+  };
+  const finish = (ms) => { cardIn(true); if (done) return; done = true;
+    el.style.transition = `opacity ${ms}ms`; el.style.opacity = 0;
+    setTimeout(() => { el.remove(); root.classList.remove("th-intro-on"); }, ms); };
+  const skip = () => finish(250);
+  el.addEventListener("pointerdown", skip); addEventListener("keydown", skip, { once: true });
+  setTimeout(() => finish(400), 10000); // a very slow map: the loading card underneath says why
+  const open = () => {
+    if (done) return;
+    if (still) return finish(400);
+    done = true; removeEventListener("keydown", skip); el.classList.add("opening");
+    const target = document.querySelector(".brand-logo").getBoundingClientRect(), from = logo.getBoundingClientRect();
+    const ring = logo.querySelector(".ti-ring").getBoundingClientRect();
+    const cx = from.left + from.width * .1221, cy = from.top + from.height * .4095, r0 = ring.width / 2;
+    const far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 8;
+    const k = target.width / from.width, phone = matchMedia("(max-width:700px)").matches;
+    logo.animate([{ transform: "translate(-50%,-50%)" },
+      { transform: `translate(${target.left - from.left - from.width / 2}px,${target.top - from.top - from.height / 2}px) scale(${k})` }],
+      { duration: 1500, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" });
+    if (phone) logo.querySelector(".ti-tag").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 750, fill: "forwards" });
+    const T = 1550, start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / T), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, r = r0 + (far - r0) * e;
+      const m = `radial-gradient(circle at ${cx}px ${cy}px, transparent ${r}px, #000 ${r + 1}px)`;
+      white.style.webkitMaskImage = white.style.maskImage = m;
+      Object.assign(edge.style, { left: `${cx - r}px`, top: `${cy - r}px`, width: `${2 * r}px`, height: `${2 * r}px`, opacity: String(.9 * (1 - t)) });
+      if (t > .5) cardIn();
+      if (t < 1) requestAnimationFrame(step);
+      else { root.classList.remove("th-intro-on"); el.remove(); }
+    };
+    requestAnimationFrame(step);
+  };
+  // Hold on the ripples until the map is ready, and give the pin, name and typed tagline their moment first (about
+  // 4 s; slowed on 1 Nov, Steve: "slow the site intro down a bit", then the tagline typed).
+  const go = () => setTimeout(open, Math.max(0, 4000 - (performance.now() - t0)));
+  if (root.dataset.mapReady) go(); else addEventListener("told-here:ready", go, { once: true });
+})();
+</script>
+<div id="map" role="region" aria-label="Map of Northampton's shoe factories"></div>
+<header class="app-bar">
+ <h1 class="sr-only">Told Here</h1><button class="brand" id="home-btn" aria-label="Told Here: return to the map"><picture><source media="(max-width:700px)" srcset="img/told-here-lockup-phone.svg" /><img class="brand-logo" src="img/told-here-lockup.svg" alt="" /></picture></button>
+ <nav class="bar-actions" aria-label="Main controls">
+  <button id="size-btn" class="bar-control" aria-pressed="false" aria-label="Text size: make text bigger"><span class="control-label" id="size-text">Text size</span><b class="size-ico" aria-hidden="true">A+</b></button>
+  <button id="help-btn" class="bar-control" aria-label="Help"><span class="control-label" id="help-btn-text">Help</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg></button>
+  <a class="btn share-top" id="share-top" href="share.html" aria-label="Share a memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 17c2-1.5 3-3.3 3-6 0-5-4.2-8-10-8S2 6.2 2 11c0 3 1.5 5 4 6v4l5-2h1c3 0 5-.7 7-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="share-label">Share a memory</span></a>
+ </nav>
+</header>
+<section id="intro" aria-labelledby="intro-title">
+ <p class="eyebrow">Northampton</p><h2 class="intro-title" id="intro-title">Every factory<br> has a story.</h2>
+ <p class="intro-copy">Explore the shoe factories and the lives behind them.</p>
+ <button id="street-btn" class="btn primary tour-start" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 14 9L7 21Z" fill="currentColor"/></svg>Start the tour</button>
+ <p class="tour-hint">Narrated tour · starts with sound</p>
+ <button id="intro-ask" class="intro-ask" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Ask the map a question</button>
+ <p class="ask-hint">Answered by Meta's Muse Spark Open</p>
+ <div class="featured"><button class="feature-link" id="feature-btn" aria-label="Explore Barratt’s Footshape Boot Works" disabled>
+  <span class="feature-image"><img class="feature-photo" src="img/barratts-front-1nov-v3.jpg" alt="Barratt’s Footshape Boot Works on Kingsthorpe Road" width="760" height="386"></span>
+  <span class="feature-title">Barratt’s</span><span class="feature-meta">Footshape Boot Works · Kingsthorpe Road</span>
+  <span class="feature-go">Explore this factory <span aria-hidden="true">→</span></span>
+ </button></div>
+ <div class="browse-row"><button id="list-btn" class="text-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h14M8 12h14M8 19h14" stroke="currentColor" stroke-width="2"/><circle cx="3" cy="5" r="1.6" fill="currentColor"/><circle cx="3" cy="12" r="1.6" fill="currentColor"/><circle cx="3" cy="19" r="1.6" fill="currentColor"/></svg>Browse all places</button></div>
+</section>
+<details id="options"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 18l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Map options<span class="chevron" aria-hidden="true">⌄</span></summary>
+ <div class="options-list"><button id="lower-btn" class="btn tool" type="button" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M7 21v-7h10v7M12 3v8m-3.5-3.5L12 11l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Lower the buildings</button><button id="ask-btn" class="btn tool" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg>Ask the map</button><hr><button id="then-btn" class="btn tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="2"/></svg><span id="then-text">Map in 1900</span></button><button id="trade-btn" class="btn tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="currentColor"/><circle cx="17" cy="9" r="3" fill="currentColor"/><circle cx="10" cy="17" r="3" fill="currentColor"/></svg><span id="trade-text">Trade buildings</span></button><hr><button id="sound-btn" class="btn tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="slash" d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="sound-text">Sound: off</span></button><button class="btn" id="reset-map-btn">↗ &nbsp; Show all places</button></div>
+</details>
+<div id="map-mode" hidden>Historic map · c.1900</div>
+<details id="map-key"><summary><span class="factory-key"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M2 25V12l7 4v-7l7 5V3h5l2 22H2Z"/><path fill="white" d="M6 20h3v3H6zm7 0h3v3h-3zm7 0h3v3h-3z"/></svg></span>Factory<span aria-hidden="true">·</span><span class="landmark-key"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M14 2 3 9v3h22V9L14 2ZM5 14h4v9H5zm7 0h4v9h-4zm7 0h4v9h-4zM3 24h22v3H3z"/></svg></span>Landmark<span class="chevron" aria-hidden="true">⌃</span></summary>
+ <div class="key-content"><h3>What’s on the map</h3><p>Choose a factory to explore its history and memories.</p><p><i class="key-dot published"></i>Published memory or film</p><p><i class="key-dot example"></i>Example from a public source</p><p><i class="key-dot invited"></i>Story invited, not yet shared</p><p>A small dot marks a memory’s status. The card explains what is known.</p><p><i class="quarter-swatch" aria-hidden="true"></i>Gold boundary: Boot and Shoe Quarter.</p></div>
+</details>
+<section id="help" hidden aria-labelledby="help-title">
+    <h2 id="help-title">How to use the map</h2>
+    <ul class="how">
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="19" cy="19" r="11" fill="#fffdf9" stroke="#8a4b24" stroke-width="2.5"/><path d="m27 27 10 10" stroke="#8a4b24" stroke-width="3" stroke-linecap="round"/></svg>
+        <span><b>Ask the map</b> a question about the shoe trade. Meta's Muse Spark Open finds the answer in the map's sources and takes you there.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="11" width="38" height="20" rx="10" fill="#fffdf9" stroke="#8a4b24" stroke-width="2"/><circle cx="13" cy="21" r="6" fill="#8a4b24"/><text x="13" y="25" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#fff" text-anchor="middle">i</text><path d="M23 21h12" stroke="#231c16" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span><span class="touch-only">Tap</span><span class="mouse-only">Click</span> a name or a pin to see its story.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#8a4b24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6v32M6 22h32M17 11l5-5 5 5M17 33l5 5 5-5M11 17l-5 5 5 5M33 17l5 5-5 5"/></g></svg>
+        <span><span class="touch-only">Drag with one finger</span><span class="mouse-only">Drag with the mouse</span> to move the map.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#8a4b24" stroke-width="2.5" stroke-linecap="round"><rect x="4" y="4" width="36" height="36" rx="8"/><path d="M14 22h16M22 14v16"/></g></svg>
+        <span><span class="touch-only">Pinch, or tap + and −,</span><span class="mouse-only">Scroll the mouse wheel, or click + and −,</span> to zoom in and out.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#8a4b24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M35 22a13 13 0 0 1-22.5 8.9M9 22a13 13 0 0 1 22.5-8.9"/><path d="M31.8 6.8l-.3 6.1-6.1-.3M12.2 37.2l.3-6.1 6.1.3"/></g></svg>
+        <span><span class="touch-only">Twist with two fingers</span><span class="mouse-only">Hold Ctrl and drag</span> to turn the map.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 30V19l7-6 7 6v11z" fill="#f3e6d9" stroke="#8a4b24" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="#8a4b24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 26a17 8 0 0 1-32 2"/><path d="M10 33l-4-5 6-1"/></g></svg>
+        <span>Open a factory, then <b>Walk round it</b> to go slowly round the building.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#8a4b24" stroke-width="2.5" stroke-linejoin="round"><path d="M6 36V20l8 5v-5l8 5v-5l8 5V8h8v28z" fill="#f3e6d9"/></g></svg>
+        <span><b>Start the tour</b> visits each factory as it rises.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><text x="5" y="31" font-family="system-ui,sans-serif" font-weight="700" font-size="17" fill="#8a4b24">A</text><text x="19" y="33" font-family="system-ui,sans-serif" font-weight="700" font-size="25" fill="#8a4b24">A+</text></svg>
+        <span><b>A+</b> makes all the writing bigger. <b>A</b> makes it smaller again.</span></li>
+    </ul>
+    <h2 class="help-sub">What the pins mean</h2>
+    <ul class="legend" aria-label="What the pins mean"></ul>
+    <p class="version">Real family memories are added only with full consent.</p>
+    <p class="version">Sounds (trimmed, faded and made quieter for the map):
+      <a href="https://freesound.org/people/YleArkisto/sounds/362217/" target="_blank" rel="noopener">'Old time clock from the 1960s'</a> and
+      <a href="https://freesound.org/people/YleArkisto/sounds/322582/" target="_blank" rel="noopener">'Steam whistle, old factory siren blowing'</a> by YleArkisto;
+      <a href="https://commons.wikimedia.org/wiki/File:WWS_Shoemakerspecializinginshoeuppersthinningofleather1.ogg" target="_blank" rel="noopener">'Thinning leather edges'</a> by Work With Sounds / Museum of Municipal Engineering;
+      <a href="https://commons.wikimedia.org/wiki/File:WWS_Shoemakerspress.ogg" target="_blank" rel="noopener">'Shoemaker's press'</a> by Work With Sounds / Werstas;
+      all <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+      Factory hum: <a href="https://freesound.org/people/neilraouf/sounds/431480/" target="_blank" rel="noopener">'Factory_Ambiance'</a> by neilraouf, CC0.
+      Rumble, clicks, page sounds and chime: made with ElevenLabs by Claude for Told Here.
+      Tour voice: Eleanor, an AI voice made with ElevenLabs, reading facts from the place cards.
+      Tour music: 'Old Northampton' from the Built on Boots score by Steve Hodges, made with Suno.</p>
+    <p class="version">Map in 1900: Ordnance Survey six-inch map, second edition (about 1900), reproduced with the permission of the
+      <a href="https://maps.nls.uk/" target="_blank" rel="noopener">National Library of Scotland</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+      Grey buildings: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, ODbL; heights from OpenStreetMap where known, otherwise estimated.</p>
+    <button class="btn help-close" type="button">Close</button>
+  </section>
+<div id="tour" role="status"><span><strong id="tour-name"></strong><small id="tour-count"></small></span><button id="tour-stop" class="btn" type="button">Stop</button></div>
+<dialog id="viewer" aria-label="Photo, full size"><span class="v-count" aria-live="polite"></span><button class="v-close" type="button" aria-label="Close">×</button><div class="v-stage"><img alt=""></div><button class="v-nav v-prev" type="button" aria-label="Previous photo">‹</button><button class="v-nav v-next" type="button" aria-label="Next photo">›</button><div class="v-info"></div></dialog>
+<dialog id="zoom" aria-label="Old plan, full size"><button class="zoom-close" type="button" aria-label="Close">×</button><img alt=""><p class="zoom-tip">Tap the plan to zoom in or out. Drag or scroll to look around.</p></dialog>
+<aside id="panel" role="region" aria-labelledby="panel-title">
+ <div class="panel-head"><h2 id="panel-title" tabindex="-1"></h2><div id="panel-address" class="addr"></div><button id="close" aria-label="Close place card"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2"/></svg></button></div>
+ <div id="panel-body"></div>
+ <div class="read-footer"><button class="text-btn" id="read-more" aria-expanded="false" aria-controls="panel-body">Read more ↑</button><small>Scroll to read the story</small></div>
+</aside>
+<div id="loading" role="status"><div><strong>Told Here</strong><i></i><span id="loading-text">Loading the map…</span></div></div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+
+const KIND = { record: "Record", reported: "Reported", family: "Family memory" };
+const STATUS = { film: "Film", memory: "Shared memory", invited: "Story invited", unconfirmed: "Not confirmed", example: "Example from a public source" };
+// What each kind of pin means, for the key. Only the kinds on the map are listed.
+const LEGEND = { "": "Film", memory: "Shared memory", example: "Example memory", invited: "Story invited", none: "Not confirmed",
+  street: "Street remembered, building not known", works: "Factory to see in 3D", coming: "Factory, 3D model coming",
+  trade: "The trade around the factories (tanneries, curriers, machinery, the union): tap Trade buildings",
+  landmark: "Landmark, to help you find your way", quarter: "Boot and Shoe Quarter" };
+const touch = matchMedia("(pointer: coarse)").matches;
+document.body.classList.toggle("touch", touch);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const map = new maplibregl.Map({
+  container: "map",
+  style: "https://tiles.openfreemap.org/styles/positron",
+  center: [-0.897, 52.2455], zoom: 14.2,
+  maxPitch: 85, // the tour comes down nearer street level (72), and to the street itself (84) at each stop
+  attributionControl: { compact: true, customAttribution: "Shoe Quarter: West Northants Council, OGL" }, // full credits, incl. the grey buildings, in How to use
+  antialias: devicePixelRatio < 2, // smooth model edges on ordinary screens; phones and retina screens don't need it
+});
+// The compass shows which way the map is turned; drag it to turn, tap it to face north again.
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
+// The map credits start folded into the (i) button, so the map stays clear for the demo (Steve, 1 Nov); a tap opens them.
+const foldCredits = () => { const a = document.querySelector(".maplibregl-ctrl-attrib");
+  if (a) { a.classList.remove("maplibregl-compact-show"); a.removeAttribute("open"); } };
+map.once("load", () => { foldCredits(); setTimeout(foldCredits, 500); });
+
+const panel = document.getElementById("panel");
+const body = document.getElementById("panel-body");
+const I = "";
+const FACTORY_ICON = '<svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M2 25V12l7 4v-7l7 5V3h5l2 22H2Z"/><path fill="white" d="M6 20h3v3H6zm7 0h3v3h-3zm7 0h3v3h-3z"/></svg>';
+const LANDMARK_ICON = '<svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M14 2 3 9v3h22V9L14 2ZM5 14h4v9H5zm7 0h4v9h-4zm7 0h4v9h-4zM3 24h22v3H3z"/></svg>';
+let returnFocus = null;
+let askRun = 0; // changes when a new question starts or the card closes, so an answer's map moves stop
+let overviewBounds = null;
+function presentPanel(kind = "content") {
+  if (!panel.classList.contains("open")) { returnFocus = document.activeElement; play("card-open"); }
+  const title = body.querySelector("h2"), address = body.querySelector(".addr");
+  document.getElementById("panel-title").textContent = title?.textContent || "Told Here";
+  document.getElementById("panel-address").textContent = address?.textContent || "";
+  title?.remove(); address?.remove();
+  panel.dataset.kind = kind;
+  panel.classList.add("open"); panel.classList.remove("expanded");
+  document.body.classList.add("panel-open");
+  document.getElementById("options").open = false;
+  document.getElementById("map-key").open = false;
+  body.scrollTop = 0;
+  document.getElementById("read-more").setAttribute("aria-expanded", "false");
+  document.getElementById("read-more").textContent = "Read more ↑";
+  requestAnimationFrame(() => { document.getElementById("panel-title").focus({ preventScroll: true }); map.triggerRepaint(); });
+}
+function overviewPadding() {
+  const intro = document.getElementById("intro");
+  return innerWidth <= 700 ? { top: intro.offsetHeight + 36, bottom: 160, left: 32, right: 40 }
+    : { top: 65, bottom: 60, left: intro.offsetWidth + 58, right: 140 };
+}
+function fitOverview(duration = 500) {
+  if (!overviewBounds) return;
+  map.stop();
+  map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+  map.fitBounds(overviewBounds, { padding: overviewPadding(), maxZoom: 15.5, pitch: 0, bearing: 0, duration: still ? 0 : duration });
+}
+function selectPlace(id) {
+  document.querySelectorAll("[data-map-place]").forEach((el) => el.classList.toggle("selected", el.dataset.mapPlace === id));
+}
+function closePanel(goHome = true) {
+  if (panel.classList.contains("open")) play("card-close");
+  stopWalk(); askRun++; panel.classList.remove("open", "expanded"); document.body.classList.remove("panel-open");
+  leaveModel(false); selectPlace(null);
+  if (goHome) fitOverview();
+  const focus = returnFocus?.isConnected && returnFocus.getClientRects().length ? returnFocus : document.getElementById("list-btn");
+  focus?.focus({ preventScroll: true }); returnFocus = null;
+}
+document.getElementById("close").onclick = () => closePanel();
+document.getElementById("home-btn").onclick = () => { stopTour(); closePanel(); document.getElementById("options").open = false; };
+document.getElementById("reset-map-btn").onclick = () => { stopTour(); closePanel(); document.getElementById("options").open = false; };
+document.getElementById("read-more").onclick = () => {
+  const expanded = panel.classList.toggle("expanded");
+  const btn = document.getElementById("read-more");
+  btn.setAttribute("aria-expanded", expanded); btn.textContent = expanded ? "Show more map ↓" : "Read more ↑";
+  if (current) requestAnimationFrame(() => { cutFor(current, [buildingView(current)]); map.easeTo({ ...buildingView(current), duration: still ? 0 : 350 }); });
+};
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || document.getElementById("zoom").open || document.getElementById("viewer").open) return; // the plan and photo viewers close themselves
+  const opts = document.getElementById("options"), key = document.getElementById("map-key");
+  if (opts.open) { opts.open = false; opts.querySelector("summary").focus(); }
+  else if (key.open) { key.open = false; key.querySelector("summary").focus(); }
+  else if (panel.classList.contains("open")) closePanel();
+  else if (document.body.classList.contains("touring")) { stopTour(); fitOverview(); }
+});
+document.addEventListener("pointerdown", (e) => {
+  for (const id of ["options", "map-key"]) { const d = document.getElementById(id); if (d.open && !d.contains(e.target)) d.open = false; }
+});
+for (const id of ["options", "map-key"]) document.getElementById(id).addEventListener("toggle", () => map.triggerRepaint());
+const attribution = document.querySelector(".maplibregl-ctrl-bottom-right");
+if (attribution) {
+  const reserveCredits = () => document.documentElement.style.setProperty("--credits-height", `${Math.ceil(attribution.getBoundingClientRect().height) + 12}px`);
+  new ResizeObserver(reserveCredits).observe(attribution);
+  reserveCredits();
+}
+let resizeTimer;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => {
+  measureNames();
+  if (document.body.classList.contains("touring")) return;
+  if (current) { cutFor(current, [buildingView(current)]); map.easeTo({ ...buildingView(current), duration: 0 }); }
+  else if (!panel.classList.contains("open")) fitOverview(0);
+}, 150); });
+let places = {};
+
+function pinClass(p) {
+  if (p.works && !p.stories.length) return "works";
+  if (p.model_coming) return "works coming"; // a factory waiting for its 3D model (round 21, 30 Oct)
+  const statuses = p.stories.map((s) => s.status);
+  let c = statuses.includes("film") ? "" : statuses.includes("memory") ? "memory" : statuses.includes("example") ? "example"
+    : statuses.includes("invited") ? "invited" : "none";
+  if (p.precision === "street") c += " street";
+  return ((p.works ? "works " : "") + (statuses.includes("film") ? "film " : "") + c).trim();
+}
+
+function render(p) {
+  const note = (["street", "approximate"].includes(p.precision) ? `<p class="note">${esc(p.precision_note)}</p>` : "")
+    + (p.model_coming ? `<p class="note">3D model coming. For now, the facts and their sources.</p>` : "");
+  const cards = p.stories.map((s) => {
+    if (s.status === "example") return example(s);
+    if (s.status === "memory") return shared(s);
+    const film = s.film ? `<video controls preload="metadata" playsinline src="${esc(s.film)}"></video><div class="film-label">${esc(s.film_label)}</div>` : "";
+    const see = s.see ? `<button class="btn see" type="button" data-place="${esc(s.see)}">Watch her film</button>` : "";
+    const src = s.source_kind ? `<span class="kind">${esc(KIND[s.source_kind])}</span>` : "";
+    return `<div class="story"><strong>${esc(s.title)}</strong><span class="status ${esc(s.status)}">${esc(STATUS[s.status])}</span><p>${src}${esc(s.summary)}</p>${film}${see}</div>`;
+  });
+  const stories = cards.length > 3 // 2 Nov: the first 3, then the rest under "Show all"
+    ? cards.slice(0, 3).join("") + `<details class="more-stories"><summary>Show all ${cards.length} memories</summary>${cards.slice(3).join("")}</details>`
+    : cards.join("") || `<p class="empty">No memories on the map here yet.</p>`;
+  const sources = p.facts.map((f, i) => `<li id="fact-source-${i}"><b>${esc(KIND[f.kind])}:</b> ${esc(f.text)} <a href="${esc(f.source)}" target="_blank" rel="noopener">Open source ↗</a></li>`).join("");
+  const facts = p.facts.length > 1 ? `<details class="about-place"><summary>About this place</summary><ul class="facts">${p.facts.slice(1).map((f,j) => { const i = j + 1; return `<li><span class="kind">${esc(KIND[f.kind])}</span>${esc(f.text)} <a class="fact-ref" href="#fact-source-${i}" data-source="fact-source-${i}" aria-label="Source for fact ${i+1}">[${i+1}]</a></li>`; }).join("")}</ul></details>` : "";
+  const photoPlan = plansOf(p).find((x) => x.src === p.photo?.src);
+  const photoImg = p.photo ? `<img src="${esc(p.photo.src)}" alt="${esc(p.photo.caption)}" loading="lazy">` : "";
+  const photo = p.photo ? `<figure>${photoPlan ? zoomButton(photoPlan, photoImg) : photoImg}<figcaption>${esc(p.photo.caption)}. <a href="#photo-source" data-source="photo-source">Photo credit</a></figcaption></figure>` : "";
+  const plan = plansOf(p).filter((x) => x !== photoPlan).map(planFigure).join("");
+  // 4 Nov: every photo on the card sits in one strip (the card's own photo first); a photo that is really an old plan
+  // (Manfield) keeps its plan figure.
+  const gallery = (p.photo && !photoPlan ? [p.photo] : []).concat(p.photos || []);
+  const photoCredit = (photoPlan ? `<p id="photo-source"><b>Photograph.</b> ${esc(p.photo.caption)}. <a href="${esc(p.photo.link)}" target="_blank" rel="noopener">${esc(p.photo.credit)}</a></p>` : "")
+    + (gallery.length ? `<h3>Photographs</h3><ol class="source-list">${gallery.map((ph) => `<li>${esc(ph.caption)}${ph.date ? `, ${esc(ph.date)}` : ""}. ${photoBy(ph)}.</li>`).join("")}</ol>` : "");
+  const pics = photoStrip(gallery) + (thenNowReady(p.then_now) ? thenNow(p.then_now) : photoPlan ? photo : "") + plan;
+  const summary = p.facts[0] ? `<p class="panel-summary">${esc(p.facts[0].text)} <a class="fact-ref" href="#fact-source-0" data-source="fact-source-0" aria-label="Source for the short account">[1]</a></p>` : "";
+  body.innerHTML = `<h2>${esc(p.name)}</h2><div class="addr">${esc(p.address)}</div>${summary}${note}<div class="model-slot"></div>
+    <h3>Memories</h3>${stories}${shareButton(p.home || p.id)}${firmsList(p)}${facts}${pics}<h3>Ask about this place</h3>${askBox(p.home || p.id)}
+    <details class="sources" id="place-sources"><summary>Sources and credits</summary><div class="sources-content">${photoCredit}${sources ? `<h3>Historical sources</h3><ol class="source-list">${sources}</ol>` : ""}<div class="model-sources"></div></div></details>`;
+  const sourceBody = body.querySelector(".sources-content");
+  body.querySelectorAll(".story .source, .thennow figcaption").forEach((credit) => sourceBody.append(credit));
+  body.querySelectorAll("[data-source]").forEach((link) => link.onclick = (e) => {
+    e.preventDefault(); body.querySelector("#place-sources").open = true;
+    body.querySelector(`#${link.dataset.source}`)?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  });
+  body.querySelectorAll(".ask-box").forEach(wireAsk);
+  body.querySelectorAll(".see").forEach((b) => (b.onclick = () => open(b.dataset.place)));
+  body.querySelectorAll(".thennow").forEach(wireThenNow);
+  body.querySelectorAll("[data-shot]").forEach((b) => (b.onclick = () => openViewer(gallery, +b.dataset.shot, b)));
+  presentPanel("factory");
+}
+
+// Who was here: every firm in the building, oldest first, each with a source we can link (data: "firms" on the card,
+// [{name, years, source, source_note?}], and "firms_today": {text, source}). Firm facts only: no maybes.
+function firmsList(p) {
+  const firms = p.firms || [];
+  if (!firms.length) return "";
+  const src = (url) => `<a class="firm-src" href="${esc(url)}" target="_blank" rel="noopener">Source ↗</a>`;
+  const rows = firms.map((f) => `<li><span class="firm-years">${esc(f.years)}</span><span class="firm-name">${esc(f.name)}</span>${src(f.source)}${f.source_note ? `<span class="firm-note">Also: ${esc(f.source_note)}</span>` : ""}</li>`);
+  if (p.firms_today) rows.push(`<li class="today"><span class="firm-years">Today</span><span class="firm-name">${esc(p.firms_today.text)}</span>${src(p.firms_today.source)}</li>`);
+  return `<details class="firms"><summary>Who was here<span class="firms-count">${firms.length} ${firms.length === 1 ? "firm" : "firms"}, oldest first</span></summary><ol class="firm-list">${rows.join("")}</ol></details>`;
+}
+
+// Photos: a strip of small pictures; a tap opens the viewer. Only pictures we may publish: Steve's own, or free
+// licences with their credit ("photos" on the card: src, thumb, caption, date, credit, licence, licence_link, link).
+const thumbOf = (ph) => ph.thumb || ph.src.replace(/width=\d+/, "width=480");
+const photoBy = (ph) => `Photo: ${ph.link ? `<a href="${esc(ph.link)}" target="_blank" rel="noopener">${esc(ph.credit)}</a>` : esc(ph.credit)}${ph.licence ? `, <a href="${esc(ph.licence_link)}" target="_blank" rel="noopener">${esc(ph.licence)}</a>` : ""}`;
+function photoStrip(list) {
+  if (!list.length) return "";
+  const n = list.length;
+  const shots = list.map((ph, i) => `<button class="shot" type="button" data-shot="${i}" aria-label="Open photo ${i + 1} of ${n}: ${esc(ph.caption)}"><img src="${esc(thumbOf(ph))}" alt="" loading="lazy"></button>`).join("");
+  const one = n === 1 ? `<p class="strip-caption">${esc(list[0].caption)}${list[0].date ? `, ${esc(list[0].date)}` : ""}</p>` : "";
+  return `<section class="photos"><div class="photos-head"><h3>Photos</h3>${n > 1 ? `<span>${n} photos</span>` : ""}</div><div class="photo-strip${n === 1 ? " one" : ""}">${shots}</div>${one}</section>`;
+}
+const viewer = document.getElementById("viewer"), viewerImg = viewer.querySelector(".v-stage img"), viewerInfo = viewer.querySelector(".v-info");
+let viewerShots = [], viewerAt = 0, viewerFrom = null;
+function showShot(i) {
+  viewerAt = (i + viewerShots.length) % viewerShots.length;
+  const ph = viewerShots[viewerAt], many = viewerShots.length > 1;
+  viewerImg.src = ph.src; viewerImg.alt = ph.caption;
+  viewerInfo.innerHTML = `<b>${esc(ph.caption)}</b>${ph.date ? `${esc(ph.date)}. ` : ""}${photoBy(ph)}.`;
+  viewer.querySelector(".v-count").textContent = many ? `${viewerAt + 1} of ${viewerShots.length}` : "";
+  viewer.querySelectorAll(".v-nav").forEach((b) => (b.hidden = !many));
+  viewer.style.setProperty("--v-info", `${viewerInfo.offsetHeight}px`);
+  if (many) new Image().src = viewerShots[(viewerAt + 1) % viewerShots.length].src; // the next one is ready when asked for
+}
+function openViewer(list, i, from) {
+  viewerShots = list; viewerFrom = from;
+  viewer.showModal(); showShot(i);
+  viewer.querySelector(".v-close").focus();
+}
+viewer.addEventListener("close", () => { viewerImg.removeAttribute("src"); viewerFrom?.focus(); });
+viewer.querySelector(".v-close").onclick = () => viewer.close();
+viewer.querySelector(".v-prev").onclick = () => showShot(viewerAt - 1);
+viewer.querySelector(".v-next").onclick = () => showShot(viewerAt + 1);
+viewer.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") showShot(viewerAt - 1);
+  else if (e.key === "ArrowRight") showShot(viewerAt + 1);
+});
+// A swipe moves between photos; a tap beside the photo (not on it) closes the viewer.
+let swipeX = null, swiped = false;
+const stage = viewer.querySelector(".v-stage");
+stage.addEventListener("pointerdown", (e) => { swipeX = e.clientX; swiped = false; });
+stage.addEventListener("pointerup", (e) => {
+  if (swipeX === null) return;
+  const dx = e.clientX - swipeX; swipeX = null;
+  if (Math.abs(dx) > 50 && viewerShots.length > 1) { swiped = true; showShot(viewerAt + (dx < 0 ? 1 : -1)); }
+});
+stage.addEventListener("click", (e) => { if (!swiped && e.target === stage) viewer.close(); swiped = false; });
+viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+window.addEventListener("resize", () => { if (viewer.open) viewer.style.setProperty("--v-info", `${viewerInfo.offsetHeight}px`); });
+
+// A memory someone shared from this map, on it only after the editor approved the card and they said yes to it.
+// Written by the editor's inbox into published.json "memories": { memory_id, place_ids, title, words, who, label }.
+// A long memory shows its first sentences, with "Read the whole memory" to open the rest in place (2 Nov).
+function shared(s) {
+  const full = s.words.join(" "), short = preview(full);
+  const words = short === full ? `<blockquote>“${esc(full)}”</blockquote>`
+    : `<blockquote class="mem-short">“${esc(short)}…”</blockquote><details class="mem-more"><summary>Read the whole memory</summary><blockquote>“${esc(full)}”</blockquote><button class="mem-less" type="button" onclick="this.closest('details').open = false">Show less</button></details>`;
+  return `<div class="story memory"><span class="status memory">${esc(STATUS.memory)}</span><strong>${esc(s.title)}</strong>
+    ${words}<p class="who">${esc(s.who)}</p><p class="film-label">${esc(s.label)}</p></div>`;
+}
+// Whole sentences up to about 240 characters (at least one); a single very long sentence is cut at a word.
+function preview(text, max = 240) {
+  const sentences = text.match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g) || [text];
+  let out = "";
+  for (const x of sentences) { if (out && (out + x).length > max) break; out += x; }
+  out = out.trim();
+  if (out.length > max + 120) out = out.slice(0, max).replace(/\s+\S*$/, "");
+  return out.length >= text.trim().length - 1 ? text.trim() : out.replace(/[.!?]+$/, "");
+}
+const memoryStory = (e) => ({ id: e.memory_id, status: "memory", title: e.title, words: e.words, who: e.who, label: e.label });
+
+// Then and now: drag the handle (or tap anywhere on the picture, or use the buttons) between an old and a new photo.
+// Data (places.json place, or a model's pin): "then_now": { "confirmed": true,
+//   "then": { "src", "year", "caption", "credit", "link", "licence" }, "now": { same } }.
+// Shown only when "confirmed" is true and both photos have a licence that allows public display, recorded here.
+// None is confirmed yet (29 Oct): photos come after Steve's photo trip, the archive visit and cloud round 20.
+function thenNowReady(t) {
+  return !!(t && t.confirmed && t.then?.src && t.now?.src && t.then.licence && t.now.licence && t.then.credit && t.now.credit);
+}
+function thenNow(t) {
+  const credit = (x, when) => `${when} (${esc(x.year)}): ${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.credit)}</a>` : esc(x.credit)}, ${esc(x.licence)}.`;
+  return `<figure class="thennow" style="--pos:50%">
+    <div class="tn-frame">
+      <img src="${esc(t.now.src)}" alt="${esc(t.now.caption || "Now")}" draggable="false" />
+      <img class="tn-then" src="${esc(t.then.src)}" alt="${esc(t.then.caption || "Then")}" draggable="false" />
+      <span class="tn-tag tn-tag-then">Then, ${esc(t.then.year)}</span><span class="tn-tag tn-tag-now">Now, ${esc(t.now.year)}</span>
+      <span class="tn-line" aria-hidden="true"><span class="tn-knob"></span></span>
+      <input class="tn-range" type="range" min="0" max="100" value="50" aria-label="Slide between then (${esc(t.then.year)}) and now (${esc(t.now.year)})" />
+    </div>
+    <div class="tn-btns"><button class="btn" type="button" data-pos="100">Then, ${esc(t.then.year)}</button><button class="btn" type="button" data-pos="0">Now, ${esc(t.now.year)}</button></div>
+    <figcaption>${credit(t.then, "Then")} ${credit(t.now, "Now")}</figcaption></figure>`;
+}
+function wireThenNow(fig) {
+  const frame = fig.querySelector(".tn-frame"), range = fig.querySelector(".tn-range");
+  const set = (v) => { v = Math.max(0, Math.min(100, v)); fig.style.setProperty("--pos", v + "%"); range.value = v; };
+  const fromX = (e) => set(((e.clientX - frame.getBoundingClientRect().left) / frame.offsetWidth) * 100);
+  frame.addEventListener("pointerdown", (e) => { frame.setPointerCapture(e.pointerId); fromX(e); e.preventDefault(); });
+  frame.addEventListener("pointermove", (e) => { if (frame.hasPointerCapture(e.pointerId)) fromX(e); });
+  range.addEventListener("input", () => set(+range.value));
+  fig.querySelectorAll("[data-pos]").forEach((b) => (b.onclick = () => set(+b.dataset.pos)));
+}
+
+// An old plan: the factory's own crop of a cleared Goad fire-insurance plan (models.json pin "plan": src, year, sheet,
+// caption, credit, link). A tap opens it full size; a tap on the big picture zooms to the plan's own pixels.
+// "plan" is one plan, or a list of them (1888, then 1899), shown oldest first.
+const plansOf = (p) => [].concat(p.plan || []).sort((a, b) => String(a.year).localeCompare(String(b.year)));
+function zoomButton(plan, img) {
+  return `<button class="zoom" type="button" data-zoom="${esc(plan.src)}" data-alt="${esc(plan.caption)}" aria-label="Open the plan full size">${img}<span class="zoom-hint">Tap to see it full size</span></button>`;
+}
+function planFigure(plan) {
+  return `<figure class="plan">${zoomButton(plan, `<img src="${esc(plan.src)}" alt="${esc(plan.caption)}" loading="lazy">`)}
+    <figcaption>${esc(plan.caption)}. <a href="${esc(plan.link)}" target="_blank" rel="noopener">${esc(plan.credit)}</a></figcaption></figure>`;
+}
+const zoomBox = document.getElementById("zoom");
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-zoom]");
+  if (!b) return;
+  const img = zoomBox.querySelector("img");
+  img.src = b.dataset.zoom; img.alt = b.dataset.alt || "";
+  zoomBox.classList.remove("full");
+  zoomBox.showModal();
+});
+zoomBox.querySelector("img").onclick = (e) => { // zoom in where the tap was
+  const img = e.currentTarget, fx = e.offsetX / img.clientWidth, fy = e.offsetY / img.clientHeight;
+  if (!zoomBox.classList.toggle("full")) return;
+  zoomBox.scrollLeft = fx * img.scrollWidth - zoomBox.clientWidth / 2;
+  zoomBox.scrollTop = fy * img.scrollHeight - zoomBox.clientHeight / 2;
+};
+zoomBox.querySelector(".zoom-close").onclick = () => zoomBox.close();
+
+// How it works: what happens to a memory, in plain words. Only models that really run in the code are named
+// (engine/memory_intake.py: Muse Voice Transcribe, Muse Spark, Muse Wonder).
+const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+function openHow() {
+  stopTour();
+  showHelp(false);
+  leaveModel(false);
+  body.innerHTML = `<h2>Help with Told Here</h2><div class="addr">Explore the map. Share a memory when you’re ready.</div>
+    <h3>Using the map</h3>${document.querySelector("#help .how").outerHTML}
+    <details class="help-section"><summary>Map key</summary>${document.querySelector("#help .legend").outerHTML}</details>
+    <h3>How memories are added</h3><p class="version">Real family memories are added only with full consent.</p>
+    <ol class="flow">
+      <li><span class="ico">${MIC}</span><div><b>You share a memory</b><p>Record a voice note on this map, or type it. People we invite can also send one on WhatsApp.</p></div></li>
+      <li><span class="ico meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <div><b>It is written down</b><p>Meta's speech model listens to your recording and writes down every word.</p><span class="model">Muse Voice Transcribe</span></div></li>
+      <li><span class="ico meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l3.5-1 9.5-9.5-2.5-2.5L6 15.5z" fill="currentColor"/><path d="M14 5l5 5" stroke="currentColor" stroke-width="2"/></svg></span>
+        <div><b>The words are tidied</b><p>Meta's AI turns what you said into clear sentences. It takes out the ums and repeats, and never adds anything. It also suggests where on the map your memory belongs.</p><span class="model">Muse Spark</span></div></li>
+      <li><span class="ico meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><b>Every line is checked</b><p>Our code checks each tidied line against your own words: every name, place and number must be yours. A second Meta model checks that the meaning has not changed.</p><span class="model">Muse Wonder</span></div></li>
+      <li><span class="ico yes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0" fill="currentColor"/></svg></span>
+        <div><b>You check it and say yes</b><p>We read it, then send you a private link. You see it exactly as it would appear, next to your own words. Nothing goes on the map until you say yes.</p></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></span>
+        <div><b>It appears on the map</b><p>Your memory sits at the factory, for your family and the town. You can take it off at any time from your link.</p></div></li>
+    </ol>
+    <h3>When you ask the map a question</h3>
+    <ol class="flow">
+      <li><span class="ico meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.3 9.3a2.8 2.8 0 1 1 3.9 2.6c-.8.4-1.2 1-1.2 1.9v.4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg></span>
+        <div><b>The map looks it up and shows you</b><p>Type a question about a factory. Meta's open model searches the map's own sources: the factory cards, Historic England and county heritage records, old maps and public memories. It flies the map to the place, opens its card and shows you the picture. It answers only from what it found, with the link for each fact, and our code checks every year and every link before you see it. If the map doesn't know, it says so and asks you to share a memory.</p><span class="model">Muse Spark Open</span></div></li>
+    </ol>
+    <a class="btn primary share-btn" href="share.html">${MIC}<span>Share a memory</span></a>`;
+  const credits = Array.from(document.querySelectorAll("#help .version")).slice(1).map((x) => x.outerHTML).join("");
+  body.insertAdjacentHTML("beforeend", `<details class="sources"><summary>Sources and credits</summary><div class="sources-content">${credits}</div></details>`);
+  presentPanel();
+}
+
+// ---------- Ask the map: an agent (1 Nov). Muse Spark Open searches the map's sources with tools and chooses what the
+// map shows; the page then plays it, one step at a time: fly to the place, open its card, show its picture
+// (web/lib/ask.js decides; the reply's "actions" name only real places and pictures, checked by code there).
+// On this Mac it asks the editor (8771); online it asks /api/ask. From a phone on the home network it can't (no https yet).
+const ASK_URL = ["127.0.0.1", "localhost"].includes(location.hostname) ? "http://127.0.0.1:8771/api/ask"
+  : location.protocol === "https:" ? "/api/ask" : null;
+const TRIES = ["Where did they make Barratt's boots?", "Show me Hawkins on the 1899 plan", "Who made boots for airmen?"];
+function askBox(placeId, tries = []) {
+  return `<div class="ask-box" data-place="${esc(placeId || "")}">
+    <form><label for="ask-${esc(placeId || "map")}">Your question</label>
+      <input id="ask-${esc(placeId || "map")}" name="q" maxlength="300" autocomplete="off" placeholder="${placeId ? "Ask about this place" : "Type your question"}">
+      <button class="btn primary" type="submit">Ask</button></form>
+    ${tries.length ? `<div class="ask-tries">${tries.map((t) => `<button class="btn" type="button">${esc(t)}</button>`).join("")}</div>` : ""}
+    <div class="ask-out" aria-live="polite"></div></div>`;
+}
+const PICTURE = { photo: "the photo", plan: "the old fire-insurance plan", then: "the old photo", now: "today's photo", model: "the 3D building" };
+const placeName = (id) => (places[id] ? (places[id].short || places[id].name).split(",")[0] : TRADE[id]?.name || "the place");
+// What the agent did, in plain words, for "How the map found this".
+function askSteps(r) {
+  const steps = r.trail.map((t) => (t.step === "search" ? `Searched the sources for “${esc(t.query)}”`
+    : t.step === "read" ? `Read everything the map has on ${esc(placeName(t.place))}` : "")).filter(Boolean);
+  for (const a of r.actions) steps.push(a.do === "fly_to" ? `Flew the map to ${esc(placeName(a.place))}`
+    : a.do === "open_card" ? `Opened the card for ${esc(placeName(a.place))}`
+    : a.do === "show_picture" ? `Showed ${PICTURE[a.picture] || "the picture"}` : "Offered you a way to share a memory");
+  steps.push("Our code checked every number and link against the sources");
+  return steps;
+}
+function answerBlock(r, question, placeId) {
+  const links = r.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(new URL(s.url).hostname.replace(/^www\./, ""))}</a> (${esc(s.about)})</li>`).join("");
+  const shown = [...new Set(r.actions.filter((a) => a.do === "open_card").map((a) => placeName(a.place)))];
+  const n = r.searched || 0;
+  const line = (n ? `Searched ${n} source${n === 1 ? "" : "s"}` : "Not something the map's sources cover") + (shown.length ? ` · showing ${shown.join(", then ")}` : "");
+  const invite = r.actions.find((a) => a.do === "invite_memory");
+  return `<div class="answer">${question ? `<p class="asked">You asked: “${esc(question)}”</p>` : ""}<p>${esc(r.answer)}</p>
+    ${links ? `<b>Sources</b><ul>${links}</ul>` : ""}<div class="ask-pic"></div>
+    <details class="agent"><summary>${esc(line)}</summary><ol>${askSteps(r).map((x) => `<li>${x}</li>`).join("")}</ol></details>
+    <p class="by">Answered by Meta's ${esc(r.model || "Muse Spark Open")}, only from the map's own sources.</p></div>
+    ${invite ? shareButton(invite.place || placeId || "", "Do you know? <u>Share a memory</u>") : ""}`;
+}
+// The picture the agent chose, under its answer: a photo with its credit, or the then-and-now slider set for it.
+function showPicture(where, id, pic, hint = "") {
+  const p = places[id], slot = where.querySelector(".ask-pic");
+  if (!p || !slot) return;
+  if ((pic === "then" || pic === "now") && thenNowReady(p.then_now)) {
+    const fig = body.querySelector(".thennow");
+    fig?.querySelector(`[data-pos="${pic === "then" ? 100 : 0}"]`)?.click();
+    fig?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "nearest" });
+  } else if (pic === "plan" && p.plan) {
+    // A year named in the question or the answer (1888, 1899) puts that plan first; otherwise oldest first.
+    const all = plansOf(p), first = all.filter((x) => String(hint).includes(String(x.year)));
+    slot.innerHTML = [...first, ...all.filter((x) => !first.includes(x))].map(planFigure).join("");
+    requestAnimationFrame(() => slot.classList.add("shown"));
+  } else if (pic === "photo" && p.photo) {
+    slot.innerHTML = `<figure><img src="${esc(p.photo.src)}" alt="${esc(p.photo.caption)}"><figcaption>${esc(p.photo.caption)}.
+      <a href="${esc(p.photo.link)}" target="_blank" rel="noopener">${esc(p.photo.credit)}</a></figcaption></figure>`;
+    requestAnimationFrame(() => slot.classList.add("shown"));
+  }
+}
+const pause = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
+// Plays the agent's actions. Stops if the visitor closes the card, goes elsewhere or asks again (askRun changes).
+async function playActions(r, question, box, out) {
+  const run = ++askRun, here = box.dataset.place;
+  let pinned = null; // the answer, shown at the top of the card the map opened
+  const gone = () => run !== askRun || (pinned && !pinned.isConnected);
+  for (const a of r.actions) {
+    const id = a.place, isHere = !!id && !!here && (id === here || places[id]?.home === here) && body.contains(box);
+    if (a.do === "fly_to" && !isHere) {
+      await pause(pinned ? 2800 : 900); // time to read before the map moves
+      if (gone()) return;
+      const p = places[id], t = TRADE[id], m = p?.model && MODELS[p.model];
+      if (t && tradeBtn.getAttribute("aria-pressed") !== "true") tradeBtn.click();
+      const view = m ? buildingView(m, 1.4) : { center: p ? [p.lon, p.lat] : [t.lon, t.lat], zoom: 17, pitch: 40, bearing: map.getBearing(), padding: cameraPadding() };
+      map.flyTo({ ...view, duration: still ? 0 : 2600, essential: true });
+      await arrive();
+    } else if (a.do === "open_card") {
+      if (gone()) return;
+      if (isHere) { pinned = out; continue; }
+      if (TRADE[id]) { openTrade(TRADE[id]); map.easeTo({ center: [TRADE[id].lon, TRADE[id].lat], zoom: 18, padding: cameraPadding(), duration: still ? 0 : 900 }); }
+      else open(id);
+      pinned = document.createElement("div");
+      pinned.className = "ask-pinned";
+      pinned.innerHTML = answerBlock(r, question, here);
+      body.prepend(pinned);
+      body.scrollTop = 0;
+    } else if (a.do === "show_picture" && pinned) {
+      await pause(1500);
+      if (gone()) return;
+      showPicture(pinned, id, a.picture, `${question || ""} ${r.answer || ""}`);
+    }
+  }
+}
+function wireAsk(box) {
+  const form = box.querySelector("form"), input = form.q, out = box.querySelector(".ask-out");
+  box.querySelectorAll(".ask-tries button").forEach((b) => (b.onclick = () => { input.value = b.textContent; form.requestSubmit(); }));
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const question = input.value.trim();
+    if (!question) return input.focus();
+    if (!ASK_URL) {
+      out.innerHTML = `<p class="note">Asking works on the demo computer for now. It will work on phones when the map goes online.</p>`;
+      return;
+    }
+    askRun++;
+    out.innerHTML = `<p class="note thinking"><i aria-hidden="true"></i>Searching the map's sources…</p>`;
+    form.querySelector("button").disabled = true;
+    try {
+      const r = await (await fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, place_id: box.dataset.place || null }) })).json();
+      if (!r.ok) throw new Error(r.error);
+      r.actions ||= []; r.trail ||= [];
+      out.innerHTML = answerBlock(r, null, box.dataset.place);
+      form.querySelector("button").disabled = false;
+      playActions(r, question, box, out);
+    } catch (err) {
+      out.innerHTML = `<p class="note">${esc(err.message || "Sorry, the map couldn't answer just now. Please try again.")}</p>`;
+      form.querySelector("button").disabled = false;
+    }
+  };
+}
+function openAsk() {
+  stopTour();
+  showHelp(false);
+  leaveModel(false);
+  body.innerHTML = `<h2>Ask the map</h2><div class="addr">Ask about Northampton's shoe factories. The map searches its own
+    sources, takes you to the place, and gives a link for each fact. If it doesn't know, it says so.</div>${askBox(null, TRIES)}`;
+  wireAsk(body.querySelector(".ask-box"));
+  presentPanel();
+  body.querySelector("input").focus();
+}
+document.getElementById("ask-btn").onclick = openAsk;
+document.getElementById("intro-ask").onclick = openAsk; // the same Ask, from the front card
+
+// The list: every factory and landmark as a large card with its stories. Tapping one goes to it on the map.
+function openList() {
+  stopTour();
+  showHelp(false);
+  leaveModel(false);
+  const factories = Object.values(places).sort((a, b) => (a.short || a.name).localeCompare(b.short || b.name));
+  const card = (p) => {
+    const states = [...new Set(p.stories.map((s) => STATUS[s.status]))];
+    const status = states.join(" · ") || "No published memories yet";
+    return `<li><button class="place-card" type="button" data-id="${esc(p.id)}"><strong>${esc((p.short || p.name).split(",")[0])}</strong>
+      <span class="addr">${esc(p.address.split(",")[0])}</span><span class="list-status">${p.model ? "3D building · " : ""}${esc(status)}</span>
+      <span class="go" aria-hidden="true">→</span></button></li>`;
+  };
+  const lm = Object.values(LANDMARKS).map((l) => `<li><button class="place-card landmark-card" type="button" data-landmark="${esc(l.id)}">
+    <strong>${esc(l.name)}</strong><span class="addr">${esc(l.address)}</span><span class="go" aria-hidden="true">→</span></button></li>`).join("");
+  body.innerHTML = `<h2>All the places</h2><div class="addr">Tap a place to go to it on the map.</div>
+    <h3>Factories</h3><ul class="place-list">${factories.map(card).join("")}</ul>
+    ${lm ? `<h3>Landmarks, to help you find your way</h3><ul class="place-list">${lm}</ul>` : ""}
+    <a class="btn primary share-btn" href="share.html">${MIC}<span>Share a memory</span></a>`;
+  body.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => open(b.dataset.id)));
+  body.querySelectorAll("[data-landmark]").forEach((b) => (b.onclick = () => openLandmark(LANDMARKS[b.dataset.landmark])));
+  presentPanel();
+}
+document.getElementById("list-btn").onclick = openList;
+
+// "Share a memory": a page of its own (share.html), with this place already chosen.
+function shareButton(id, text = "Did you or your family work here? <u>Share a memory</u>") {
+  return `<a class="btn primary share-btn" href="share.html${id ? `?place=${encodeURIComponent(id)}` : ""}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    <span>${text}</span></a>`;
+}
+
+// An example memory: words a real person gave to a public collection, quoted with the collection's permission.
+// Data (places.json story): { "status": "example", "title", "quote", "who" (as the source names them, with years),
+// "summary" (optional), "source": { "name", "link", "credit", "licence" } }. Never a person we made up.
+function example(s) {
+  const src = s.source || {};
+  const link = src.link ? `<a href="${esc(src.link)}" target="_blank" rel="noopener">${esc(src.name || "Source")}</a>` : esc(src.name);
+  return `<div class="story example"><span class="status example">${esc(STATUS.example)}</span>
+    <strong>${esc(s.title)}</strong>${s.quote ? `<blockquote>“${esc(s.quote)}”</blockquote>` : ""}
+    ${s.summary ? `<p>${esc(s.summary)}</p>` : ""}${s.who ? `<p class="who">${esc(s.who)}</p>` : ""}
+    <p class="source">Source: ${link}.${src.credit ? ` ${esc(src.credit)}.` : ""}${src.licence ? ` ${esc(src.licence)}.` : ""}</p></div>`;
+}
+
+function open(id) {
+  if (!places[id]) return;
+  selectPlace(id);
+  stopTour();
+  showHelp(false); // on a phone the open help would cover the card
+  const p = places[id];
+  render(p);
+  if (p.model) return showModel(MODELS[p.model]);
+  const wasUp = leaveModel(false);
+  // The pin goes in the space the card leaves free (above it on a phone, to its left on a computer).
+  map.easeTo({ center: [p.lon, p.lat], padding: cameraPadding(), duration: 600, ...(wasUp && { zoom: 15, pitch: 0, bearing: 0 }) });
+}
+
+// A landmark's card: what it is, and a walk round it. Landmarks have no stories; they are there to find your way.
+function openLandmark(l) {
+  stopTour();
+  showHelp(false);
+  leaveModel(false);
+  current = l;
+  document.body.classList.add("model-up");
+  body.innerHTML = `<h2>${esc(l.name)}</h2><div class="addr">${esc(l.address)}</div>
+    <div class="model-btns"><button class="btn primary walk-btn" type="button">Walk round it</button></div>
+    <p class="model-credit">To turn it yourself: ${touch ? "twist with two fingers" : "hold Ctrl and drag"}.</p>
+    <p class="model-status" role="status"></p>
+    <p class="about">${esc(l.text)}</p>
+    <p class="note">A landmark, to help you find your way.</p>
+    <p class="model-credit"><b>Artist's impression: modelled from photos.</b> ${l.credit} Placed on the map with
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>`;
+  body.querySelector(".walk-btn").onclick = () => walkRound(l);
+  if (l.load === "failed") modelStatus("The 3D building could not load on this device.");
+  else if (l.load !== "ready") modelStatus("Loading the building…");
+  if (l.load === "no") loadModel(l);
+  presentPanel();
+  requestAnimationFrame(() => map.flyTo({ ...buildingView(l), duration: still ? 0 : 2400, essential: true }));
+}
+
+// The Boot and Shoe Quarter: West Northamptonshire Council's conservation area (data/shoe-quarter.geojson).
+const QUARTER = [[-0.896808, 52.23801], [-0.879005, 52.247285]]; // its bounds, from that file
+function openQuarter() {
+  stopTour();
+  showHelp(false);
+  leaveModel(false);
+  document.body.classList.add("model-up"); // the top card shrinks to its name, so the area shows
+  body.innerHTML = `<h2>Boot and Shoe Quarter</h2><div class="addr">Around Kettering Road, Wellingborough Road and St Michael's Road</div>
+    <p class="about">Many of Northampton's shoe factories still stand here, among streets of terraced houses.
+      It has been a conservation area since 2011, so its old buildings are protected.</p>
+    <p class="note">The dashed line on the map shows its edge.</p>
+    <p class="model-credit">Boundary: West Northamptonshire Council, from
+      <a href="https://www.planning.data.gov.uk/entity/44005237" target="_blank" rel="noopener">planning.data.gov.uk</a>, under the
+      <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">Open Government Licence v3.0</a>.
+      Contains Ordnance Survey data © Crown copyright and database right 2026. See the council's
+      <a href="https://www.westnorthants.gov.uk/designated-heritage-assets/conservation-areas/conservation-area-appraisals" target="_blank" rel="noopener">conservation area appraisal</a>.</p>`;
+  presentPanel();
+  const pad = cameraPadding();
+  if (innerWidth > 700) pad.left = document.querySelector("header").offsetWidth + 40; // the whole area clear of the top card
+  map.easeTo({ ...map.cameraForBounds(QUARTER, { padding: pad, bearing: 0 }), pitch: 0, duration: still ? 0 : 1600 });
+}
+
+// A name chip with an "i": it opens the card for its place.
+function nameButton(cls, text, aria, onOpen) {
+  const b = document.createElement("button");
+  b.className = `name ${cls}`;
+  b.type = "button";
+  b.innerHTML = `${I}${esc(text)}`;
+  b.setAttribute("aria-label", aria);
+  b.onclick = (e) => { e.stopPropagation(); play("tap"); onOpen(); };
+  map.getContainer().appendChild(b);
+  return b;
+}
+
+// ---------- 3D factories: each model rises out of the map when you open its pin ----------
+// Models: out/reconstruction/ (Codex, 28-29 Oct), meshopt-compressed for phones (map/models/README.md).
+// Placement and credits: data/models.json. Each model's origin is the middle of its street front (Hawkins: the
+// street corner); glTF X runs along the front, Y up, -Z into the site. One building stands at a time, except in
+// "Raise every factory".
+const RISE_MS = 2000;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MODELS = {};
+// Landmarks stand all the time, to find your way by. Close in, a name shows above each one instead of its pin.
+const LANDMARKS = {}, NEAR = 16.5;
+let current = null; // the model or landmark whose card is open
+// The scene exists from the start, so a model can arrive before or after the map adds its 3D layer.
+const scene = new THREE.Scene();
+const camera3d = new THREE.Camera();
+scene.add(new THREE.HemisphereLight(0xfff4e6, 0x76664f, 1.5)); // warm sky, earth-brown ground (30 Oct: warmer light)
+const keyLight = new THREE.DirectionalLight(0xffe1bd, 2.3); // in each model's own frame: front left, a low warm sun
+keyLight.position.set(-6, 6, 7);
+const fillLight = new THREE.DirectionalLight(0xffffff, 0.65);
+fillLight.position.set(5, 5, -6);
+scene.add(keyLight, fillLight);
+const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); // nothing shows below street level
+let renderer;
+// Resolves when the camera move just started ends (at once if there was nothing to animate).
+const arrive = () => new Promise((r) => (map.isMoving() ? map.once("moveend", r) : r()));
+
+function prepareModel(m, into = MODELS) {
+  const o = maplibregl.MercatorCoordinate.fromLngLat(m.origin, 0);
+  const u = o.meterInMercatorCoordinateUnits();
+  const [a, b, c, d] = m.axes;
+  m.toMercator = new THREE.Matrix4().set(a * u, 0, b * u, o.x, c * u, 0, d * u, o.y, 0, u, 0, o.z, 0, 0, 0, 1);
+  const { x, z, height } = m.bounds;
+  const mid = new THREE.Vector3((x[0] + x[1]) / 2, 0, (z[0] + z[1]) / 2).applyMatrix4(m.toMercator);
+  m.centre = new maplibregl.MercatorCoordinate(mid.x, mid.y, 0).toLngLat().toArray();
+  m.bearing = m.view?.bearing ?? (Math.atan2(-b, d) * 180) / Math.PI; // look into the site (-Z), from the street
+  // What has to fit across the screen: the front, plus some for a deep site, whose front comes nearer the camera.
+  m.size = m.view?.size ?? Math.max(x[1] - x[0] + Math.max(0, z[1] - z[0] - 12) * 0.45, height * 2.2);
+  m.depth = height + 0.5; // metres below ground where the rise starts
+  Object.assign(m, { obj: null, load: "no", from: 0, to: 0, t0: 0, dur: RISE_MS, value: 0, up: false, waiting: false });
+  into[m.id] = m;
+}
+
+function easeInOut(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function riseValue(m, now) {
+  if (!m.t0) return m.value;
+  const t = Math.min(1, (now - m.t0) / m.dur);
+  m.value = m.from + (m.to - m.from) * easeInOut(t);
+  if (t === 1) m.t0 = 0;
+  return m.value;
+}
+function animateTo(m, target, ms) {
+  const now = performance.now();
+  m.from = riseValue(m, now);
+  if (target === 1 && m.from < 0.5) riseSound();
+  m.to = target;
+  m.dur = still ? 1 : Math.max(1, ms * Math.abs(target - m.from));
+  m.t0 = now;
+  m.pin?.classList.toggle("up", target > 0);
+  map.triggerRepaint();
+}
+
+function modelStatus(text) {
+  const el = body.querySelector(".model-status");
+  if (el) el.textContent = text;
+}
+function modelButton() {
+  const b = body.querySelector(".model-btn");
+  if (b) b.textContent = current?.up ? "Hide 3D model" : "See the building";
+}
+
+function cameraPadding() {
+  const card = panel.getBoundingClientRect();
+  if (innerWidth <= 700) return { top: 70, bottom: panel.classList.contains("open") ? card.height + 36 : 100, left: 12, right: 12 };
+  return { top: 70, bottom: 40, left: 35, right: panel.classList.contains("open") ? card.width + 44 : 35 };
+}
+function buildingView(m, wider = 0) {
+  const pad = cameraPadding();
+  const room = innerWidth - pad.left - pad.right;
+  // Barratt's 41 m front fills a 1070 px room at zoom 19.75; others scale by size. Phones go a little closer,
+  // as the card leaves the full width free.
+  const zoom = 19.75 + Math.log2(41.5 / m.size) + Math.min(0, Math.log2(Math.max(260, room) / 1070))
+    + (innerWidth <= 700 ? 0.35 : 0) - wider;
+  return { center: m.centre, zoom, pitch: m.view?.pitch ?? 60, bearing: m.bearing, padding: pad }; // the tall Lift Tower needs a flatter view
+}
+
+function riseWhenReady(m) {
+  if (!m.waiting || m.load !== "ready") return;
+  m.waiting = false;
+  animateTo(m, 1, RISE_MS);
+}
+
+function showModel(m) {
+  for (const other of Object.values(MODELS)) if (other !== m && (other.up || other.value > 0)) lower(other, 400);
+  current = m;
+  document.body.classList.add("model-up");
+  const slot = body.querySelector(".model-slot");
+  if (!slot) return;
+  slot.innerHTML = `<div class="model-btns"><button class="btn primary walk-btn" type="button">Walk round it</button><button class="btn model-btn" type="button"></button></div>
+    <p class="model-status" role="status"></p>
+    <p class="model-instruction">To turn it yourself: ${touch ? "twist with two fingers" : "hold Ctrl and drag"}.</p>`;
+  body.querySelector(".model-sources").innerHTML = `<h3>3D reconstruction</h3><p class="model-credit"><b>${esc(m.label)}${/estimated/i.test(m.credit) ? ". Some details estimated." : ""}</b>${m.note ? ` ${esc(m.note)}` : ""}</p><p class="model-credit">${m.credit} Placed on the map with <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>`;
+  body.querySelector(".model-btn").onclick = () => (m.up ? leaveModel(true) : showModel(m));
+  body.querySelector(".walk-btn").onclick = () => walkRound(m);
+  m.up = true;
+  modelButton();
+  if (m.load === "failed") modelStatus("The 3D building could not load on this device.");
+  else if (m.load !== "ready") modelStatus("Loading the building…");
+  if (m.load === "no") loadModel(m);
+  if (MACHINE[m.id]) play(MACHINE[m.id], { fade: 0.4 });
+  // The model rises once the camera has arrived, so the rise is the thing you watch.
+  m.waiting = true;
+  if (riseValue(m, performance.now()) > 0) animateTo(m, 0, 300); // replaying: sink first
+  requestAnimationFrame(() => {
+    cutFor(m, [buildingView(m)]);
+    map.flyTo({ ...buildingView(m), duration: still ? 0 : 2400, essential: true });
+    arrive().then(() => riseWhenReady(m));
+  });
+}
+
+function lower(m, ms) {
+  m.up = false;
+  m.waiting = false;
+  if (m.value > 0 || m.t0) animateTo(m, 0, ms);
+  m.pin?.classList.remove("up");
+}
+
+// Lower the open building when the person leaves it. Returns true if it was standing.
+function leaveModel(zoomOut) {
+  const m = current;
+  uncut();
+  current = null;
+  document.body.classList.remove("model-up");
+  modelButton();
+  modelStatus("");
+  const standing = Object.values(MODELS).filter((x) => x.up || x.value > 0);
+  standing.forEach((x) => lower(x, zoomOut ? 900 : 400));
+  if (!standing.length) return false;
+  if (zoomOut) map.easeTo({ center: m ? m.origin : map.getCenter(), zoom: 16, pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 1400 });
+  return true;
+}
+
+// "Walk round it": one slow full turn around the open building. Any drag, pinch or scroll stops it.
+let walk = 0;
+function stopWalk() { cancelAnimationFrame(walk); walk = 0; }
+function walkRound(m) {
+  stopWalk();
+  if (current !== m) return;
+  // Slower past the best side, faster round the back: speed 1 - 0.6 cos(angle from the front), one turn in about 24 s.
+  const b0 = map.getBearing(), rate = 360 / (24 * 0.8);
+  let turned = 0, last = performance.now();
+  const step = (now) => {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    turned = still ? 360 : Math.min(360, turned + rate * (1 - 0.6 * Math.cos(((b0 + turned - m.bearing) * Math.PI) / 180)) * dt);
+    map.setBearing(b0 + turned);
+    walk = turned < 360 && current === m ? requestAnimationFrame(step) : 0;
+  };
+  walk = requestAnimationFrame(step);
+}
+["mousedown", "touchstart", "wheel"].forEach((e) => map.on(e, stopWalk));
+
+// Names beside the pins, so people can find a factory by name: to the right of the pin, or else to the left,
+// above or below. A name never covers another name or pin; where there is no room, the one earlier in the tour
+// shows (Hawkins and Tricker's face each other across St Michael's Road) and the rest appear as you zoom in.
+const names = [];
+const labelLeaders = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+labelLeaders.classList.add("label-leaders"); labelLeaders.setAttribute("aria-hidden","true");
+map.getCanvasContainer().append(labelLeaders);
+// Pins that would sit on top of each other when zoomed out (Hawkins under Tricker's on a phone, 3 Nov) are pushed apart
+// on screen, just far enough that each one can be tapped. Close in there is room, so every pin stays at its own front
+// door. Names and leader lines then use the moved spot (pts is changed in place).
+const PIN_GAP = 34; // px between pin centres; a pin's tap box is 44 px, so 34 keeps each centre off its neighbour's box
+function spreadPins(pts) {
+  const live = names.map((n, i) => (n.pin && !n.pin.classList.contains("up") ? i : -1)).filter((i) => i >= 0);
+  const at = pts.map((p) => ({ x: p.x, y: p.y }));
+  for (let pass = 0; pass < 8; pass++) {
+    let moved = false;
+    for (let a = 0; a < live.length; a++) for (let b = a + 1; b < live.length; b++) {
+      const p = at[live[a]], q = at[live[b]];
+      let dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy);
+      if (d >= PIN_GAP) continue;
+      if (d < 0.01) { dx = 1; dy = 0; d = 1; } // the same spot: side by side
+      const push = (PIN_GAP - d) / 2;
+      p.x -= (dx / d) * push; p.y -= (dy / d) * push; q.x += (dx / d) * push; q.y += (dy / d) * push;
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  names.forEach((n, i) => {
+    if (!n.marker) return;
+    const off = [Math.round(at[i].x - pts[i].x), Math.round(at[i].y - pts[i].y)];
+    if (off[0] !== n.off?.[0] || off[1] !== n.off?.[1]) { n.off = off; n.marker.setOffset(off); }
+    pts[i].x = at[i].x; pts[i].y = at[i].y;
+  });
+}
+function placeNames() {
+  const canvas = map.getCanvas(), w = canvas.clientWidth, h = canvas.clientHeight;
+  const close = map.getZoom() >= NEAR;
+  const focusedModel = current?.up || document.body.classList.contains("touring");
+  for (const l of Object.values(LANDMARKS)) l.pin?.classList.toggle("up", close && !!l.obj);
+  const hit = (r, o) => r.x < o.x + o.w + 4 && o.x < r.x + r.w + 4 && r.y < o.y + o.h + 2 && o.y < r.y + r.h + 2;
+  const pts = names.map((n) => map.project(n.at));
+  spreadPins(pts);
+  const pins = pts.map((pt, i) => (!names[i].pin || names[i].pin.classList.contains("up") ? null : { x: pt.x - 9, y: pt.y - 9, w: 18, h: 18, landmark: names[i].order >= 100 }));
+  const canvasRect = canvas.getBoundingClientRect();
+  const taken = ["intro", "options", "map-key", "panel", "map-mode"].map((id) => document.getElementById(id)).filter((el) => el && el.getClientRects().length).map((el) => {
+    const r=el.getBoundingClientRect(); return { x:r.left-canvasRect.left-5, y:r.top-canvasRect.top-5, w:r.width+10, h:r.height+10 };
+  });
+  const panelCount = taken.length;
+  let shown = 0; const detailed = map.getZoom() >= 15.6;
+  const maxLabels = detailed ? Infinity : innerWidth <= 700 ? 5 : 10;
+  names.forEach((n, i) => {
+    const pt = pts[i];
+    let sides = (n.pin ? [[18, -n.h / 2], [-18 - n.w, -n.h / 2], [-n.w / 2, -16 - n.h], [-n.w / 2, 16]] : [[-n.w / 2, -n.h / 2]]) // an area's name sits on its point
+      .map(([dx, dy], k) => ({ x: k < 2 ? pt.x + dx : Math.min(w - n.w - 6, Math.max(6, pt.x + dx)), y: pt.y + dy, w: n.w, h: n.h }));
+    if (!n.pin) for (const dy of [-n.h-24,24,-n.h-52,52]) sides.push({x:Math.max(6,Math.min(w-n.w-6,pt.x-n.w/2)),y:pt.y+dy,w:n.w,h:n.h});
+    if (detailed && n.pin && n.order < 100) {
+      // More slots around dense groups; use the closest free slot first.
+      for (const gap of [42, 74, 106, 138]) for (const dx of [-n.w-18, -n.w/2, 18]) {
+        for (const dy of [-gap-n.h, gap]) sides.push({ x:Math.max(6, Math.min(w-n.w-6,pt.x+dx)), y:Math.max(6, Math.min(h-n.h-6,pt.y+dy)), w:n.w, h:n.h });
+      }
+    }
+    const off = pt.x < 0 || pt.x > w || pt.y < 0 || pt.y > h; // a name whose pin is off the screen would point at nothing
+    let r = off || focusedModel || (shown >= maxLabels && n.pin) || (n.pin && n.order >= 100 && map.getZoom() < 15) || n.pin?.classList.contains("up") ? null
+      : sides.find((r) => r.x > 0 && r.x + r.w < w && r.y > 0 && r.y + r.h < h
+        && !taken.some((o) => hit(r, o)) && !pins.some((o, j) => o && j !== i && !(o.landmark && n.order < 100) && hit(r, o))); // a factory's name may cover a landmark's diamond
+    // At street zoom, never drop a visible factory's name just because the nearest slot is crowded.
+    if (!r && detailed && !off && !focusedModel && n.pin && n.order < 100 && !n.pin.classList.contains("up")) {
+      const panels = taken.slice(0, panelCount);
+      const candidates = sides.filter(r => r.x >= 0 && r.x+r.w <= w && r.y >= 0 && r.y+r.h <= h && !panels.some(o => hit(r,o)));
+      const overlap = r => taken.reduce((sum,o) => sum + Math.max(0,Math.min(r.x+r.w,o.x+o.w)-Math.max(r.x,o.x))*Math.max(0,Math.min(r.y+r.h,o.y+o.h)-Math.max(r.y,o.y)),0);
+      candidates.sort((a,b) => overlap(a)-overlap(b)); r = candidates[0] || null;
+    }
+    n.el.classList.toggle("on", !!r);
+    if (n.leader) {
+      n.leader.style.display = r && detailed && n.order < 100 ? "" : "none";
+      if (r) { n.leader.setAttribute("x1",pt.x); n.leader.setAttribute("y1",pt.y); n.leader.setAttribute("x2",Math.max(r.x,Math.min(r.x+r.w,pt.x))); n.leader.setAttribute("y2",Math.max(r.y,Math.min(r.y+r.h,pt.y))); }
+    }
+    if (!r) return;
+    if (n.pin) shown++; taken.push(r);
+    n.el.style.transform = `translate(${r.x}px, ${r.y}px)`;
+  });
+}
+
+// Name labels above risen buildings, placed each frame from the same projection the model is drawn with.
+function placeLabels(proj) {
+  const canvas = map.getCanvas(), w = canvas.clientWidth, h = canvas.clientHeight;
+  const close = map.getZoom() >= NEAR && !document.body.classList.contains("touring");
+  for (const m of [...Object.values(MODELS), ...Object.values(LANDMARKS)]) {
+    if (!m.labelEl) continue;
+    const on = !document.body.classList.contains("touring") && (!current?.up || m === current) && !!proj && !!m.obj && (m.landmark ? close : m.value > 0.6);
+    if (on) {
+      const { x, z, height } = m.bounds;
+      const top = new THREE.Vector4((x[0] + x[1]) / 2, height + 3, (z[0] + z[1]) / 2, 1)
+        .applyMatrix4(new THREE.Matrix4().copy(proj).multiply(m.toMercator));
+      if (top.w > 0) {
+        m.labelEl.style.transform = `translate(${((top.x / top.w + 1) / 2) * w}px, ${((1 - top.y / top.w) / 2) * h - 8}px) translate(-50%, -100%)`;
+      }
+      m.labelEl.classList.toggle("on", top.w > 0);
+    } else m.labelEl.classList.remove("on");
+  }
+}
+
+const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);
+function loadModel(m) {
+  if (m.loading) return m.loading;
+  m.load = "loading";
+  m.loading = loader.loadAsync(m.file).then((gltf) => {
+    gltf.scene.traverse((o) => {
+      if (!o.material) return;
+      o.material.clippingPlanes = [ground];
+      if (m.landmark) Object.assign(o.material, { metalness: 0, roughness: 0.92 }); // big pale walls caught a white glare
+      // The low sun drew a bright streak across rows of shiny window glass (Steve, 31 Oct): keep every surface matt.
+      else Object.assign(o.material, { metalness: 0, roughness: Math.max(o.material.roughness ?? 1, 0.7) });
+    });
+    m.obj = gltf.scene;
+    m.obj.visible = false;
+    scene.add(m.obj);
+    m.load = "ready";
+    if (current === m) modelStatus("");
+    if (!map.isMoving()) riseWhenReady(m); // the camera arrived before the model did
+    map.triggerRepaint();
+  }, (err) => {
+    console.error(`${m.id} model did not load:`, err);
+    m.load = "failed";
+    if (current === m) modelStatus("The 3D building could not load on this device.");
+  });
+  return m.loading;
+}
+
+const buildingLayer = {
+  id: "factory-models", type: "custom", renderingMode: "3d",
+  onAdd(m, gl) {
+    renderer = new THREE.WebGLRenderer({ canvas: m.getCanvas(), context: gl });
+    renderer.autoClear = false;
+    renderer.localClippingEnabled = true;
+  },
+  render(gl, matrix) {
+    const now = performance.now();
+    const all = Object.values(MODELS);
+    const shown = all.filter((m) => riseValue(m, now) > 0.0001 && m.obj)
+      .concat(Object.values(LANDMARKS).filter((l) => l.obj));
+    const proj = new THREE.Matrix4().fromArray(matrix);
+    placeLabels(proj);
+    if (renderer && shown.length) {
+      renderer.resetState();
+      for (const m of shown) { // each model has its own placement, so each is drawn on its own
+        m.obj.visible = true;
+        m.obj.position.y = m.landmark ? 0 : -m.depth * (1 - m.value);
+        camera3d.projectionMatrix.copy(proj).multiply(m.toMercator);
+        renderer.render(scene, camera3d);
+        m.obj.visible = false;
+      }
+    }
+    if (all.some((m) => m.t0)) map.triggerRepaint();
+  },
+};
+
+// ---------- "Raise every factory": the camera visits each one in turn and it rises; they stay up ----------
+// West to east, then back to St Michael's Road, where Hawkins and Tricker's face each other across the street.
+// 31 Oct: Express Boot, Speedwell and Globe joined (11 stops, about 2 min 20 s). Miller stands next to Express Boot
+// and Vulcan's rear is schematic, so both stay on the map but off the tour.
+const TOUR = ["st-james-works", "churchs", "barratt", "express-boot", "speedwell-works", "manfield", "true-form", "crockett-jones",
+  "trickers", "globe-leather-works", "hawkins"];
+// At each stop the camera arrives a little to one side of the best side and walks part of the way round, past it,
+// while the building rises. Eleven stops of about 12 s (fly, turn, street view), plus the last view: about 2 min 20 s.
+// Low and close, as if standing in the street (Steve, 30 Oct): pitch 72 and a little nearer than the card's view.
+const TURN = 90, FLY_MS = 3000, TURN_MS = 4400, // 90 (was 64): corner sites show both streets (Steve, 30 Oct)
+  TOUR_PITCH = 72, TOUR_CLOSER = 0.45, STREET_MS = 2600, STREET_HOLD = 2200;
+const smooth = (t) => (1 - Math.cos(Math.PI * t)) / 2;
+const streetBtn = document.getElementById("street-btn");
+const tourBox = document.getElementById("tour");
+let touring = 0; // a new number for each tour, so a stopped tour's steps do nothing
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function nameOf(m) {
+  const p = places[m.pinId];
+  if (!p) return m.id;
+  return innerWidth <= 700 ? (p.short || p.name).split(",")[0] : p.name; // a phone has room for "Barratt's" only
+}
+
+// The camera at fraction t of the turn round building m (0 = arrival, 1 = the end of the turn).
+// Seen this low, a building stands up from the middle of the view, so it is moved down to leave room above its roof.
+// A phone is narrow: it stays a little further back.
+function tourCamera(m, t) {
+  const phone = innerWidth <= 700, view = buildingView(m, phone ? -0.1 : -TOUR_CLOSER);
+  view.padding = { ...view.padding, top: view.padding.top + (phone ? 190 : 110) };
+  const [from, to] = m.view?.turn ?? [view.bearing - TURN / 2, view.bearing + TURN / 2]; // a building may set its own turn
+  return { ...view, pitch: TOUR_PITCH, bearing: from + (to - from) * t };
+}
+
+// The street-level moment at the end of each stop: low over the street in front of the best side, looking at it.
+// Far enough back that the front fits across a computer screen (a phone shows its middle), and never inside another
+// factory. The camera is a few metres up for a small front, higher for a big one (it can't tilt past 85 degrees).
+const STREET_PITCH = 82;
+function modelRing(m, grow = 0) { // the model's ground outline, in Mercator units
+  const { x, z } = m.bounds;
+  return [[x[0] - grow, z[0] - grow], [x[1] + grow, z[0] - grow], [x[1] + grow, z[1] + grow], [x[0] - grow, z[1] + grow]].map(([a, b]) => {
+    const v = new THREE.Vector3(a, 0, b).applyMatrix4(m.toMercator);
+    return [v.x, v.y];
+  });
+}
+function streetCamera(m) {
+  if (m.view?.street === false) return null;
+  const phone = innerWidth <= 700, pad = cameraPadding();
+  const top = pad.top + innerHeight * (phone ? 0.42 : 0.4); // the street low on the screen, the building above it
+  const f = map.transform.cameraToCenterDistance; // pixels: the camera's focal length
+  const width = m.size * (phone ? 0.55 : 1.1), height = m.bounds.height;
+  const above = Math.atan((top + (innerHeight - pad.bottom)) / 2 / f) - ((90 - STREET_PITCH) * Math.PI) / 180;
+  let front = Math.max(width / 2 / ((innerWidth / 2 - 10) / f), (height * 1.15) / Math.tan(above));
+  front = Math.min(60, Math.max(22, front)); // metres from the front to the camera
+  // From the middle of the outline to its edge, towards the camera.
+  const { x, z } = m.bounds, own = (Math.atan2(-m.axes[1], m.axes[3]) * 180) / Math.PI;
+  const phi = ((m.bearing - own) * Math.PI) / 180;
+  const edge = Math.min((x[1] - x[0]) / 2 / Math.max(0.01, Math.abs(Math.sin(phi))), (z[1] - z[0]) / 2 / Math.max(0.01, Math.abs(Math.cos(phi))));
+  const perPx = (40075016.686 * Math.cos((m.centre[1] * Math.PI) / 180)) / 512, s = Math.sin((STREET_PITCH * Math.PI) / 180);
+  const others = Object.values(MODELS).filter((o) => o !== m).map((o) => modelRing(o, 3));
+  for (; front >= 12; front -= 3) { // step in if that spot is inside another factory
+    const cam = { center: m.centre, zoom: Math.log2((f * perPx * s) / (edge + front)), pitch: STREET_PITCH, bearing: m.bearing,
+      padding: { ...pad, top } };
+    if (!others.some((r) => inPoly(cameraGround(cam), r))) return cam;
+  }
+  return null;
+}
+
+// Stops that follow Eleanor's words (view.parts, 31 Oct): True-Form's two buildings, 110 m apart; Tricker's floor by
+// floor; Express Boot's gables; Hawkins' corner then its later range. Each part is a camera: either square to a front
+// given in model metres (x, z, face, w), or the model's own view turned to `bearing`. `closer` adds zoom, `pitch` tilts,
+// `low` puts the street lower on the screen (a fraction of its height), so the camera looks further up the front.
+// `at` is when she reaches it (seconds into her line); `swing` is the slow turn while she talks about it.
+function partCamera(m, part, turn = 0) {
+  let centre = m.centre, look = part.bearing ?? m.bearing;
+  if (part.x !== undefined) {
+    const at = (x, z) => new THREE.Vector3(x, 0, z).applyMatrix4(m.toMercator);
+    const c = at(part.x, part.z), out = at(part.x + part.face[0], part.z + part.face[1]);
+    look = (Math.atan2(c.x - out.x, out.y - c.y) * 180) / Math.PI; // the camera looks back at the front
+    centre = new maplibregl.MercatorCoordinate(c.x, c.y, 0).toLngLat().toArray();
+  }
+  const phone = innerWidth <= 700;
+  const view = buildingView({ ...m, size: part.w ?? m.size, centre, bearing: look }, (phone ? -0.1 : -TOUR_CLOSER) - (part.closer ?? 0));
+  const top = view.padding.top + (phone ? 190 : 110) + innerHeight * (part.low ?? 0);
+  view.padding = { ...view.padding, top: Math.min(top, innerHeight - view.padding.bottom - 120) };
+  return { ...view, pitch: part.pitch ?? TOUR_PITCH, bearing: look + turn };
+}
+// Waits until Eleanor is `t` seconds into her line or has finished (with sound off, or no line: `fallback` ms).
+function voiceAt(t, fallback) {
+  if (!soundOn) return wait(fallback);
+  const start = performance.now();
+  return new Promise((r) => {
+    const check = () => {
+      const a = voice, gone = performance.now() - start;
+      if (a ? a.ended || a.currentTime >= t : gone > 1500) r();
+      else if (gone > t * 1000 + fallback) r(); // never stuck
+      else requestAnimationFrame(check);
+    };
+    check();
+  });
+}
+async function partsStop(m, run) {
+  const parts = m.view.parts, swing = (p) => p.swing ?? 24;
+  cutFor(m, parts.flatMap((p) => [partCamera(m, p, -swing(p) / 2), partCamera(m, p, swing(p) / 2)]));
+  map.flyTo({ ...partCamera(m, parts[0], -swing(parts[0]) / 2), duration: still ? 0 : FLY_MS, essential: true });
+  await arrive();
+  const said = say(m.id, run);
+  await loadModel(m);
+  if (run !== touring) return;
+  if (m.load === "ready") animateTo(m, 1, 1600);
+  let now = 0; // seconds into her line, roughly
+  for (const [i, p] of parts.entries()) {
+    const next = parts[i + 1];
+    // A slow turn while she talks about this part, until she reaches the next one.
+    const until = next ? voiceAt(next.at, 4000) : said.then(() => wait(1200));
+    document.body.classList.add("street-view"); // no name labels in the way (other factories' showed on the skyline)
+    if (!still) map.easeTo({ ...partCamera(m, p, swing(p) / 2), duration: next ? Math.max(1500, (next.at - now) * 1000 - 300) : 5000,
+      easing: smooth, essential: true });
+    await until;
+    if (run !== touring) return;
+    if (next) {
+      const move = next.move ?? 2000;
+      map.easeTo({ ...partCamera(m, next, -swing(next) / 2), duration: still ? 0 : move, easing: smooth, essential: true });
+      await arrive();
+      now = next.at + move / 1000;
+      if (run !== touring) return;
+    }
+  }
+}
+
+// Cutaway: grey buildings between the camera and the factory sink to their outlines while it is shown, so nothing
+// stands in front of the factory and the camera is never inside a building. They stand up again afterwards.
+let town = null, cut = [];
+fetch("data/context-buildings.geojson", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+  town = d.features.map((f, id) => {
+    const r = f.geometry.coordinates[0].map((p) => { const c = maplibregl.MercatorCoordinate.fromLngLat(p, 0); return [c.x, c.y]; });
+    const xs = r.map((p) => p[0]), ys = r.map((p) => p[1]);
+    return { id, r, b: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+  });
+}).catch(() => {});
+function cameraGround(cam) { // where the camera stands, in Mercator units (MapLibre 4 has no free camera to ask)
+  const c = maplibregl.MercatorCoordinate.fromLngLat(cam.center, 0), u = c.meterInMercatorCoordinateUnits();
+  const perPx = (40075016.686 * Math.cos((cam.center[1] * Math.PI) / 180)) / 512;
+  const back = ((map.transform.cameraToCenterDistance * perPx) / 2 ** cam.zoom) * Math.sin((cam.pitch * Math.PI) / 180);
+  const b = (cam.bearing * Math.PI) / 180;
+  return [c.x - Math.sin(b) * back * u, c.y + Math.cos(b) * back * u];
+}
+function hull(pts) { // convex hull (monotone chain)
+  pts = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list) => list.reduce((h, p) => { while (h.length > 1 && cross(h.at(-2), h.at(-1), p) <= 0) h.pop(); h.push(p); return h; }, []);
+  const lo = half(pts), hi = half(pts.reverse());
+  return lo.slice(0, -1).concat(hi.slice(0, -1));
+}
+function inPoly([x, y], r) {
+  let inside = false;
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [xi, yi] = r[i], [xj, yj] = r[j];
+    if ((yi > y) !== (yj > y) && x < xi + ((y - yi) * (xj - xi)) / (yj - yi)) inside = !inside;
+  }
+  return inside;
+}
+function cutFor(m, cams) {
+  uncut();
+  if (!town || !map.getSource("town")) return;
+  const { x, z } = m.bounds, grow = 4; // metres
+  const corners = [[x[0] - grow, z[1] + grow], [x[1] + grow, z[1] + grow], [x[0] - grow, z[0] - grow], [x[1] + grow, z[0] - grow]].map(([a, b]) => {
+    const v = new THREE.Vector3(a, 0, b).applyMatrix4(m.toMercator);
+    return [v.x, v.y];
+  });
+  // The ground each camera position sees the factory across: from the camera to the factory's outline.
+  const zones = cams.map((cam) => hull([cameraGround(cam), ...corners]));
+  for (const t of town) {
+    const hit = zones.some((h) => {
+      const xs = h.map((p) => p[0]), ys = h.map((p) => p[1]);
+      if (t.b[2] < Math.min(...xs) || t.b[0] > Math.max(...xs) || t.b[3] < Math.min(...ys) || t.b[1] > Math.max(...ys)) return false;
+      return t.r.some((p) => inPoly(p, h)) || h.some((p) => inPoly(p, t.r));
+    });
+    if (hit) cut.push(t.id);
+  }
+  for (const id of cut) map.setFeatureState({ source: "town", id }, { cut: true });
+}
+function uncut() {
+  if (map.getSource("town")) for (const id of cut) map.setFeatureState({ source: "town", id }, { cut: false });
+  cut = [];
+}
+
+// Eleanor's voice (31 Oct; script in tour/TOUR-SCRIPT.md): one line as the tour starts, one at each stop, one at the
+// end, from sounds/tour/<id>.mp3. A missing file is skipped. Lines play one after another; each stop waits for its
+// line to finish before the camera flies on. She speaks only while sound is on; the other sounds go quieter under her.
+let voice = null, voiceEnd = Promise.resolve();
+// Quiet music under the tour (Steve, 31 Oct): "Old Northampton" from his Built on Boots score. Lower while she speaks.
+const MUSIC_VOL = 0.4, MUSIC_UNDER = 0.17; // Steve, 31 Oct: "a bit quiet" (was 0.22 and 0.09)
+let music = null, musicFade = 0;
+function fadeMusic(to, ms, then) {
+  if (!music) return;
+  clearInterval(musicFade);
+  const el = music, from = el.volume, t0 = performance.now();
+  musicFade = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    el.volume = from + (to - from) * k;
+    if (k === 1) { clearInterval(musicFade); then?.(); }
+  }, 40);
+}
+function startMusic() {
+  if (!soundOn) return;
+  music = new Audio("sounds/tour-music.mp3");
+  music.dataset.tourMusic = "true"; music.hidden = true; document.body.append(music);
+  music.volume = 0;
+  music.play().then(() => fadeMusic(voice ? MUSIC_UNDER : MUSIC_VOL, 2000)).catch(() => {});
+}
+function stopMusic() {
+  const el = music;
+  if (el) fadeMusic(0, 1500, () => { el.pause(); el.remove(); });
+  music = null;
+}
+function say(id, run) {
+  voiceEnd = voiceEnd.then(() => new Promise((done) => {
+    if (run !== touring || !soundOn) return done();
+    const a = new Audio(`sounds/tour/${id}.mp3`);
+    a.dataset.tourVoice = id; a.hidden = true; document.body.append(a);
+    const end = () => {
+      if (voice === a) voice = null;
+      a.remove();
+      document.body.classList.remove("voicing");
+      if (audio) audio.out.gain.setTargetAtTime(1, audio.ctx.currentTime, 0.4);
+      fadeMusic(MUSIC_VOL, 900);
+      done();
+    };
+    a.onended = a.onerror = a.onpause = end;
+    voice = a;
+    a.play().then(() => {
+      document.body.classList.add("voicing");
+      if (audio) audio.out.gain.setTargetAtTime(0.35, audio.ctx.currentTime, 0.3);
+      fadeMusic(MUSIC_UNDER, 500);
+    }).catch(end);
+  }));
+  return voiceEnd;
+}
+function hush() {
+  if (voice) voice.pause();
+  voiceEnd = Promise.resolve();
+  stopMusic();
+}
+
+async function tour() {
+  const run = ++touring;
+  showHelp(false);
+  stopWalk();
+  panel.classList.remove("open", "expanded"); document.body.classList.remove("panel-open");
+  document.getElementById("options").open = false; document.getElementById("map-key").open = false;
+  selectPlace(null);
+  leaveModel(false);
+  map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+  document.body.classList.add("touring");
+  tourBox.classList.add("on");
+  hush();
+  // The tour is spoken, so Start the tour turns the sound on (Steve, 31 Oct: he pressed play and heard no voice). The tap
+  // on the button is also the tap browsers need before they play sound. Sound off still silences it.
+  voiceEnd = setSound(true);
+  voiceEnd.then(() => {
+    if (run !== touring) return;
+    play("whistle", { fade: 1 });
+    startMusic();
+  });
+  const stops = TOUR.map((id) => MODELS[id]).filter((m) => m && m.pin);
+  stops.forEach(loadModel);
+  // The view for the end, worked out now: later the map's padding is the tour's, which cameraForBounds would add in.
+  const all = stops.reduce((b, m) => b.extend(m.centre), new maplibregl.LngLatBounds(stops[0].centre, stops[0].centre));
+  const END_BEARING = 20, phone = innerWidth <= 700;
+  const wide = map.cameraForBounds(all, { bearing: END_BEARING,
+    padding: phone ? { top: 200, bottom: 120, left: 30, right: 30 } : { top: 140, bottom: 110, left: 120, right: 120 } });
+  document.getElementById("tour-name").textContent = "Northampton";
+  document.getElementById("tour-count").textContent = "Introducing the town…";
+  // A slow drift over the town while she welcomes you, so the start never looks frozen (Steve, 31 Oct: "nothing
+  // happens"), then the first flight.
+  if (!still) map.easeTo({ zoom: map.getZoom() + 0.35, pitch: Math.max(map.getPitch(), 45), bearing: map.getBearing() + 12,
+    duration: 13000, easing: smooth, essential: true });
+  // A second's pause before her first line, so the start of it is never clipped while sound wakes up (Steve, 1 Nov).
+  voiceEnd = voiceEnd.then(() => new Promise((r) => setTimeout(r, 1000)));
+  await say("intro", run);
+  if (run !== touring) return;
+  for (const [i, m] of stops.entries()) {
+    document.getElementById("tour-name").textContent = nameOf(m);
+    document.getElementById("tour-count").textContent = `${i + 1} of ${stops.length}`;
+    document.body.classList.remove("street-view");
+    if (m.view?.parts) { // looked at part by part, in time with her line
+      await partsStop(m, run);
+      if (run !== touring) return;
+      continue;
+    }
+    const street = streetCamera(m);
+    cutFor(m, [0, 0.25, 0.5, 0.75, 1].map((t) => tourCamera(m, t)).concat(street || []));
+    map.flyTo({ ...tourCamera(m, 0), duration: still ? 0 : FLY_MS, essential: true });
+    await arrive();
+    const said = say(m.id, run); // her line for this stop starts when the camera arrives (after any line still playing)
+    await loadModel(m);
+    if (run !== touring) return;
+    if (m.load === "ready") {
+      animateTo(m, 1, 1600);
+      if (still) await wait(300);
+      else { // a longer turn takes longer, so it stays as slow
+        const end = tourCamera(m, 1).bearing, ms = TURN_MS * Math.max(1, Math.abs(end - tourCamera(m, 0).bearing) / TURN);
+        map.easeTo({ bearing: end, duration: ms, easing: smooth, essential: true });
+        await arrive();
+        if (run !== touring) return;
+        if (street) { // a few seconds standing in the street in front of the best side, with no labels in the way
+          document.body.classList.add("street-view");
+          map.easeTo({ ...street, duration: STREET_MS, easing: smooth, essential: true });
+          await arrive();
+          if (run !== touring) return;
+          await wait(STREET_HOLD);
+        }
+      }
+    }
+    await said; // the camera stays until she has finished
+    if (run !== touring) return;
+  }
+  // The end (Steve, 31 Oct): the camera rises over the town with every factory standing while Eleanor closes the tour,
+  // then turns slowly.
+  uncut();
+  document.body.classList.remove("street-view");
+  document.getElementById("tour-name").textContent = "Northampton";
+  document.getElementById("tour-count").textContent = "";
+  say("end", run);
+  // Up over the middle of town, where the factories still stand as blocks, then back until every name is in view.
+  map.flyTo({ center: wide.center, zoom: wide.zoom + 1.1, pitch: 60, bearing: END_BEARING, padding: cameraPadding(),
+    duration: still ? 0 : 6000, essential: true });
+  await arrive();
+  if (run !== touring) return;
+  if (!still) map.easeTo({ zoom: wide.zoom, pitch: 50, bearing: END_BEARING + 20, duration: 9000, easing: smooth, essential: true });
+  // The end stays clean for the demo (Steve, 1 Nov): the tour box goes, and "Lower the buildings" waits in Map options.
+  tourBox.classList.remove("on");
+  lowerBtn.style.display = "";
+}
+
+function stopTour() {
+  if (!document.body.classList.contains("touring")) return;
+  touring++;
+  hush();
+  map.stop();
+  uncut();
+  document.body.classList.remove("street-view");
+  document.body.classList.remove("touring");
+  tourBox.classList.remove("on");
+  lowerBtn.style.display = "none";
+}
+const lowerBtn = document.getElementById("lower-btn");
+document.getElementById("tour-stop").onclick = stopTour;
+lowerBtn.onclick = () => {
+  document.getElementById("options").open = false;
+  stopTour();
+  leaveModel(false);
+};
+streetBtn.onclick = tour;
+
+// "How to use the map": one button opens and closes it.
+const helpBtn = document.getElementById("help-btn"), help = document.getElementById("help");
+function showHelp(on) { if (on) openHow(); }
+helpBtn.onclick = openHow;
+
+// The loading card stays until the map and its places are there; if that takes long, it says why.
+const loading = document.getElementById("loading");
+const slow = setTimeout(() => (document.getElementById("loading-text").textContent =
+  "The map is slow to arrive. It needs an internet connection."), 15000);
+let ready = 0;
+function loaded() {
+  if (++ready < 2) return;
+  clearTimeout(slow);
+  loading.classList.add("done");
+  document.documentElement.dataset.mapReady = "1"; dispatchEvent(new Event("told-here:ready")); // ends the intro
+  setTimeout(() => loading.remove(), 700);
+}
+map.once("style.load", loaded); // the streets fill in as they arrive; no need to wait for every tile
+
+// Each name is measured once, and again when the text size changes, for the overlap rule.
+function measureNames() {
+  for (const n of names) { const was = n.el.classList.contains("on"); n.el.classList.add("on"); n.w = n.el.offsetWidth; n.h = n.el.offsetHeight; n.el.classList.toggle("on", was); }
+}
+
+// A / A+: bigger writing on every card, label and button, remembered on this device.
+const sizeBtn = document.getElementById("size-btn");
+function setBig(on, remember = true) {
+  document.body.classList.toggle("big", on);
+  sizeBtn.setAttribute("aria-pressed", on);
+  sizeBtn.querySelector(".size-ico").textContent = on ? "A" : "A+";
+  document.getElementById("size-text").textContent = "Text size";
+  sizeBtn.setAttribute("aria-label", on ? "Text size: use normal text" : "Text size: make text bigger");
+  if (remember) try { localStorage.setItem("lm-astra-text-size", on ? "big" : "normal"); } catch (e) { /* private window: just this visit */ }
+  measureNames();
+  if (overviewBounds) requestAnimationFrame(() => {
+    if (current) { cutFor(current, [buildingView(current)]); map.easeTo({ ...buildingView(current), duration: 0 }); }
+    else if (!panel.classList.contains("open") && !document.body.classList.contains("touring")) fitOverview(0);
+  });
+  map.triggerRepaint();
+}
+sizeBtn.onclick = () => setBig(!document.body.classList.contains("big"));
+try { if (localStorage.getItem("lm-astra-text-size") === "big") setBig(true, false); } catch (e) { /* no storage: normal size */ }
+
+// ---------- The trade around the factories (cloud round 22A): small blue-grey pins, shown with "Trade buildings" ----------
+// Data: data/trade.json (tools/trade/build_trade.py), only the research file's own facts and sources.
+const TRADE = {};
+fetch("data/trade.json").then((r) => r.json()).then((d) => {
+  for (const t of d.sites) {
+    TRADE[t.id] = t;
+    const el = document.createElement("button");
+    el.className = "pin trade";
+    el.title = t.name;
+    el.onclick = (e) => { e.stopPropagation(); openTrade(t); };
+    new maplibregl.Marker({ element: el }).setLngLat([t.lon, t.lat]).addTo(map);
+    el.setAttribute("aria-label", `${t.name}: part of the trade around the factories`);
+  }
+}).catch(() => {});
+function openTrade(t) {
+  stopTour();
+  showHelp(false);
+  leaveModel(false);
+  const row = (k, v) => (v ? `<li><span class="kind">${k}</span>${esc(v)}</li>` : "");
+  const links = t.sources.map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./, ""))}</a>`).join(", ");
+  body.innerHTML = `<h2>${esc(t.name)}</h2><div class="addr">${esc(t.address)}</div>
+    ${t.approx ? `<p class="note">${esc(t.approx)}</p>` : ""}
+    <h3>The trade around the factories</h3>
+    <ul class="facts">${row("What", t.kind)}${row("Years", t.years)}${row("Standing", t.standing)}${row("Now", t.now)}${row("Note", t.note)}
+      ${t.reported ? `<li><span class="kind">Reported</span>Not yet confirmed by a record.</li>` : ""}</ul>
+    <p class="model-credit">Sources: ${links}</p>
+    <h3>Ask about this place</h3>${askBox(t.id)}`;
+  body.querySelectorAll(".ask-box").forEach(wireAsk);
+  presentPanel();
+}
+const tradeBtn = document.getElementById("trade-btn");
+tradeBtn.onclick = () => {
+  const on = tradeBtn.getAttribute("aria-pressed") !== "true";
+  tradeBtn.setAttribute("aria-pressed", on);
+  document.body.classList.toggle("show-trade", on);
+  document.getElementById("trade-text").textContent = on ? "Hide trade buildings" : "Trade buildings";
+};
+
+// ---------- "Map in 1900": the old map fades in over today's; today's grey buildings step aside ----------
+const thenBtn = document.getElementById("then-btn");
+let thenTimer = 0;
+function setThen(on) {
+  if (!map.getLayer("then") || !map.getLayer("town")) return;
+  document.getElementById("map-mode").hidden = !on;
+  thenBtn.setAttribute("aria-pressed", on);
+  document.getElementById("then-text").textContent = on ? "Historic map: on" : "Map in 1900";
+  clearTimeout(thenTimer);
+  if (on) map.setLayoutProperty("then", "visibility", "visible");
+  map.setPaintProperty("then", "raster-opacity", on ? 0.92 : 0);
+  map.setLayoutProperty("town", "visibility", on ? "none" : "visible");
+  map.setLayoutProperty("town-shadow", "visibility", on ? "none" : "visible");
+  if (!on) thenTimer = setTimeout(() => map.setLayoutProperty("then", "visibility", "none"), 950); // after the fade
+}
+thenBtn.onclick = () => setThen(thenBtn.getAttribute("aria-pressed") !== "true");
+
+// ---------- Factory sounds: off until the person taps "Sound on" (no sudden noise), remembered on this device ----------
+// A quiet hum while sound is on; a clocking-in punch as a building rises; a distant whistle when the tour starts;
+// a short machine sound when a factory's card opens. Files and credits: sounds/ and the How to use box.
+// 1 Nov (ElevenLabs, made for Told Here): a low rumble under the rise, a soft click on a pin, a paper swish as a card
+// opens and closes. All quiet, all under 2.5 s, loaded only once sound is on.
+// Steve, 1 Nov: "turn the sound effects up a bit", so the effects are about twice as loud; hum and whistle unchanged.
+const SOUNDS = { hum: 0.32, "clock-in": 0.8, whistle: 0.3, skiving: 0.6, press: 0.6, // whistle.mp3 is EQ'd for small speakers (30 Oct)
+  rise: 0.7, tap: 0.65, "card-open": 0.5, "card-close": 0.55 };
+const MACHINE = { barratt: "press", manfield: "press", "crockett-jones": "press", hawkins: "press",
+  trickers: "skiving", churchs: "skiving", "true-form": "skiving", "st-james-works": "skiving" };
+const soundBtn = document.getElementById("sound-btn");
+let audio = null, soundOn = false, wantSound = false, lastClick = 0;
+async function startAudio() {
+  if (audio) { audio.ctx.resume(); return audio.ready; } // a second caller waits for the same files
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  audio = { ctx, buffers: {}, hum: null, out: ctx.createGain() };
+  audio.out.connect(ctx.destination);
+  audio.ready = Promise.all(Object.keys(SOUNDS).map(async (k) => {
+    try { audio.buffers[k] = await ctx.decodeAudioData(await (await fetch(`sounds/${k}.mp3?v=1nov2`)).arrayBuffer()); }
+    catch (e) { console.warn(`sound ${k} did not load`); }
+  }));
+  return audio.ready;
+}
+function play(name, { loop = false, fade = 0.05 } = {}) {
+  if (!soundOn || !audio?.buffers[name]) return null;
+  const { ctx } = audio, src = ctx.createBufferSource(), g = ctx.createGain();
+  src.buffer = audio.buffers[name];
+  src.loop = loop;
+  g.gain.setValueAtTime(0, ctx.currentTime);
+  g.gain.linearRampToValueAtTime(SOUNDS[name], ctx.currentTime + fade);
+  src.connect(g).connect(audio.out);
+  src.start();
+  return { src, g };
+}
+function stopSound(h, fade = 0.6) {
+  if (!h) return;
+  const t = audio.ctx.currentTime;
+  h.g.gain.cancelScheduledValues(t);
+  h.g.gain.setValueAtTime(h.g.gain.value, t);
+  h.g.gain.linearRampToValueAtTime(0, t + fade);
+  h.src.stop(t + fade + 0.05);
+}
+async function setSound(on, remember = true) {
+  wantSound = on;
+  soundBtn.setAttribute("aria-pressed", on);
+  document.getElementById("sound-text").textContent = on ? "Sound: on" : "Sound: off";
+  if (remember) try { localStorage.setItem("lm-astra-sound", on ? "on" : "off"); } catch (e) { /* just this visit */ }
+  if (on) {
+    await startAudio();
+    soundOn = wantSound;
+    if (soundOn && !audio.hum) audio.hum = play("hum", { loop: true, fade: 2.5 });
+  } else {
+    soundOn = false;
+    if (audio) { stopSound(audio.hum); audio.hum = null; }
+    stopMusic();
+    if (voice) voice.pause();
+  }
+}
+soundBtn.onclick = () => setSound(!wantSound);
+// A building rising: one clocking-in punch, not one per building in a quick run.
+function riseSound() {
+  const now = performance.now();
+  if (now - lastClick > 1500) { lastClick = now; play("rise", { fade: 0.3 }); play("clock-in"); }
+}
+// Browsers allow sound only after a tap. If the person chose sound on an earlier visit, it starts at their first tap.
+try {
+  if (localStorage.getItem("lm-astra-sound") === "on") {
+    wantSound = true;
+    soundBtn.setAttribute("aria-pressed", true);
+    document.getElementById("sound-text").textContent = "Sound: on";
+    addEventListener("pointerdown", (e) => { if (wantSound && !soundBtn.contains(e.target)) setSound(true, false); }, { once: true, capture: true });
+  }
+} catch (e) { /* no storage: sound stays off */ }
+
+window.livingMap = { map, MODELS, LANDMARKS, places, open, openLandmark, openQuarter, openHow, openList, openAsk, openTrade, TRADE, tourCamera, streetCamera, partCamera, cutFor, uncut, setThen }; // handle for browser checks
+
+const modelsReady = fetch("data/models.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+  d.models.forEach((m) => prepareModel(m));
+  (d.landmarks || []).forEach((l) => prepareModel(Object.assign(l, { landmark: true }), LANDMARKS));
+});
+
+map.on("render", placeNames);
+// ---------- Light and mood (30 Oct): warm paper ground, cream streets, a low warm sun, soft shadows, a little haze ----------
+const WARM = [["background", "background-color", "#f1f0eb"], ["landuse_residential", "fill-color", "#eceee8"],
+  ["park", "fill-color", "#c6d7b6"], ["landcover_wood", "fill-color", "#b7cda6"], ["water", "fill-color", "#a4cad7"],
+  ["waterway", "line-color", "#a4cad7"], ["building", "fill-color", "#d9dcd5"], ["highway_path", "line-color", "#fffdf7"],
+  ["highway_minor", "line-color", "#ffffff"], ["highway_major_casing", "line-color", "#d7dbd4"], ["highway_major_inner", "line-color", "#ffffff"],
+  ["highway_major_subtle", "line-color", "#e2e5df"], ["highway_motorway_casing", "line-color", "#d7dbd4"], ["railway", "line-color", "#b9c0b8"],
+  ["railway_transit", "line-color", "#c4cbc3"], ["railway_service", "line-color", "#c4cbc3"]];
+// The sun from the west-south-west, fairly low; shadows fall the other way (towards 70 degrees).
+const SUN = 250, SHADOW = (SUN + 180) % 360;
+// A shadow offset of so many metres, as pixels at each zoom (fill-translate is in pixels; 2x per zoom level).
+function shadowShift(metres) {
+  const r = (SHADOW * Math.PI) / 180, perPx = (40075016.686 * Math.cos((52.24 * Math.PI) / 180)) / 512;
+  const at = (z) => [(metres * Math.sin(r) * 2 ** z) / perPx, (-metres * Math.cos(r) * 2 ** z) / perPx];
+  return ["interpolate", ["exponential", 2], ["zoom"], 14, ["literal", at(14)], 22, ["literal", at(22)]];
+}
+const haze = document.createElement("div");
+haze.id = "haze";
+function setHaze() { haze.style.opacity = Math.max(0, Math.min(1, (map.getPitch() - 35) / 35)); }
+map.on("move", setHaze);
+
+// Each factory model's ground outline, for its shadow (shown as it rises).
+function modelShadows() {
+  return { type: "FeatureCollection", features: Object.values(MODELS).map((m, i) => {
+    m.shadowId = i + 1;
+    const { x, z } = m.bounds, ring = [[x[0], z[0]], [x[1], z[0]], [x[1], z[1]], [x[0], z[1]], [x[0], z[0]]].map(([a, b]) => {
+      const v = new THREE.Vector3(a, 0, b).applyMatrix4(m.toMercator);
+      return new maplibregl.MercatorCoordinate(v.x, v.y, 0).toLngLat().toArray();
+    });
+    return { type: "Feature", id: m.shadowId, properties: {}, geometry: { type: "Polygon", coordinates: [ring] } };
+  }) };
+}
+map.on("render", () => {
+  if (!map.getSource("model-shadows")) return;
+  for (const m of Object.values(MODELS)) {
+    if (m.shadowId && m.value !== m.shadowAt && (Math.abs(m.value - (m.shadowAt ?? -1)) > 0.03 || m.value === 0 || m.value === 1)) {
+      m.shadowAt = m.value;
+      map.setFeatureState({ source: "model-shadows", id: m.shadowId }, { rise: m.value });
+    }
+  }
+});
+
+map.on("load", () => {
+  for (const [id, prop, value] of WARM) if (map.getLayer(id)) map.setPaintProperty(id, prop, value);
+  // Parks, playing fields and greens in the same green as "park" (Steve, 1 Nov: the Racecourse had no green and only
+  // part of Abington Park did). The base style leaves this grass class out; it sits under the woods.
+  if (!map.getLayer("landcover-grass")) map.addLayer({ id: "landcover-grass", type: "fill", source: "openmaptiles",
+    "source-layer": "landcover", filter: ["==", ["get", "class"], "grass"],
+    paint: { "fill-color": "#c6d7b6", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 10, 0, 12, 1] } },
+    map.getLayer("landcover_wood") ? "landcover_wood" : undefined);
+  for (const layer of map.getStyle().layers) {
+    if (layer.type === "symbol" && layer.layout?.["text-field"]) {
+      map.setPaintProperty(layer.id, "text-color", "#56615d");
+      map.setPaintProperty(layer.id, "text-halo-color", "#ffffff");
+      map.setPaintProperty(layer.id, "text-halo-width", 1.2);
+    }
+  }
+  map.setLight({ anchor: "map", position: [1.4, SUN, 55], color: "#fff8ee", intensity: 0.3 });
+  map.getCanvasContainer().insertBefore(haze, map.getCanvas().nextSibling); // under the pins
+  setHaze();
+  // The Boot and Shoe Quarter: a faint gold tint and a solid gold edge, under the street names.
+  const firstLabel = map.getStyle().layers.find((l) => l.type === "symbol")?.id;
+  map.addSource("shoe-quarter", { type: "geojson", data: "data/shoe-quarter.geojson" });
+  map.addLayer({ id: "quarter-fill", type: "fill", source: "shoe-quarter",
+    paint: { "fill-color": "#C08A12", "fill-opacity": 0.05 } }, firstLabel);
+  map.addLayer({ id: "quarter-edge", type: "line", source: "shoe-quarter",
+    paint: { "line-color": "#B4975A", "line-opacity": 0.8, "line-width": 2, "line-dasharray": [3, 2] } }, firstLabel); // dashed and muted (Steve, 1 Nov: solid gold was too strong)
+  // The town round the factories: OpenStreetMap outlines as plain grey blocks (none where a model stands).
+  map.addSource("town", { type: "geojson", data: "data/context-buildings.geojson", generateId: true }); // ids = order in the file, for the cutaway
+  map.addLayer({ id: "town-shadow", type: "fill", source: "town", minzoom: 14.5, // one soft offset shadow for all
+    paint: { "fill-color": "#6e5c47", "fill-opacity": ["case", ["boolean", ["feature-state", "cut"], false], 0, 0.11],
+      "fill-translate": shadowShift(6), "fill-translate-anchor": "map" } }, firstLabel);
+  modelsReady.then(() => {
+    map.addSource("model-shadows", { type: "geojson", data: modelShadows() });
+    map.addLayer({ id: "model-shadows", type: "fill", source: "model-shadows",
+      paint: { "fill-color": "#6e5c47", "fill-opacity": ["*", 0.16, ["coalesce", ["feature-state", "rise"], 0]],
+        "fill-translate": shadowShift(10), "fill-translate-anchor": "map" } }, firstLabel);
+  });
+  map.addLayer({ id: "town", type: "fill-extrusion", source: "town", minzoom: 14,
+    paint: { "fill-extrusion-color": ["case", ["boolean", ["feature-state", "cut"], false], "#e5e8e0", "#d2d7cf"], "fill-extrusion-height": ["case", ["boolean", ["feature-state", "cut"], false], 0.4, ["get", "h"]], "fill-extrusion-vertical-gradient": true,
+      "fill-extrusion-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 14.8, 1] } });
+  // "Map in 1900": the old OS six-inch map over today's streets, hidden until asked for.
+  map.addSource("then", { type: "raster", tileSize: 256, maxzoom: 17,
+    tiles: ["https://mapseries-tilesets.s3.amazonaws.com/os/6inchsecond/{z}/{x}/{y}.png"],
+    attribution: '1900 map: <a href="https://maps.nls.uk/" target="_blank" rel="noopener">NLS</a>, CC BY' });
+  map.addLayer({ id: "then", type: "raster", source: "then", layout: { visibility: "none" },
+    paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 900 }, "raster-saturation": -0.35, "raster-contrast": -0.1 } }, "town");
+  map.addLayer(buildingLayer); // above the labels, so street names don't print on the roofs
+  // Fetch the models quietly, one after another, once the map has drawn, so they are usually ready before anyone taps.
+  map.once("idle", () => modelsReady.then(() => [...Object.values(MODELS), ...Object.values(LANDMARKS)]
+    .reduce((p, m) => p.then(() => loadModel(m)), Promise.resolve())));
+});
+
+// Films approved by everyone in them, written by the editor's "Put on the map" (and removed by "take it off").
+// A published film replaces the hand-written entries for the same story, wherever they were: if the editor moved
+// the story to a corrected place, the old pin goes. A place with nothing left on it is not shown.
+// Stories marked off_map stay in places.json for the editor but are not shown (a family member, 29 Oct).
+function merge(data, pub) {
+  data.places = data.places.filter((p) => !p.off_map); // a whole place kept for the editor only (Hutton's, Barrack Road, 1 Nov)
+  for (const p of data.places) p.stories = p.stories.filter((s) => !s.off_map);
+  for (const e of pub.stories || []) {
+    for (const p of data.places) {
+      if (!e.place_ids.includes(p.id)) p.stories = p.stories.filter((s) => s.id !== e.story_id);
+    }
+    for (const pid of e.place_ids) {
+      const p = data.places.find((x) => x.id === pid);
+      if (!p) continue;
+      const old = p.stories.find((s) => s.id === e.story_id);
+      const s = { id: e.story_id, title: e.title, status: "film", source_kind: old?.source_kind || "family",
+        summary: e.summary || old?.summary || "", film: e.film, film_label: e.film_label };
+      if (old) Object.assign(old, s); else p.stories.unshift(s);
+    }
+  }
+  for (const e of pub.memories || []) { // a factory with its own works pin gets its memories when the pin is made
+    for (const p of data.places) if (e.place_ids.includes(p.id)) p.stories.unshift(memoryStory(e));
+  }
+  // Every factory shows, memories or not (Steve, 1 Nov: "don't hide any factories without memories"). Only
+  // shown_by_model places stay off: their factory already shows through its model's own pin (Hutton's, Baring Road is
+  // St James' Works, whose link to Hutton's is not proved yet).
+  data.places = data.places.filter((p) => !p.shown_by_model);
+  return data;
+}
+
+Promise.all([
+  fetch("data/places.json", { cache: "no-cache" }).then((r) => r.json()),
+  fetch("data/published.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : { stories: [] })).catch(() => ({ stories: [] })),
+  modelsReady,
+]).then(([data, pub]) => [merge(data, pub), pub]).then(([data, pub]) => {
+  for (const p of data.places) places[p.id] = p;
+  // A model sits on its story place when that place is on the map. Otherwise it gets a works pin of its own:
+  // St James' Works shows that way until a film is published at Hutton's, Baring Road, then moves onto that pin.
+  for (const m of Object.values(MODELS)) {
+    const host = m.place && places[m.place];
+    if (host) { host.model = m.id; m.pinId = host.id; continue; }
+    if (!m.pin) continue;
+    m.pinId = `works-${m.id}`;
+    // home: the place id the share form, the editor and the Ask facts know this factory by, when it has one
+    places[m.pinId] = { id: m.pinId, home: m.place, works: true, model: m.id, lon: m.origin[0], lat: m.origin[1], stories: [], ...m.pin };
+    // memories filed under the home place too: the editor files St James' Works memories under Hutton's (4 Nov)
+    places[m.pinId].stories = (pub.memories || []).filter((e) => e.place_ids.includes(m.pinId) || (m.place && e.place_ids.includes(m.place))).map(memoryStory)
+      .concat(m.pin.stories || []);
+  }
+  for (const p of Object.values(places)) {
+    const m = p.model && MODELS[p.model];
+    const el = document.createElement("button");
+    el.className = "pin " + pinClass(p) + (m ? " has-model" : "");
+    el.innerHTML = FACTORY_ICON;
+    el.dataset.mapPlace = p.id;
+    el.title = p.name + (p.stories.length ? " — " + [...new Set(p.stories.map(s => STATUS[s.status]))].join(", ") : " — No published memories yet");
+    el.onclick = (e) => { e.stopPropagation(); play("tap"); open(p.id); };
+    // A building's pin sits at the model's front door, the middle of the street front.
+    const marker = new maplibregl.Marker({ element: el }).setLngLat(m ? m.origin : [p.lon, p.lat]).addTo(map);
+    el.setAttribute("aria-label", `${el.title}${m ? ": open and see the building rise" : ": open its story"}`); // after the marker, which sets its own
+    if (m) m.pin = el;
+    const label = (cls, text) => { const b = nameButton(cls, text, `${p.short || p.name}: open its story`, () => open(p.id)); b.dataset.mapPlace = p.id; return b; };
+    if (m) m.labelEl = label("bldg-label", p.short || p.name);
+    const n = label("pin-name", (p.short || p.name).split(",")[0]); // "Barratt's", not "Barratt's, Kingsthorpe Road"
+    n.tabIndex = -1; // the pin itself is the keyboard stop
+    names.push({ el: n, pin: el, marker, at: m ? m.origin : [p.lon, p.lat], order: m ? TOUR.indexOf(m.id) : 99 });
+  }
+  // Landmarks: a grey diamond and a name, after the factories in the overlap rule. Then the quarter's name.
+  for (const l of Object.values(LANDMARKS)) {
+    const el = document.createElement("button");
+    el.className = "pin landmark has-model";
+    el.innerHTML = LANDMARK_ICON;
+    el.title = l.name;
+    el.onclick = (e) => { e.stopPropagation(); play("tap"); openLandmark(l); };
+    const marker = new maplibregl.Marker({ element: el }).setLngLat(l.origin).addTo(map);
+    el.setAttribute("aria-label", `${l.name}: a landmark`);
+    l.pin = el;
+    l.labelEl = nameButton("bldg-label landmark-name", l.name, `${l.name}: about this landmark`, () => openLandmark(l));
+    const n = nameButton("pin-name landmark-name", l.name, `${l.name}: about this landmark`, () => openLandmark(l));
+    n.tabIndex = -1;
+    names.push({ el: n, pin: el, marker, at: l.origin, order: 100 });
+  }
+  const q = nameButton("pin-name quarter-name", "Boot and Shoe Quarter", "Boot and Shoe Quarter: about this area", openQuarter);
+  names.push({ el: q, pin: null, at: [-0.8876, 52.2430], order: 101 }); // inside the area, between Kettering and Wellingborough Roads
+  for (const n of names) {
+    if (!n.pin || n.order >= 100) continue;
+    n.leader = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    labelLeaders.append(n.leader);
+  }
+  measureNames();
+  names.sort((a, b) => !a.pin ? -1 : !b.pin ? 1 : (a.order < 0 ? 98 : a.order) - (b.order < 0 ? 98 : b.order));
+  const kinds = [...new Set(Object.values(places).flatMap((p) => pinClass(p).split(" ")))]
+    .concat(Object.keys(LANDMARKS).length ? ["landmark"] : [], "quarter", "trade");
+  const legend = Object.keys(LEGEND).filter((k) => kinds.includes(k))
+    .map((k) => `<li><i class="dot ${k}"></i>${LEGEND[k]}</li>`).join("");
+  document.querySelectorAll(".legend").forEach((ul) => (ul.innerHTML = legend));
+  streetBtn.hidden = !TOUR.some((id) => MODELS[id]?.pin);
+  const b = new maplibregl.LngLatBounds();
+  Object.values(places).forEach((p) => { if (!p.outside_town) b.extend([p.lon, p.lat]); }); // Earls Barton would zoom the town away
+  overviewBounds = b;
+  fitOverview(0);
+  const feature = document.getElementById("feature-btn");
+  // The front card shows a real photo of Barratt's, so the 3D models stay a surprise (Steve, 1 Nov).
+  const featured = places["barratt-footshape-kingsthorpe-road"];
+  feature.disabled = !featured;
+  if (featured) feature.onclick = () => open(featured.id);
+  loaded();
+});
+</script>
+</body>
+</html>

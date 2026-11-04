@@ -1,0 +1,14 @@
+{
+  "name": "lm-web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "overrides": {
+    "zod": "^4.6.6"
+  }
+}

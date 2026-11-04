@@ -1,0 +1,114 @@
+{
+  "building": "crockett-jones",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 35.0,
+  "usage": {
+    "completion_tokens": 9563,
+    "prompt_tokens": 3945,
+    "total_tokens": 13508,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 6842,
+      "audio_tokens": 0,
+      "reasoning_tokens": 8443,
+      "rejected_prediction_tokens": 12205,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "crockett-jones-model-v1-three-quarter.png",
+    "crockett-jones-model-v1-front.png",
+    "geograph-4127399.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "geograph-4127399.jpg",
+        "shows_this_building": true,
+        "side_shown": "Magee Street frontage, oblique view from the south-east showing the east corner and long north elevation",
+        "useful_for": "Shows brick colour and stone dressings, window pattern and glazing, central gable detail, roof pitch and eaves, and bay rhythm on the Magee Street frontage and east corner"
+      }
+    ],
+    "best_front": {
+      "photo": "geograph-4127399.jpg",
+      "side": "Magee Street (north) frontage",
+      "why": "Only reference that shows this building; provides the clearest oblique view of the main frontage with central gable and both flanking wings, allowing assessment of roof, windows, materials and bay rhythm"
+    },
+    "overall_match": "5",
+    "differences": [
+      {
+        "what": "Flat roof instead of pitched slate roof",
+        "category": "roof",
+        "where": "Magee Street frontage, entire roofline over both wings and central gable",
+        "model_shows": "Flat grey roof behind low parapet with no ridge or hips",
+        "photo_shows": "Pitched grey slate roof with visible ridge, hipped at east corner and pitched behind central gable",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "high",
+        "fix": "Replace flat roof with pitched slate roof with ridge and hipped east end"
+      },
+      {
+        "what": "Window glazing with too few panes",
+        "category": "windows",
+        "where": "Magee Street frontage, all floors, all bays",
+        "model_shows": "Large windows with 6 panes (2x3) and thick white frames",
+        "photo_shows": "Tall multi-pane industrial windows with about 12-15 small panes (3 across, 4-5 down) and slender glazing bars",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "high",
+        "fix": "Change all windows to multi-pane industrial pattern with more glazing bars"
+      },
+      {
+        "what": "Ground-floor window heads are flat not arched",
+        "category": "windows",
+        "where": "Magee Street frontage, ground floor, all bays",
+        "model_shows": "Flat heads with white lintels",
+        "photo_shows": "Segmental arched heads with brick arches and stone keystones",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "high",
+        "fix": "Change ground-floor window heads to segmental arches with brick arches"
+      },
+      {
+        "what": "Brick colour too dark and uniform, stone dressings too plain",
+        "category": "materials",
+        "where": "Magee Street frontage, entire facade",
+        "model_shows": "Uniform dark red-brown brick with plain cream string courses and window surrounds",
+        "photo_shows": "Lighter orange-red brick with variation and contrasting stone string courses, quoins, window surrounds and dentil eaves",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "high",
+        "fix": "Lighten brick to orange-red with variation and add detailed stone dressings and dentil eaves"
+      },
+      {
+        "what": "Central gable pediment too plain",
+        "category": "gables",
+        "where": "Centre of Magee Street frontage, top floor of projecting bay",
+        "model_shows": "Plain cream triangular pediment with simple cornice and small scroll brackets",
+        "photo_shows": "Ornate stone gable with curved/stepped coping, finial on apex, stone plaque and brick detailing",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "high",
+        "fix": "Remodel central gable to ornate stone gable with curved coping, finial and detailing"
+      },
+      {
+        "what": "One extra bay on frontage",
+        "category": "bays",
+        "where": "Magee Street frontage, overall length",
+        "model_shows": "14 bays (14 windows on first floor)",
+        "photo_shows": "13 bays (4 on east wing, 4 in central gable, 5 on west wing)",
+        "photo": "geograph-4127399.jpg",
+        "confidence": "medium",
+        "fix": "Reduce frontage from 14 to 13 bays to match photo"
+      }
+    ],
+    "matches_well": [
+      "Overall massing of two-storey flanking wings with three-storey central pedimented projection",
+      "Red brick facade with light stone trim concept",
+      "Regular vertical bay rhythm along Magee Street",
+      "Corner siting and proportions of the frontage"
+    ],
+    "fix_first": "Replace the flat roof with the correct pitched slate roof with ridge and hips and remodel the central gable with its ornate stone coping and finial."
+  }
+}

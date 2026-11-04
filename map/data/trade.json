@@ -1,0 +1,434 @@
+{
+ "from": "meta/research/trade-buildings.json (cloud round 22A, 30 Oct 2026)",
+ "sites": [
+  {
+   "id": "trade-0",
+   "name": "Isaac, Campbell & Co. factory (later Horton & Arlidge)",
+   "kind": "boot factory",
+   "address": "Campbell Square / Victoria Street",
+   "lat": 52.24023,
+   "lon": -0.8972,
+   "approx": "Approximate pin: within about 100 m.",
+   "years": "1856 (HER); 1857/1859 Reported",
+   "standing": "Probably not ('Site of')",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN29196",
+    "https://northants-fhs.org/?p=7403",
+    "https://www.northamptonmuseums.com/info/3/collections/54/shoes-1/4"
+   ]
+  },
+  {
+   "id": "trade-1",
+   "name": "St Andrew's Road Tannery",
+   "kind": "tannery",
+   "address": "St Andrew's Road / Grafton Street",
+   "lat": 52.2412,
+   "lon": -0.9045,
+   "approx": "Approximate pin: within about 100 m.",
+   "years": "by 1885; first half 20th C",
+   "standing": null,
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN13427"
+   ]
+  },
+  {
+   "id": "trade-4",
+   "name": "Former leather dressers, 69 Edith Street",
+   "kind": "currier / leather dresser",
+   "address": "69 Edith Street",
+   "lat": 52.24047,
+   "lon": -0.88357,
+   "approx": "",
+   "years": "c.1878-80; curriers to 1912+",
+   "standing": "Appears standing",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN170629"
+   ]
+  },
+  {
+   "id": "trade-5",
+   "name": "13 & 15 Earl Street",
+   "kind": "boot factory, then currier, leather warehouse",
+   "address": "13-15 Earl Street",
+   "lat": 52.24154,
+   "lon": -0.89263,
+   "approx": "",
+   "years": "c.1880; currier 1906-12; leather 1946",
+   "standing": null,
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134911"
+   ]
+  },
+  {
+   "id": "trade-6",
+   "name": "25-29 Robert Street curriery",
+   "kind": "curriery",
+   "address": "25-29 Robert Street",
+   "lat": 52.24258,
+   "lon": -0.8942,
+   "approx": "",
+   "years": "1884-90",
+   "standing": "Yes",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN33098"
+   ]
+  },
+  {
+   "id": "trade-7",
+   "name": "51 & 53 Robert Street",
+   "kind": "curriers",
+   "address": "51-53 Robert Street",
+   "lat": 52.24222,
+   "lon": -0.89311,
+   "approx": "",
+   "years": "1890s; curriers 1905-12",
+   "standing": null,
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134908"
+   ]
+  },
+  {
+   "id": "trade-8",
+   "name": "30 Duke Street (former curriers)",
+   "kind": "curriery, later Church's",
+   "address": "30 Duke Street",
+   "lat": 52.24383,
+   "lon": -0.89269,
+   "approx": "",
+   "years": "c.1875; Church's 1899-1905",
+   "standing": null,
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134876"
+   ]
+  },
+  {
+   "id": "trade-9",
+   "name": "55 Craven Street (Henry Kirby, curriers)",
+   "kind": "curriery",
+   "address": "55 Craven Street",
+   "lat": 52.24418,
+   "lon": -0.89189,
+   "approx": "",
+   "years": "c.1875?",
+   "standing": "Much altered",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134877"
+   ]
+  },
+  {
+   "id": "trade-10",
+   "name": "23 Regent Street",
+   "kind": "boot factory, then curriers and leather dressers",
+   "address": "23 Regent Street",
+   "lat": 52.24178,
+   "lon": -0.89936,
+   "approx": "",
+   "years": "1849; curriers 1914-52; leather dressers 1954-73+",
+   "standing": "Fire-damaged; flats approved 2013",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN29018"
+   ]
+  },
+  {
+   "id": "trade-11",
+   "name": "Former Leather Works, Spring Lane",
+   "kind": "leather factory",
+   "address": "Spring Lane",
+   "lat": 52.24083,
+   "lon": -0.90377,
+   "approx": "",
+   "years": "c.1876-1901; 1967 OS",
+   "standing": "Partly",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN173652"
+   ]
+  },
+  {
+   "id": "trade-12",
+   "name": "Meadows House (J T Meadows & Sons)",
+   "kind": "shoe then leather factory",
+   "address": "57 Artizan Road / 80 Henry Street",
+   "lat": 52.24349,
+   "lon": -0.88042,
+   "approx": "",
+   "years": "early 1890s; leather from 1911",
+   "standing": "Yes",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN171333"
+   ]
+  },
+  {
+   "id": "trade-13",
+   "name": "35 Kingswell Street",
+   "kind": "warehouse, later leather factory",
+   "address": "35-39 Kingswell Street",
+   "lat": 52.23529,
+   "lon": -0.89761,
+   "approx": "",
+   "years": "late 19th C; leather by 1949",
+   "standing": null,
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN173656"
+   ]
+  },
+  {
+   "id": "trade-14",
+   "name": "73 Overstone Road",
+   "kind": "boot factory (weak curriery lead)",
+   "address": "73 Overstone Road",
+   "lat": 52.24195,
+   "lon": -0.89059,
+   "approx": "",
+   "years": "c.1880; Glover & Barnes 1960s",
+   "standing": null,
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134935"
+   ]
+  },
+  {
+   "id": "trade-15",
+   "name": "Former Leather Works, Park Street, Earls Barton",
+   "kind": "leather works",
+   "address": "Park Street, Earls Barton",
+   "lat": 52.2649,
+   "lon": -0.75591,
+   "approx": "Approximate pin: within about 100 m.",
+   "years": "1879",
+   "standing": null,
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN31003"
+   ]
+  },
+  {
+   "id": "trade-16",
+   "name": "23 Prince Street, Earls Barton",
+   "kind": "curriery",
+   "address": "23 Prince Street, Earls Barton",
+   "lat": 52.26896,
+   "lon": -0.74876,
+   "approx": "",
+   "years": "1884-99; curriers early 20th C",
+   "standing": "Yes",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN171417"
+   ]
+  },
+  {
+   "id": "trade-17",
+   "name": "BUSM warehouse (The Charles Bradlaugh)",
+   "kind": "shoe machinery depot",
+   "address": "Upper Mounts",
+   "lat": 52.24116,
+   "lon": -0.89281,
+   "approx": "",
+   "years": "c.1923-25; pub c.1995",
+   "standing": "Yes",
+   "now": "Pub",
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134913"
+   ]
+  },
+  {
+   "id": "trade-18",
+   "name": "Stimpson Bros leather & machinery warehouse",
+   "kind": "shoe mercers",
+   "address": "104 Abington Street",
+   "lat": 52.23918,
+   "lon": -0.88976,
+   "approx": "",
+   "years": "c.1890; Stimpson Bros 1893-1961",
+   "standing": "Yes (Local List 2024)",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN170244"
+   ]
+  },
+  {
+   "id": "trade-19",
+   "name": "105 St Michael's Road",
+   "kind": "shoe machinery works",
+   "address": "105 St Michael's Road",
+   "lat": 52.24166,
+   "lon": -0.88676,
+   "approx": "",
+   "years": "by 1884-90; machinery 1912",
+   "standing": "Yes",
+   "now": "Chaplins Stage School",
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN171434"
+   ]
+  },
+  {
+   "id": "trade-20",
+   "name": "59 Artizan Road (probable grindery dealer)",
+   "kind": "grindery merchant",
+   "address": "59 Artizan Road",
+   "lat": 52.24385,
+   "lon": -0.88056,
+   "approx": "",
+   "years": "early 1890s",
+   "standing": "Yes",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN171332"
+   ]
+  },
+  {
+   "id": "trade-21",
+   "name": "14-18 Dunster Street leather warehouses",
+   "kind": "leather merchants",
+   "address": "14-18 Dunster Street",
+   "lat": 52.24132,
+   "lon": -0.8898,
+   "approx": "",
+   "years": "c.1890; 1896",
+   "standing": "Yes (Local List 2024)",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134923"
+   ]
+  },
+  {
+   "id": "trade-22",
+   "name": "Warehouse, College St / St Katherine's St",
+   "kind": "leather warehouse",
+   "address": "College Street / St Katherine's Street",
+   "lat": 52.23738,
+   "lon": -0.89853,
+   "approx": "",
+   "years": "c.1900; leather to c.1937",
+   "standing": null,
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134963"
+   ]
+  },
+  {
+   "id": "trade-23",
+   "name": "NUBSO Club & Institute and offices (Double Top Club)",
+   "kind": "trade union office",
+   "address": "105-111 Overstone Road",
+   "lat": 52.24123,
+   "lon": -0.89126,
+   "approx": "",
+   "years": "c.1880; offices by 1896",
+   "standing": "Appears so",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134921",
+    "https://her.northamptonshire.gov.uk/Monument/MNN172074"
+   ]
+  },
+  {
+   "id": "trade-25",
+   "name": "1-5 Robert Street (co-operative boot factory)",
+   "kind": "co-operative boot factory",
+   "address": "1-5 Robert Street",
+   "lat": 52.24279,
+   "lon": -0.89506,
+   "approx": "",
+   "years": "1869 or c.1875; co-op liquidated 1871",
+   "standing": "Yes",
+   "now": "Apartments",
+   "note": "possibly earliest surviving shoe factory in Northampton (HER)",
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN134903"
+   ]
+  },
+  {
+   "id": "trade-26",
+   "name": "Maidwell Building (College of Technology)",
+   "kind": "technical college",
+   "address": "St George's Avenue",
+   "lat": 52.25096,
+   "lon": -0.89005,
+   "approx": "",
+   "years": "1932-37; 1959-61",
+   "standing": "Partly (Local List 2024)",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN172598",
+    "https://www.northampton.ac.uk/research/research-centres/history/"
+   ]
+  },
+  {
+   "id": "trade-28",
+   "name": "Castle Station goods shed",
+   "kind": "railway goods shed",
+   "address": "Castle Station (now multi-storey car park)",
+   "lat": 52.23943,
+   "lon": -0.90666,
+   "approx": "The pin is at the station's centre.",
+   "years": "late 19th C",
+   "standing": "No",
+   "now": null,
+   "note": null,
+   "reported": false,
+   "sources": [
+    "https://her.northamptonshire.gov.uk/Monument/MNN168477"
+   ]
+  }
+ ]
+}

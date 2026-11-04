@@ -1,0 +1,60 @@
+{
+  "building": "true-form",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 23.8,
+  "usage": {
+    "completion_tokens": 5287,
+    "prompt_tokens": 4365,
+    "total_tokens": 9652,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 3630,
+      "audio_tokens": 0,
+      "reasoning_tokens": 4833,
+      "rejected_prediction_tokens": 7969,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "true-form-model-v1-three-quarter.png",
+    "true-form-model-v1-front.png",
+    "geograph-5556284.jpg",
+    "geograph-8418813.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "geograph-5556284.jpg",
+        "shows_this_building": true,
+        "side_shown": "distant oblique view down Stimpson Avenue from the south, east side of the site in the middle distance",
+        "useful_for": "confirms site location and approximate four-storey red-brick massing only; too distant and altered with modern balconies for bay, window or roof detail"
+      },
+      {
+        "file": "geograph-8418813.jpg",
+        "shows_this_building": false,
+        "side_shown": "does not show this building - shows the separate Sears House office range (1913, three-storey, nine-bay) on Stimpson Avenue from the south-west",
+        "useful_for": "shows period brick/stone detailing of a nearby contemporary building only; provides no evidence for the True-Form factory facade and must not be used to assess it"
+      }
+    ],
+    "best_front": {
+      "photo": "geograph-5556284.jpg",
+      "side": "distant east side / oblique view down Stimpson Avenue from the south",
+      "why": "only photo that includes the True-Form site at all, albeit in the far middle distance and heavily altered; the other photo shows a completely different building (Sears House)"
+    },
+    "overall_match": "5/10 - no direct contradiction visible but neither photo provides a clear close-up of the factory front to verify details",
+    "differences": [],
+    "matches_well": [
+      "Four-storey height matches distant massing on Stimpson Avenue",
+      "Red-brick facing matches distant view and HER description",
+      "Long rectangular footprint along street is consistent with distant site context",
+      "Model correctly omits modern balconies and other post-1970 alterations visible in the distant photo"
+    ],
+    "fix_first": "No fix can be justified from these photos alone - obtain a clear close-up front elevation of the Stimpson Avenue facade to verify bay count, window rhythm and roof line before changing the model."
+  }
+}

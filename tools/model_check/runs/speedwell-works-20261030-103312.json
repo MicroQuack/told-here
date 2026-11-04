@@ -1,0 +1,94 @@
+{
+  "building": "speedwell-works",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 28.7,
+  "usage": {
+    "completion_tokens": 5772,
+    "prompt_tokens": 4436,
+    "total_tokens": 10208,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 3943,
+      "audio_tokens": 0,
+      "reasoning_tokens": 4844,
+      "rejected_prediction_tokens": 8860,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "speedwell-works-model-v1-three-quarter.png",
+    "speedwell-works-model-v1-front.png",
+    "john-sutton-2017.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "john-sutton-2017.jpg",
+        "shows_this_building": true,
+        "side_shown": "main long street front (south elevation) from the south-east, oblique, with east gable end visible behind terraced houses",
+        "useful_for": "overall height and storey count, length and bay rhythm, blocked hoist bay near east end, red brick with pale stone dressings, slate roof and large gable chimney"
+      }
+    ],
+    "best_front": {
+      "photo": "john-sutton-2017.jpg",
+      "side": "long street elevation (south) and east gable",
+      "why": "only reference that shows the building; gives clear oblique view of the full height, length, window rows, blocked bay and gable chimney"
+    },
+    "overall_match": "4/10",
+    "differences": [
+      {
+        "what": "Main block one storey too low",
+        "category": "storeys",
+        "where": "entire main long street front and east gable",
+        "model_shows": "3 storeys (ground + 2 upper floors) with roof eaves directly above top-floor windows",
+        "photo_shows": "4 storeys (ground + 3 upper floors) - two pale string courses plus a fourth row of windows under the eaves, building is a full floor taller",
+        "photo": "john-sutton-2017.jpg",
+        "confidence": "high",
+        "fix": "Add a full fourth storey to the main block, keeping the same bay rhythm and adding the upper string course"
+      },
+      {
+        "what": "Large external gable chimney missing, small ridge chimneys added",
+        "category": "chimney",
+        "where": "east gable end, centred on gable wall",
+        "model_shows": "two small square ridge chimneys at east and west ends of front block roof, no stack on gable wall",
+        "photo_shows": "tall external brick stack bonded to the gable wall rising above the ridge with 4 pots, no ridge chimneys visible on the front block",
+        "photo": "john-sutton-2017.jpg",
+        "confidence": "high",
+        "fix": "Remove the two small ridge chimneys and model the tall gable-wall chimney stack on the east gable"
+      },
+      {
+        "what": "Blocked hoist bay shown as single top-floor board instead of full-height brick infill",
+        "category": "bays",
+        "where": "long street front, near east end, one bay west of the gable",
+        "model_shows": "single dark-brown boarded opening on top floor only, windows normal on floors below",
+        "photo_shows": "full-height blocked bay with lighter brick infill spanning the upper two to three floors in the same vertical line",
+        "photo": "john-sutton-2017.jpg",
+        "confidence": "medium",
+        "fix": "Change that bay to a full-height bricked-up recess spanning the upper floors, not just a top-floor board"
+      },
+      {
+        "what": "Bay count too few on long front",
+        "category": "bays",
+        "where": "long street front, entire length",
+        "model_shows": "11 bays on long front (10 windows + 1 boarded bay on top floor)",
+        "photo_shows": "at least 12-13 bays visible along the same elevation before the gable, building is longer",
+        "photo": "john-sutton-2017.jpg",
+        "confidence": "medium",
+        "fix": "Extend the main block by 1-2 bays to the west to match the length seen in the photo"
+      }
+    ],
+    "matches_well": [
+      "overall long rectangular factory form with pitched slate roof and gable ends",
+      "red brick with pale stone string courses, window heads and sills",
+      "regular multi-bay window rhythm along long elevation",
+      "position of blocked/hoist bay near east end of long front"
+    ],
+    "fix_first": "Add the missing fourth storey to the main long street block - the building is four storeys high, not three."
+  }
+}

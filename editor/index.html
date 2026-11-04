@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Told Here Editor</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --card: #fffdf8; --ink: #23201c; --muted: #6d655b; --line: #e3dacb;
+    --leather: #7a3f22; --ok: #2f6b3a; --okbg: #e6f1e4; --warn: #8a5a00; --warnbg: #fbf0d6;
+    --bad: #9b2c22; --badbg: #f8e3df; --mark: #fff0b8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 Georgia, "Times New Roman", serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--ink); color: var(--paper); padding: 12px 20px;
+           display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 19px; margin: 0; font-weight: normal; letter-spacing: .02em; }
+  header label { font: 14px system-ui, sans-serif; opacity: .9; }
+  header input, header select { font: 14px system-ui, sans-serif; padding: 5px 8px; border-radius: 6px; border: 0; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 80px; }
+  h2 { font-size: 26px; margin: 8px 0 4px; }
+  h3 { font-size: 19px; margin: 0; }
+  .sub { color: var(--muted); font-size: 15px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 16px 0; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+  .chip { display: inline-block; font: 13px system-ui, sans-serif; padding: 2px 9px; border-radius: 999px;
+          background: #eee6d8; color: var(--ink); margin: 2px 4px 2px 0; }
+  .chip.ok { background: var(--okbg); color: var(--ok); }
+  .chip.warn { background: var(--warnbg); color: var(--warn); }
+  .chip.bad { background: var(--badbg); color: var(--bad); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fbf8f2; }
+  .box h4 { margin: 0 0 6px; font: 600 12px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  mark { background: var(--mark); padding: 0 2px; border-radius: 3px; }
+  .beat { display: grid; grid-template-columns: 150px 1fr; gap: 14px; border-top: 1px dashed var(--line); padding-top: 14px; margin-top: 14px; }
+  @media (max-width: 600px) { .beat { grid-template-columns: 1fr; } }
+  .beat img { width: 150px; height: 188px; object-fit: cover; border-radius: 6px; background: #ddd; }
+  .words { font-size: 18px; }
+  .reason { color: var(--muted); font-size: 14px; font-style: italic; }
+  button { font: 14px system-ui, sans-serif; border: 1px solid var(--leather); color: var(--leather); background: #fff;
+           border-radius: 7px; padding: 6px 12px; cursor: pointer; margin: 4px 6px 0 0; }
+  button.primary { background: var(--leather); color: #fff; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  textarea, input.wide { width: 100%; font: 16px Georgia, serif; padding: 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .msg { font: 14px system-ui, sans-serif; margin-top: 6px; }
+  .msg.bad { color: var(--bad); } .msg.ok { color: var(--ok); }
+  .approval { margin-top: 14px; padding: 12px; border-radius: 8px; }
+  .approval.ok { background: var(--okbg); } .approval.warn { background: var(--warnbg); }
+  .errors li { color: var(--bad); }
+  video { width: 100%; max-width: 360px; border-radius: 8px; background: #000; }
+  .builds { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .small { font: 13px system-ui, sans-serif; color: var(--muted); }
+  header .tab { background: transparent; color: var(--paper); border-color: #8d8170; margin: 0; }
+  header .tab.on { background: var(--paper); color: var(--ink); }
+  .newcount { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: #c0392b; color: #fff; font-weight: 700; }
+  .inbox-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; cursor: pointer; }
+  .inbox-row:hover { border-color: var(--leather); }
+  .line { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 10px; }
+  .preview-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; max-width: 420px; }
+  .preview-card strong { display: block; font-size: 19px; }
+  .preview-card blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--leather); font-style: italic; font-size: 17px; }
+  audio { width: 100%; max-width: 420px; }
+  pre { white-space: pre-wrap; font: 12px ui-monospace, monospace; background: #f1ebe0; padding: 8px; border-radius: 6px; max-height: 220px; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Told Here · Editor</h1>
+  <button class="tab" id="tab-inbox" type="button">Memories shared <span class="newcount" id="newcount" hidden></span></button>
+  <button class="tab" id="tab-films" type="button">Films</button>
+  <label id="story-pick">Story <select id="story"></select></label>
+  <label>You are <input id="who" placeholder="your name" size="12"></label>
+  <span class="small" style="color:#d8cfbf">Every change is saved with your name and the time.</span>
+</header>
+<main id="app"><p>Loading…</p></main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let sid = null, data = null;
+const who = $("#who");
+try { who.value = localStorage.getItem("lm-editor-who") || ""; } catch (e) {}
+who.addEventListener("change", () => { try { localStorage.setItem("lm-editor-who", who.value); } catch (e) {} });
+
+async function api(path, body) {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  return r.json();
+}
+async function act(body, msgEl) {
+  const r = await api(`/api/story/${sid}/act`, { ...body, by: who.value });
+  if (!r.ok) { if (msgEl) { msgEl.className = "msg bad"; msgEl.textContent = r.error; } else alert(r.error); return false; }
+  await load(); return true;
+}
+
+function highlight(text, phrases) {
+  let out = esc(text);
+  for (const p of phrases.filter(Boolean).sort((a, b) => b.length - a.length)) {
+    out = out.split(esc(p)).join(`<mark>${esc(p)}</mark>`);
+  }
+  return out;
+}
+function consentChip(label, v) {
+  const s = String(v ?? "not recorded"); const low = s.toLowerCase();
+  const cls = low.startsWith("yes") ? "ok" : (low.startsWith("no") || low.includes("not yet") ? "warn" : "");
+  return `<span class="chip ${cls}">${label}: ${esc(s)}</span>`;
+}
+
+function memoryCard(m) {
+  const corr = (m.corrections || []).concat(m.spelling || []);
+  const said = corr.map(c => c.said);
+  const beats = m.beats.map(i => data.beats[i]);
+  const a = m.approval;
+  let appr;
+  if (m.approval_valid) appr = `<div class="approval ok"><b>Approved</b> by ${esc(a.by)}, ${esc(a.at.slice(0, 16).replace("T", " "))}${a.how ? ` (${esc(a.how)})` : ""}.
+      The film label will say these words were approved. <button data-unapprove="${m.id}">Withdraw approval</button></div>`;
+  else if (a && a.status === "approved") appr = `<div class="approval warn"><b>Approval no longer counts:</b> the words changed after ${esc(a.by)} approved them. Approve again.</div>`;
+  else appr = `<div class="approval warn"><b>Not approved yet.</b> The film will be labelled as a draft.</div>`;
+  if (!m.approval_valid && beats.length) appr += `
+      <div style="margin-top:8px"><input class="wide" id="how-${m.id}" placeholder="How did ${esc(m.by)} approve? e.g. 'in person, 28 Oct' or 'on Messenger'">
+      <button class="primary" data-approve="${m.id}">Approve these words</button><div class="msg" id="amsg-${m.id}"></div></div>`;
+
+  return `<section class="card" id="m-${m.id}">
+    <div class="row"><h3>${esc(m.by)}</h3><span class="sub">${esc(m.via)}</span>
+      <span class="chip">${m.wording === "edit" ? "faithful edit allowed" : "their exact words"}</span>
+      <span class="chip">${m.voice === "narrator" ? "read by an AI narrator" : "shown as on-screen text"}</span></div>
+    <div class="row" style="margin-top:6px">${consentChip("private film", m.consent?.film_private)} ${consentChip("public", m.consent?.public)}
+      <button data-consent="${m.id}">Record consent</button></div>
+    <div id="cform-${m.id}" hidden class="box" style="margin-top:8px">
+      <select id="cfield-${m.id}"><option value="film_private">private film</option><option value="public">public</option></select>
+      <input class="wide" id="cval-${m.id}" placeholder="e.g. yes, on Messenger 29 Oct: 'happy for you to use it'" style="margin-top:6px">
+      <button class="primary" data-csave="${m.id}">Save consent</button><div class="msg" id="cmsg-${m.id}"></div></div>
+    <div class="two">
+      ${m.raw ? `<div class="box"><h4>As they sent it</h4>${esc(m.raw)}</div>` : ""}
+      <div class="box"${m.raw ? "" : ' style="grid-column:1/-1"'}><h4>Tidied transcript (what the engine uses)</h4>${highlight(m.text, said)}</div>
+    </div>
+    ${corr.length ? `<div style="margin-top:10px"><span class="small">Changes made when tidying (highlighted above). Check each one against what they sent:</span><br>
+      ${(m.corrections || []).map((c, k) => `<span class="chip ${/confirm/i.test(c.kind) ? "warn" : ""}">“${esc(c.heard)}” → “${esc(c.said)}” · ${esc(c.kind)}${c.fixed ? ` · fixed by ${esc(c.fixed.by)}` : ""}</span>
+        <button data-fix="${m.id}|${k}">Fix</button>`).join(" ")}
+      ${(m.spelling || []).map(c => `<span class="chip">“${esc(c.heard)}” → “${esc(c.said)}” · ${esc(c.kind)}</span>`).join(" ")}
+      <div id="fixform-${m.id}" hidden class="box" style="margin-top:8px"></div></div>` : ""}
+    ${beats.length ? beats.map(beatRow).join("") : `<p class="sub">This memory is not in the current film plan.</p>`}
+    ${appr}
+  </section>`;
+}
+
+function beatRow(b) {
+  const judge = b.judge ? (b.judge.faithful ? `<span class="chip ok">outside judge: faithful</span>` : `<span class="chip bad">outside judge: ${esc((b.judge.problems || []).join("; "))}</span>`) : "";
+  const changed = (b.changes || []).map(c => `<div class="small">Changed by ${esc(c.by)} (${esc(c.field)}): “${esc(c.old)}” → “${esc(c.new)}”</div>`).join("");
+  return `<div class="beat">
+    <div>${b.picture ? `<img src="${b.picture.url}" alt="${esc(b.picture.shows)}"><div class="small">${esc(b.picture.label)}</div>` : `<div class="small">no picture</div>`}</div>
+    <div>
+      <div class="small">Beat ${b.index + 1} · ${b.delivery === "voice" ? "narrator reads" : "on screen"} ${b.light_on_person ? "· light on her" : ""}</div>
+      <div class="two" style="margin-top:4px">
+        <div class="box"><h4>What they said</h4>${esc(b.source)}</div>
+        <div class="box"><h4>In the film</h4><div class="words">${esc(b.words)}</div></div>
+      </div>
+      <div class="reason">Why this picture: ${esc(b.picture_reason)}</div>
+      <div>${judge}${b.rewritten_by ? `<span class="chip">rewritten by ${esc(b.rewritten_by)}</span>` : ""}</div>${changed}
+      <button data-rewrite="${b.index}">Rewrite</button>
+      <div id="rw-${b.index}" hidden style="margin-top:8px"><textarea rows="3" id="rwt-${b.index}">${esc(b.words)}</textarea>
+        <button class="primary" data-rwsave="${b.index}">Check and save</button>
+        <span class="small">Names, places and numbers must come from what they said.</span><div class="msg" id="rwmsg-${b.index}"></div></div>
+    </div></div>`;
+}
+
+function releaseCard(r) {
+  const ans = p => {
+    const a = p.answer;
+    if (!a) return `<span class="chip">no answer yet</span>`;
+    if (a.answer === "yes") return `<span class="chip ${p.yes ? "ok" : "warn"}">yes${p.yes ? "" : " (to an older file)"} · ${esc(a.at.slice(0, 16).replace("T", " "))}</span>`;
+    if (a.answer === "change") return `<span class="chip warn">change: ${esc(a.note)}</span>`;
+    return `<span class="chip bad">don't publish</span>`;
+  };
+  const state = r.on_map ? `<span class="chip ok">on the map</span>` : r.removed ? `<span class="chip bad">taken off the map (${esc(r.removed.via)})</span>` : `<span class="chip">not on the map</span>`;
+  const story = data.places.map(x => x.place_id);
+  const disputed = new Set(data.places.filter(x => x.status === "disputed").map(x => x.place_id));
+  const placeBoxes = data.all_places.filter(p => story.includes(p.id)).map(p =>
+    `<label class="small" style="display:block"><input type="checkbox" data-place="${esc(r.id)}" value="${esc(p.id)}" ${r.places.includes(p.id) ? "checked" : ""} ${disputed.has(p.id) ? "disabled" : ""}>
+      ${esc(p.name)}${disputed.has(p.id) ? " (disputed: cannot be used)" : ""}</label>`).join("");
+  return `<div class="box" style="margin-top:12px">
+    <div class="row"><b>${esc(r.id)}</b><span class="small">film ${esc(r.build)} · ${esc(r.sha256.slice(0, 12))} · shared by ${esc(r.by)}, ${esc(r.created.slice(0, 16).replace("T", " "))}</span>${state}</div>
+    <h4 style="margin-top:10px">People and their private links</h4>
+    ${r.people.map(p => `<div style="margin:6px 0"><b>${esc(p.name)}</b> ${ans(p)}<br>
+      <input class="wide" readonly value="${esc(p.link)}" onclick="this.select()" style="font:13px ui-monospace,monospace">
+      <a class="small" href="${esc(p.link)}" target="_blank" rel="noopener">open</a></div>`).join("")}
+    <h4 style="margin-top:10px">Places on the map</h4>${placeBoxes}
+    <button data-places="${esc(r.id)}">Save places</button>
+    <h4 style="margin-top:10px">Before it can go on the map</h4>
+    <ul style="margin:4px 0;padding-left:20px">${r.checks.map(c => `<li class="small" style="color:${c.ok ? "var(--ok)" : "var(--bad)"}">${c.ok ? "✓" : "✗"} ${esc(c.text)}</li>`).join("")}</ul>
+    ${r.on_map ? `<button data-unpublish="${esc(r.id)}">Take off the map</button>` : `
+      <input class="wide" id="sum-${esc(r.id)}" placeholder="One line for the map (optional), e.g. 'A skiver at Hutton's and Barker's'">
+      <button class="primary" data-publish="${esc(r.id)}" ${r.ready ? "" : "disabled"}>Put on the map</button>`}
+    <div class="msg" id="rmsg-${esc(r.id)}"></div></div>`;
+}
+
+async function rel(body, msgEl) {
+  const r = await api(`/api/story/${sid}/release`, { ...body, by: who.value });
+  if (!r.ok) { if (msgEl) { msgEl.className = "msg bad"; msgEl.textContent = r.error; } return false; }
+  await load(); return true;
+}
+
+function render() {
+  const s = data.story, p = s.person || {};
+  const approvedAll = data.memories.filter(m => m.beats.length).every(m => m.approval_valid);
+  const job = data.job;
+  const placeWarn = data.places.map(x => `<span class="chip ${x.status === "disputed" ? "bad" : (x.status.includes("family") ? "warn" : "ok")}">${esc(x.place || x.place_id)} · ${esc(x.status)}${x.years ? " · " + esc(x.years) : ""}</span>`).join(" ");
+  $("#app").innerHTML = `
+    <h2>${esc(p.name)}${p.maiden_name ? ` <span class="sub">née ${esc(p.maiden_name)}</span>` : ""}</h2>
+    <div class="sub">Born ${esc(p.born)} · ${esc(p.job)}</div>
+    <div style="margin-top:8px">${placeWarn}</div>
+    <details class="small" style="margin-top:6px"><summary>Correct where she worked (moves the map pin)</summary>
+      <div style="margin-top:6px">Move <select id="mvfrom">${data.places.filter(x => x.status !== "disputed").map(x =>
+        `<option value="${esc(x.place_id)}">${esc(x.place || x.place_id)}</option>`).join("")}</select>
+      to <select id="mvto">${data.all_places.filter(p => !data.places.some(x => x.place_id === p.id)).map(p =>
+        `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select>
+      <input class="wide" id="mvwhy" placeholder="why, e.g. 'she wrote Baring Rd; records put Hutton's at Baring Rd and Vicarage Rd'" style="margin-top:6px">
+      <button class="primary" id="mvsave">Move the place</button>
+      <span class="small">Changes the place in this story and the film plan. The next film's end card and its map pin use the new place.</span>
+      <div class="msg" id="mvmsg"></div></div></details>
+    <section class="card">
+      <h3>Film plan: ${esc(data.plan || "none yet")}</h3>
+      ${data.errors.length ? `<p>The plan does not pass the checks right now:</p><ul class="errors">${data.errors.map(e => `<li>${esc(e)}</li>`).join("")}</ul>`
+        : `<p class="msg ok">The plan passes the checks.</p>`}
+      <p class="small">Go through each memory below: check the tidied transcript against what they sent, check each beat, rewrite if needed, then record their approval.</p>
+    </section>
+    ${data.memories.map(memoryCard).join("")}
+    <section class="card">
+      <h3>Make the film</h3>
+      <p>${approvedAll ? `Every memory in the plan is approved. The film will say so.` : `Some memories are not approved yet. You can still make a draft: its label will say <i>draft, not yet approved</i>.`}</p>
+      <button class="primary" id="make" ${data.errors.length || job?.state === "running" ? "disabled" : ""}>${approvedAll ? "Make the film" : "Make a draft film"}</button>
+      <span class="small">Takes a few minutes. Uses ElevenLabs for the narrator. Waits if another render is running.</span>
+      <div class="msg" id="makemsg"></div>
+      ${job ? `<div class="box" style="margin-top:10px"><b>Last request:</b> ${esc(job.state)} · ${esc(job.plan)} · by ${esc(job.by)} · ${esc((job.started || "").slice(0, 16).replace("T", " "))}
+        ${job.tail ? `<pre>${esc(job.tail)}</pre>` : ""}</div>` : ""}
+      <h3 style="margin-top:18px">Films made</h3>
+      <div class="builds">${data.builds.slice().reverse().map(b => `<div class="box"><b>${esc(b.name)}</b> <span class="small">${esc(b.plan)} · ${b.duration ?? "?"} s${b.sha256 ? " · " + esc(b.sha256) : ""}</span>
+        ${b.film ? `<video controls preload="metadata" src="/film/${sid}/${esc(b.name)}"></video>
+          <button data-share="${esc(b.name)}">Share for approval</button>` : `<div class="small">not rendered</div>`}</div>`).join("")}</div>
+      <div class="msg" id="sharemsg"></div>
+    </section>
+    <section class="card">
+      <h3>Sharing and the map</h3>
+      <p class="small">"Share for approval" makes one private link for each person whose words are in the film. They watch the exact
+        film and answer yes, change, or don't publish. A yes counts only for that exact file. Anyone in the film can take it off
+        the map from their link at any time.</p>
+      ${data.releases.length ? data.releases.slice().reverse().map(releaseCard).join("") : `<p class="sub">No film shared yet.</p>`}
+    </section>`;
+  wire();
+  if (job?.state === "running") setTimeout(load, 5000);
+}
+
+function wire() {
+  document.querySelectorAll("[data-rewrite]").forEach(b => b.onclick = () => { $(`#rw-${b.dataset.rewrite}`).hidden = false; });
+  document.querySelectorAll("[data-rwsave]").forEach(b => b.onclick = () => {
+    const i = b.dataset.rwsave; act({ action: "rewrite", beat: +i, words: $(`#rwt-${i}`).value }, $(`#rwmsg-${i}`));
+  });
+  document.querySelectorAll("[data-approve]").forEach(b => b.onclick = () => {
+    const id = b.dataset.approve; act({ action: "approve", memory: id, how: $(`#how-${id}`).value }, $(`#amsg-${id}`));
+  });
+  document.querySelectorAll("[data-unapprove]").forEach(b => b.onclick = () => act({ action: "unapprove", memory: b.dataset.unapprove }));
+  document.querySelectorAll("[data-consent]").forEach(b => b.onclick = () => { $(`#cform-${b.dataset.consent}`).hidden = false; });
+  document.querySelectorAll("[data-csave]").forEach(b => b.onclick = () => {
+    const id = b.dataset.csave; act({ action: "consent", memory: id, field: $(`#cfield-${id}`).value, value: $(`#cval-${id}`).value }, $(`#cmsg-${id}`));
+  });
+  document.querySelectorAll("[data-fix]").forEach(b => b.onclick = () => {
+    const [id, k] = b.dataset.fix.split("|"); const m = data.memories.find(x => x.id === id); const c = m.corrections[+k];
+    const f = $(`#fixform-${id}`); f.hidden = false;
+    f.innerHTML = `They wrote “<b>${esc(c.heard)}</b>”. It was tidied to “<b>${esc(c.said)}</b>”. What should it say?
+      <input class="wide" id="fixv-${id}" value="${esc(c.said)}"><input class="wide" id="fixk-${id}" placeholder="why, e.g. 'she wrote Baring Rd; records agree'" style="margin-top:6px">
+      <button class="primary" id="fixs-${id}">Save the fix</button><span class="small">This updates the transcript and the film plan, and voids any approval of this memory.</span><div class="msg" id="fixm-${id}"></div>`;
+    $(`#fixs-${id}`).onclick = () => act({ action: "fix_correction", memory: id, correction: +k, said: $(`#fixv-${id}`).value, kind: $(`#fixk-${id}`).value }, $(`#fixm-${id}`));
+  });
+  const mv = $("#mvsave");
+  if (mv) mv.onclick = () => act({ action: "move_place", from: $("#mvfrom").value, to: $("#mvto").value, why: $("#mvwhy").value }, $("#mvmsg"));
+  document.querySelectorAll("[data-share]").forEach(b => b.onclick = () => rel({ action: "share", build: b.dataset.share }, $("#sharemsg")));
+  document.querySelectorAll("[data-places]").forEach(b => b.onclick = () => {
+    const id = b.dataset.places;
+    const chosen = [...document.querySelectorAll(`[data-place="${id}"]:checked`)].map(x => x.value);
+    rel({ action: "places", release: id, places: chosen }, $(`#rmsg-${id}`));
+  });
+  document.querySelectorAll("[data-publish]").forEach(b => b.onclick = () => {
+    const id = b.dataset.publish; rel({ action: "publish", release: id, summary: $(`#sum-${id}`).value }, $(`#rmsg-${id}`));
+  });
+  document.querySelectorAll("[data-unpublish]").forEach(b => b.onclick = () => rel({ action: "unpublish", release: b.dataset.unpublish }, $(`#rmsg-${b.dataset.unpublish}`)));
+  const mk = $("#make");
+  if (mk) mk.onclick = async () => {
+    const r = await api(`/api/story/${sid}/make-film`, { by: who.value });
+    const el = $("#makemsg");
+    if (!r.ok) { el.className = "msg bad"; el.textContent = r.error; } else { el.className = "msg ok"; el.textContent = "Started."; load(); }
+  };
+}
+
+async function load() {
+  if (mode !== "films") return loadInbox();
+  data = await api(`/api/story/${sid}`); render();
+}
+
+// ---------- Memories shared from the map or by WhatsApp ----------
+let mode = "inbox", openId = null, inboxTimer = 0;
+const STATE = { new: ["Arrived, waiting for Meta's models", "warn"], processing: ["Meta's models are working on it", "warn"],
+  waiting: ["New memory waiting", "ok"], "needs-editor": ["Needs the editor: the models could not agree a tidy", "bad"],
+  failed: ["Something failed", "bad"], "on the map": ["On the map", "ok"] };
+const chip = (st) => `<span class="chip ${(STATE[st] || [])[1] || ""}">${esc((STATE[st] || [st])[0])}</span>`;
+const when = (t) => esc((t || "").slice(0, 16).replace("T", " "));
+
+function setMode(m) {
+  mode = m;
+  $("#tab-inbox").classList.toggle("on", m !== "films"); $("#tab-films").classList.toggle("on", m === "films");
+  $("#story-pick").hidden = m !== "films";
+  load();
+}
+async function countNew() {
+  const list = await api("/api/inbox");
+  const n = list.filter(x => x.state === "waiting" || x.state === "needs-editor").length;
+  $("#newcount").hidden = !n; $("#newcount").textContent = n;
+  return list;
+}
+async function loadInbox() {
+  clearTimeout(inboxTimer);
+  const list = await countNew();
+  if (!openId) {
+    $("#app").innerHTML = `<h2>Memories shared</h2>
+      <p class="sub">From "Share a memory" on the map and from WhatsApp voice notes. Meta's models write each one down and suggest a
+        tidy and a place. Nothing goes on the map until you approve the card and the person says yes to it.</p>
+      <p><button id="pull">Check for new memories from WhatsApp and the online share page</button>
+        <span class="small">Fetches from the private online store, then Meta's models run here. Memories from this Mac's map arrive by themselves.</span></p>
+      <div class="msg" id="pull-msg"></div>
+      ${list.length ? list.map(x => `<div class="card inbox-row" data-open="${esc(x.id)}">
+        ${chip(x.state)}${x.test ? '<span class="chip bad">TEST</span>' : ""}<b>${esc(x.name)}</b>
+        <span>${esc(x.title || "")}</span><span class="small">${esc(x.place || "no place yet")} · ${esc(x.via)} · ${when(x.received_at)}</span></div>`).join("")
+        : `<p class="card">No memories yet.</p>`}`;
+    document.querySelectorAll("[data-open]").forEach(el => el.onclick = () => { openId = el.dataset.open; loadInbox(); });
+    $("#pull").onclick = async () => {
+      const el = $("#pull-msg"); el.className = "msg"; el.textContent = "Checking…";
+      const r = await api("/api/inbox-pull", {});
+      if (!r.ok) { el.className = "msg bad"; el.textContent = r.error; return; }
+      el.className = "msg ok"; el.textContent = r.new.length ? `${r.new.length} new` : "Nothing new.";
+      if (r.new.length) setTimeout(loadInbox, 800);
+    };
+    if (list.some(x => x.state === "new" || x.state === "processing")) inboxTimer = setTimeout(load, 3000);
+    return;
+  }
+  const v = await api(`/api/inbox/${openId}`);
+  if (v.error) { openId = null; return loadInbox(); }
+  renderMemory(v);
+  if (["new", "processing"].includes(v.item.state)) inboxTimer = setTimeout(load, 3000);
+}
+
+function renderMemory(v) {
+  const s = v.submission, it = v.item, card = it.card, sp = it.spark, j = it.judge;
+  const placeName = id => (v.places.find(p => p.id === id) || {}).name;
+  const placeOpts = sel => `<option value="">(no place yet)</option>` + v.places.map(p => `<option value="${esc(p.id)}" ${p.id === sel ? "selected" : ""}>${esc(p.name)}</option>`).join("");
+  const att = sp ? sp.attempts : [];
+  const meta = `<section class="card"><h3>What Meta's models did</h3>
+    ${it.transcript ? `<p>Muse Voice Transcribe wrote down ${esc(it.audio_seconds)} seconds of recording.</p>` : s.typed ? "<p>They typed their memory, so there was nothing to transcribe.</p>" : ""}
+    ${sp ? `<p>Muse Spark suggested the tidy and the place: ${att.length} ${att.length === 1 ? "try" : "tries"}${sp.passed ? `, passed the code checks, covering ${Math.round((att[att.length - 1].coverage || 0) * 100)}% of their words` : ", refused by the code checks"}.</p>
+      ${att.filter(a => a.errors && a.errors.length).map((a, k) => `<div class="small">Try ${k + 1} refused: ${esc(a.errors.join("; "))}</div>`).join("")}` : ""}
+    ${j ? `<p>Muse Wonder checked the meaning of each line: ${j.lines.every(l => l.faithful) ? "all faithful" : "some problems, see the lines below"}.</p>` : ""}
+    ${it.cost_usd != null ? `<p class="small">Cost of Meta's models for this memory: $${Number(it.cost_usd).toFixed(4)}.</p>` : ""}
+    ${it.error ? `<p class="msg bad">${esc(it.error)}</p>` : ""}
+    ${it.place_note ? `<p><b>Place:</b> ${esc(it.place_note)}</p>` : ""}</section>`;
+  const lines = card ? card.lines.map((l, k) => {
+    const jl = j && j.lines[k] && card.lines.length === j.lines.length ? j.lines[k] : null;
+    return `<div class="line"><div class="small">What they said</div><div>${esc(l.said)}</div>
+      <div class="small" style="margin-top:6px">Tidied ${jl ? (jl.faithful ? '<span class="chip ok">Muse Wonder: faithful</span>' : `<span class="chip bad">Muse Wonder: ${esc(jl.problems.join("; "))}</span>`) : ""}</div>
+      <textarea rows="2" data-line="${k}">${esc(l.tidy)}</textarea></div>`;
+  }).join("") : "";
+  const rel = v.releases[v.releases.length - 1];
+  const ans = rel && rel.answer ? (rel.answer.answer === "yes" ? `<span class="chip ${rel.yes ? "ok" : "warn"}">yes${rel.yes ? "" : " (to an older card)"} · ${when(rel.answer.at)}</span>`
+    : rel.answer.answer === "change" ? `<span class="chip warn">change: ${esc(rel.answer.note)}</span>` : `<span class="chip bad">don't put it on the map</span>`) : `<span class="chip">no answer yet</span>`;
+  $("#app").innerHTML = `
+    <p><button id="back">← All memories</button></p>
+    <h2>${esc(s.name)} ${s.test ? '<span class="chip bad">TEST</span>' : ""} ${chip(it.state)}</h2>
+    <div class="sub">${esc(s.via)} · ${when(s.received_at)} · wants to be named by ${esc({ full: "full name", first: "first name only", former: '"a former worker"' }[s.naming])}
+      · ${s.whose === "family" ? `a family member's memory${s.about ? ": " + esc(s.about) : ""}` : "their own memory"}</div>
+    <div class="row" style="margin-top:6px"><span class="chip ok">consent box ticked ${when(s.consent.at)}</span>
+      ${s.contact ? `<span class="chip">contact: ${esc(s.contact)}</span>` : `<span class="chip warn">no phone or email given</span>`}
+      ${s.place_id ? `<span class="chip">chose: ${esc(placeName(s.place_id))}</span>` : ""}${s.place_text ? `<span class="chip">wrote: ${esc(s.place_text)}</span>` : ""}</div>
+    <section class="card"><h3>What they sent</h3>
+      ${v.audio ? `<audio controls preload="metadata" src="${esc(v.audio)}"></audio>` : ""}
+      <div class="two">
+        ${it.transcript ? `<div class="box"><h4>Muse Voice Transcribe, word for word</h4>${esc(it.transcript.text)}</div>` : ""}
+        ${s.typed ? `<div class="box"><h4>They typed</h4>${esc(s.typed)}</div>` : ""}
+      </div></section>
+    ${meta}
+    ${card ? `<section class="card"><h3>The card for the map</h3>
+      <p class="small">Check each tidied line against what they said. Names, places and numbers must come from their words. Leave a line empty to drop it.</p>
+      <label class="small">Title</label><input class="wide" id="c-title" value="${esc(card.title)}">
+      ${lines}
+      <div class="row" style="margin-top:10px"><label class="small">Place <select id="c-place">${placeOpts(card.place_id)}</select></label>
+        <label class="small">Named as <select id="c-naming">${["full", "first", "former"].map(k => `<option value="${k}" ${s.naming === k ? "selected" : ""}>${k === "full" ? "full name" : k === "first" ? "first name only" : "a former worker"}</option>`).join("")}</select></label></div>
+      <button class="primary" id="c-save">Check and save changes</button><div class="msg" id="c-msg"></div>
+      <h4 class="small" style="margin-top:14px">How it will look on the map</h4>
+      <div class="preview-card"><strong>${esc(card.title)}</strong><blockquote>${card.lines.map(l => esc(l.tidy)).join(" ")}</blockquote>
+        <div class="small">${esc(v.who)}${card.place_id ? " · " + esc(placeName(card.place_id)) : ""}</div><div class="small" style="margin-top:6px">${esc(v.label)}</div></div>
+      ${v.approval_valid ? `<div class="approval ok"><b>Approved</b> by ${esc(it.approval.by)}, ${when(it.approval.at)}${it.approval.how ? ` (${esc(it.approval.how)})` : ""}. <button id="unapprove">Withdraw approval</button></div>`
+        : `<div class="approval warn"><b>Not approved yet.</b> Approving ties your yes to this exact card; any change voids it.
+          <input class="wide" id="a-how" placeholder="optional note, e.g. 'checked the recording'" style="margin-top:6px"><button class="primary" id="approve">Approve this card</button><div class="msg" id="a-msg"></div></div>`}
+      </section>
+      <section class="card"><h3>Their yes, then the map</h3>
+        ${rel ? `<p><b>${esc(s.name)}</b> ${ans}</p><input class="wide" readonly value="${esc(rel.link)}" onclick="this.select()" style="font:13px ui-monospace,monospace">
+          <a class="small" href="${esc(rel.link)}" target="_blank" rel="noopener">open</a>
+          <p class="small">Send this link to them yourself (it works on this Mac only until the share page goes online). They see the card, their own words, and three buttons.</p>` : ""}
+        <button id="share" ${v.approval_valid ? "" : "disabled"}>${rel ? "Make a new private link" : `Make a private link for ${esc(s.name)}`}</button>
+        <h4 class="small" style="margin-top:12px">Before it can go on the map</h4>
+        <ul style="margin:4px 0;padding-left:20px">${v.checks.map(c => `<li class="small" style="color:${c.ok ? "var(--ok)" : "var(--bad)"}">${c.ok ? "✓" : "✗"} ${esc(c.text)}</li>`).join("")}</ul>
+        ${rel && rel.on_map ? `<button id="unpublish">Take off the map</button>` : `<button class="primary" id="publish" ${v.ready ? "" : "disabled"}>Put on the map</button>`}
+        <div class="msg" id="p-msg"></div></section>`
+      : `<section class="card"><p>No card yet.</p>${it.state === "needs-editor" ? `<button id="start-card">Start the card from their words, unchanged</button>` : ""}</section>`}
+    <section class="card"><h3>Other</h3>
+      <button id="again" ${it.state === "processing" ? "disabled" : ""}>Ask Meta's models again</button>
+      <button id="del">Delete everything they sent</button> <span class="small">Removes the recording, the words and this page. It cannot be undone.</span>
+      <div class="msg" id="o-msg"></div>
+      <details class="small" style="margin-top:10px"><summary>History</summary><pre>${esc((it.history || []).map(h => `${h.at} · ${h.by} · ${h.what}`).join("\n"))}</pre></details>
+      ${v.log ? `<details class="small"><summary>Intake log</summary><pre>${esc(v.log)}</pre></details>` : ""}</section>`;
+  const doAct = async (body, el) => {
+    const r = await api(`/api/inbox/${openId}/act`, { ...body, by: who.value });
+    if (!r.ok) { el.className = "msg bad"; el.textContent = r.error; return; }
+    if (r.deleted) openId = null;
+    loadInbox();
+  };
+  $("#back").onclick = () => { openId = null; loadInbox(); };
+  const on = (id, f) => { const el = $(id); if (el) el.onclick = f; };
+  on("#c-save", () => doAct({ action: "edit", title: $("#c-title").value, place_id: $("#c-place").value, naming: $("#c-naming").value,
+    lines: [...document.querySelectorAll("[data-line]")].map(t => t.value) }, $("#c-msg")));
+  on("#approve", () => doAct({ action: "approve", how: $("#a-how").value }, $("#a-msg")));
+  on("#unapprove", () => doAct({ action: "unapprove" }, $("#p-msg")));
+  on("#share", () => doAct({ action: "share" }, $("#p-msg")));
+  on("#publish", () => doAct({ action: "publish" }, $("#p-msg")));
+  on("#unpublish", () => doAct({ action: "unpublish" }, $("#p-msg")));
+  on("#start-card", () => doAct({ action: "start_card" }, $("#o-msg")));
+  on("#again", () => doAct({ action: "reprocess" }, $("#o-msg")));
+  on("#del", () => { const c = prompt("This deletes the recording and everything they sent. Type DELETE to confirm."); if (c) doAct({ action: "delete", confirm: c }, $("#o-msg")); });
+}
+
+(async () => {
+  const list = await api("/api/stories");
+  $("#story").innerHTML = list.map(s => `<option>${esc(s)}</option>`).join("");
+  sid = list[0]; $("#story").onchange = e => { sid = e.target.value; load(); };
+  $("#tab-inbox").onclick = () => { openId = null; setMode("inbox"); };
+  $("#tab-films").onclick = () => setMode("films");
+  const m = new URLSearchParams(location.search).get("memory");
+  if (m) openId = m;
+  setMode(location.hash === "#films" ? "films" : "inbox");
+  setInterval(countNew, 30000);
+})();
+</script>
+</body>
+</html>

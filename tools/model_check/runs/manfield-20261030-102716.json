@@ -1,0 +1,111 @@
+{
+  "building": "manfield",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 34.6,
+  "usage": {
+    "completion_tokens": 8181,
+    "prompt_tokens": 6027,
+    "total_tokens": 14208,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 5905,
+      "audio_tokens": 0,
+      "reasoning_tokens": 7200,
+      "rejected_prediction_tokens": 10027,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "manfield-model-v1-three-quarter.png",
+    "manfield-model-v1-front.png",
+    "britishlisted-301970.jpg",
+    "wikimedia-bearas-2023.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "britishlisted-301970.jpg",
+        "shows_this_building": true,
+        "side_shown": "main street front (Wellingborough Road) from the south, centred on entrance",
+        "useful_for": "central two-storey block, entrance arch, window rhythm and stone dressings, roof colour and materials, single-storey flanking wings"
+      },
+      {
+        "file": "wikimedia-bearas-2023.jpg",
+        "shows_this_building": false,
+        "side_shown": "not this building - shows Burlington Complex entrance and frontage",
+        "useful_for": "not useful for Manfield; Manfield not clearly visible (different building, different street)"
+      }
+    ],
+    "best_front": {
+      "photo": "britishlisted-301970.jpg",
+      "side": "main street front (south elevation on Wellingborough Road)",
+      "why": "only reference that clearly shows Manfield; close centred view of entrance, bay rhythm, materials and roof despite partial tree cover"
+    },
+    "overall_match": "4",
+    "differences": [
+      {
+        "what": "Three prominent front-facing gables on central two-storey block",
+        "category": "gables",
+        "where": "main street front, central two-storey block, centre and either side of entrance",
+        "model_shows": "three triangular gables with finials breaking the eaves line",
+        "photo_shows": "flat front with continuous eaves; pitched slate roof ridge runs parallel to street, no front gables",
+        "photo": "britishlisted-301970.jpg",
+        "confidence": "high",
+        "fix": "Remove the three central gables and model a straight eaves line with roof ridge parallel to street"
+      },
+      {
+        "what": "Missing pale stone dressings and string courses",
+        "category": "materials",
+        "where": "main front across central block and wings, around windows and at first-floor level",
+        "model_shows": "plain red brick with thin white trim, no stone bands or surrounds",
+        "photo_shows": "red brick with contrasting pale stone window surrounds, mullions, transoms and horizontal string courses",
+        "photo": "britishlisted-301970.jpg",
+        "confidence": "high",
+        "fix": "Add pale stone window surrounds, mullions, transoms and horizontal string courses"
+      },
+      {
+        "what": "Entrance porch oversimplified",
+        "category": "other",
+        "where": "main front, centre bay, ground floor",
+        "model_shows": "simple round-arched brick opening with plain reveal",
+        "photo_shows": "elaborate stone entrance with columns, entablature, steps and flanking gate piers",
+        "photo": "britishlisted-301970.jpg",
+        "confidence": "high",
+        "fix": "Remodel central entrance as stone porch with columns, entablature and steps with gate piers"
+      },
+      {
+        "what": "Roof colour too light",
+        "category": "colour",
+        "where": "all visible roofs on central block and wings",
+        "model_shows": "pale green-grey roofs",
+        "photo_shows": "dark grey slate roofs",
+        "photo": "britishlisted-301970.jpg",
+        "confidence": "high",
+        "fix": "Change roof material to dark grey slate"
+      },
+      {
+        "what": "Window glazing and subdivision wrong",
+        "category": "windows",
+        "where": "main front, all floors, central block and wings",
+        "model_shows": "large plain white frames with single glazing bar, uniform size",
+        "photo_shows": "white timber windows with stone mullions and transoms, multi-pane upper sashes",
+        "photo": "britishlisted-301970.jpg",
+        "confidence": "medium",
+        "fix": "Replace windows with multi-pane units with stone mullions and transoms as in photo"
+      }
+    ],
+    "matches_well": [
+      "overall massing - two-storey central block with single-storey flanking wings",
+      "central arched entrance in correct position",
+      "red brick walling and symmetrical frontage",
+      "storey heights and wing arrangement broadly correct"
+    ],
+    "fix_first": "Remove the three invented front-facing gables on the central two-storey block and restore a flat eaves line with roof ridge parallel to the street."
+  }
+}

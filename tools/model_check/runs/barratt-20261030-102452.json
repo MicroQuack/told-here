@@ -1,0 +1,111 @@
+{
+  "building": "barratt",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 33.1,
+  "usage": {
+    "completion_tokens": 8305,
+    "prompt_tokens": 5987,
+    "total_tokens": 14292,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 5910,
+      "audio_tokens": 0,
+      "reasoning_tokens": 7212,
+      "rejected_prediction_tokens": 10855,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "barratt-model-v2-three-quarter.png",
+    "barratt-model-v2-front.png",
+    "source-bearas-2024.jpg",
+    "source-wright-1922-plate46.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "source-bearas-2024.jpg",
+        "shows_this_building": true,
+        "side_shown": "main street front on Barrack Road, front elevation from the south-east (oblique)",
+        "useful_for": "front facade details: nine bays, three storeys, four gables, central porch, circular clock, arched ground-floor openings, parapet lettering, brick and stone materials"
+      },
+      {
+        "file": "source-wright-1922-plate46.jpg",
+        "shows_this_building": true,
+        "side_shown": "aerial oblique from south-east showing front range plus former rear works",
+        "useful_for": "overall massing, confirms front range is part of larger complex with long rear sheds and tall chimney, roof forms"
+      }
+    ],
+    "best_front": {
+      "photo": "source-bearas-2024.jpg",
+      "side": "main street front (Barrack Road) front elevation",
+      "why": "high-resolution, near straight-on oblique view showing entire front with all bays, gables, clock, arches and lettering clearly"
+    },
+    "overall_match": "6",
+    "differences": [
+      {
+        "what": "central clock centred vs offset left",
+        "category": "other",
+        "where": "front facade centre, above central porch at second-floor level",
+        "model_shows": "circular clock on small pediment dead-centre on axis above porch",
+        "photo_shows": "clock set into wall offset left of centre, between second gable and central gable, not above porch axis",
+        "photo": "source-bearas-2024.jpg",
+        "confidence": "high",
+        "fix": "Move clock one bay to the left so it sits between the second and central gables."
+      },
+      {
+        "what": "central gable missing / too low",
+        "category": "gables",
+        "where": "centre of parapet above central porch",
+        "model_shows": "no central gable; two equal inner gables flank a small clock pediment, all four gables same height with red coping",
+        "photo_shows": "tallest, most ornate central gable with stone pediment and BUILT 1913 cartouche directly above porch, higher than flanking gables",
+        "photo": "source-bearas-2024.jpg",
+        "confidence": "high",
+        "fix": "Rebuild central gable to be tallest and most ornate, with BUILT 1913 plaque, and lower the flanking inner gables."
+      },
+      {
+        "what": "right outer gable oculus too small",
+        "category": "windows",
+        "where": "far right gable at parapet",
+        "model_shows": "small circular window identical to left gable, plain surround",
+        "photo_shows": "large circular window with white glazing bars dividing into panes, much larger than left gable oculus",
+        "photo": "source-bearas-2024.jpg",
+        "confidence": "high",
+        "fix": "Enlarge right gable oculus to match photo and add radial glazing bars."
+      },
+      {
+        "what": "far right ground-floor arch is window not carriage arch",
+        "category": "windows",
+        "where": "ground floor, far right bay (ninth bay) on front",
+        "model_shows": "arched window with glazing, closed facade",
+        "photo_shows": "open carriage arch / through-passage with gates, no window, recessed opening",
+        "photo": "source-bearas-2024.jpg",
+        "confidence": "high",
+        "fix": "Replace far-right arched window with open carriage arch with gates."
+      },
+      {
+        "what": "rear sheds and chimney missing",
+        "category": "chimney",
+        "where": "behind front range, extending to north-west",
+        "model_shows": "flat grey roof behind parapet and plain red side wall, no rear extensions or chimney",
+        "photo_shows": "1922 aerial drawing shows long single-storey rear workshop ranges extending back and tall chimney stack behind front range",
+        "photo": "source-wright-1922-plate46.jpg",
+        "confidence": "medium",
+        "fix": "Add long rear shed ranges and tall chimney behind front block as shown in 1922 drawing."
+      }
+    ],
+    "matches_well": [
+      "three storeys and nine bays with arched ground-floor openings and central porch",
+      "four Dutch gables with circular oculi and parapet lettering FOOTSHAPE and BOOT WORKS",
+      "red brick with light stone banding, quoins and window surrounds",
+      "overall proportions and window rhythm on upper floors"
+    ],
+    "fix_first": "Rebuild the central gable as the tallest gable above the porch and move the clock off-centre to its correct position left of centre."
+  }
+}

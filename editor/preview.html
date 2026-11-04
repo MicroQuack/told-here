@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your film · Told Here</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --card: #fffdf8; --ink: #23201c; --muted: #6d655b; --line: #e3dacb;
+    --leather: #7a3f22; --ok: #2f6b3a; --okbg: #e6f1e4; --warn: #8a5a00; --warnbg: #fbf0d6;
+    --bad: #9b2c22; --badbg: #f8e3df;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 26px; line-height: 1.25; margin: 6px 0 6px; }
+  h2 { font: 600 13px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 26px 0 8px; }
+  p { margin: 8px 0; }
+  .sub { color: var(--muted); font-size: 16px; }
+  video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; display: block; margin-top: 12px; }
+  .quote { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+  .quote .said { color: var(--muted); font-size: 15px; margin-top: 6px; }
+  .quote .how { font: 13px system-ui, sans-serif; color: var(--muted); margin-top: 6px; }
+  button { display: block; width: 100%; font: 600 17px system-ui, sans-serif; border-radius: 10px; padding: 14px 16px;
+           margin: 10px 0 0; cursor: pointer; border: 2px solid var(--leather); background: #fff; color: var(--leather); }
+  button.yes { background: var(--ok); border-color: var(--ok); color: #fff; }
+  button.remove { border-color: var(--bad); color: var(--bad); }
+  textarea { width: 100%; font: 17px Georgia, serif; padding: 10px; border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
+  .state { border-radius: 10px; padding: 12px 14px; margin-top: 14px; font-size: 17px; }
+  .state.ok { background: var(--okbg); color: var(--ok); }
+  .state.warn { background: var(--warnbg); color: var(--warn); }
+  .msg { font: 15px system-ui, sans-serif; color: var(--bad); margin-top: 8px; }
+  .small { font: 14px system-ui, sans-serif; color: var(--muted); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-top: 12px; }
+  .card strong { display: block; font-size: 21px; line-height: 1.3; }
+  .card blockquote { margin: 10px 0; padding-left: 14px; border-left: 3px solid var(--leather); font-style: italic; font-size: 19px; }
+  .card .who { color: var(--muted); font-size: 16px; }
+  .card .label { font: 14px system-ui, sans-serif; color: var(--muted); margin-top: 8px; }
+  audio { width: 100%; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main id="app"><p>Loading…</p></main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const token = location.pathname.split("/").filter(Boolean).pop();
+let d = null;
+
+async function load() {
+  const r = await fetch(`/api/preview/${token}`);
+  if (!r.ok) { $("#app").innerHTML = "<h1>This link does not work</h1><p>Please ask Steve for a new one.</p>"; return; }
+  d = await r.json();
+  render();
+}
+
+function stateBox() {
+  const a = d.answer;
+  const what = d.kind === "memory" ? "memory" : "film";
+  if (d.kind === "memory" && d.outdated) return `<div class="state warn">Steve has made a newer version of this memory and will send you a new link.</div>`;
+  if (d.kind === "memory" && d.on_map) return `<div class="state ok">Your memory is on the map now. You can take it off at any time with the button below.</div>`;
+  if (d.kind === "memory" && a && a.answer === "yes" && a.counts) return `<div class="state ok">You said yes on ${esc(a.at.slice(0, 10))}. Thank you. Steve will put it on the map.</div>`;
+  if (d.kind === "memory" && a && a.answer === "remove") return `<div class="state warn">You said this memory should not be on the map. It will not be shown.</div>`;
+  if (a && a.answer === "change") return `<div class="state warn">You asked for a change: “${esc(a.note)}”. Steve will make a new version and send you a new link.</div>`;
+  if (d.on_map) return `<div class="state ok">This ${what} is on the map now. You can take it off at any time with the button below.</div>`;
+  if (!a) return "";
+  if (a.answer === "yes" && a.counts) return `<div class="state ok">You said yes on ${esc(a.at.slice(0, 10))}. Thank you. It goes on the map only when everyone in it has said yes.</div>`;
+  if (a.answer === "change") return `<div class="state warn">You asked for a change: “${esc(a.note)}”. Steve will make a new version and send you a new link.</div>`;
+  if (a.answer === "remove") return `<div class="state warn">You said this film should not be on the map. It will not be shown.</div>`;
+  return "";
+}
+
+// A memory shared from the map: the card exactly as it would appear, and what they sent, word for word.
+function renderMemory() {
+  const hello = /^[A-Z]/.test(d.name) ? `Hello ${esc(d.name.split(" ")[0])}.` : "Hello.";
+  document.title = "Your memory · Told Here";
+  $("#app").innerHTML = `
+    <p class="sub">Told Here · a private link for ${esc(d.name)}</p>
+    <h1>${hello} Here is your memory, as it would appear on the map.</h1>
+    <p>We tidied your words into clear sentences. Please check that it still says what you meant. Nothing goes on the map unless you say yes.</p>
+    <div class="card"><strong>${esc(d.title)}</strong><blockquote>${d.words.map(esc).join(" ")}</blockquote>
+      <div class="who">${esc(d.who)}${d.place ? " · " + esc(d.place) : ""}</div><div class="label">${esc(d.label)}</div></div>
+    <h2>What you sent us, word for word</h2>
+    ${d.audio ? `<audio controls preload="metadata" src="${esc(d.audio)}"></audio>` : ""}
+    <div class="quote" style="background:#fbf8f2">${esc(d.sent)}</div>
+    <p class="small">${d.audio ? "This is what Meta's speech-to-text model heard in your recording. " : ""}If we got a name, a place or a date wrong, tap "I'd like something changed".</p>
+    ${d.place ? `<h2>Where it would go on the map</h2><p>${esc(d.place)}</p>` : ""}
+    ${stateBox()}
+    <h2>Your answer</h2>
+    <button class="yes" id="yes">Yes, this can go on the public map</button>
+    <button id="chg">I'd like something changed</button>
+    <div id="chgform" hidden><textarea id="note" rows="3" placeholder="What should change? For example a word, a name, a place or a date."></textarea>
+      <button id="chgsend">Send my change</button></div>
+    <button class="remove" id="rm">${d.on_map ? "Take it off the map now" : "Please don't put this on the map"}</button>
+    <div class="msg" id="msg"></div>
+    <p class="small" style="margin-top:22px">You can change your mind at any time. This link stays yours: open it again and tap a button. Taking it off the map happens straight away.</p>`;
+  $("#yes").onclick = () => send("yes");
+  $("#chg").onclick = () => { $("#chgform").hidden = false; $("#note").focus(); };
+  $("#chgsend").onclick = () => send("change", $("#note").value);
+  $("#rm").onclick = () => send("remove");
+}
+
+function render() {
+  if (d.kind === "memory") return renderMemory();
+  const others = d.others.length ? `Other people's words are in it too: ${esc(d.others.join("; "))}. They get their own link.` : "";
+  // Names like "her daughter" are roles, not names: greet without them.
+  const hello = /^[A-Z]/.test(d.name) ? `Hello ${esc(d.name)}.` : "Hello.";
+  $("#app").innerHTML = `
+    <p class="sub">Told Here · a private link for ${esc(d.name)}</p>
+    <h1>${hello} Here is the film about ${esc(d.about)}.</h1>
+    <p>Please watch it all the way through${d.duration ? ` (about ${Math.round(d.duration)} seconds)` : ""}. Nothing goes on the map unless you say yes to this exact film.</p>
+    <video controls playsinline preload="metadata" src="${esc(d.film)}"></video>
+    <h2>Your words in this film</h2>
+    ${d.mine.map((m) => `<div class="quote">“${esc(m.film)}”<div class="how">${esc(m.how)}</div></div>`).join("")}
+    <h2>What you sent us, word for word</h2>
+    ${d.sent.map((t) => `<div class="quote" style="background:#fbf8f2">${esc(t)}</div>`).join("")}
+    <p class="small">Check the film's words against your own. If we got a name, a place or a date wrong, tap "I'd like something changed".</p>
+    <p class="small">${others}</p>
+    ${d.places.length ? `<h2>Where it would go on the map</h2><p>${esc(d.places.join(" · "))}</p>` : ""}
+    ${stateBox()}
+    <h2>Your answer</h2>
+    <button class="yes" id="yes">Yes, this film can go on the public map</button>
+    <button id="chg">I'd like something changed</button>
+    <div id="chgform" hidden><textarea id="note" rows="3" placeholder="What should change? For example a word, a name, a place or a picture."></textarea>
+      <button id="chgsend">Send my change</button></div>
+    <button class="remove" id="rm">${d.on_map ? "Take it off the map now" : "Please don't put this on the map"}</button>
+    <div class="msg" id="msg"></div>
+    <p class="small" style="margin-top:22px">You can change your mind at any time. This link stays yours: open it again and tap a button. Taking a film off the map happens straight away.</p>`;
+  $("#yes").onclick = () => send("yes");
+  $("#chg").onclick = () => { $("#chgform").hidden = false; $("#note").focus(); };
+  $("#chgsend").onclick = () => send("change", $("#note").value);
+  $("#rm").onclick = () => send("remove");
+}
+
+async function send(answer, note) {
+  const r = await fetch(`/api/preview/${token}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ answer, note }) });
+  const j = await r.json();
+  if (!j.ok) { $("#msg").textContent = j.error; return; }
+  await load();
+}
+load();
+</script>
+</body>
+</html>

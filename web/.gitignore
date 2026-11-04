@@ -1,0 +1,8 @@
+.vercel
+.env*
+# public/ is filled from ../map by scripts/copy-map.mjs before each deploy; only privacy.html lives here
+public/*
+!public/privacy.html
+
+# the real private names list stays on the Mac (see private-names.example.json)
+private-names.json

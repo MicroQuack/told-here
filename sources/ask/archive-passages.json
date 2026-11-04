@@ -1,0 +1,85 @@
+{
+ "about": "Facts for Ask the map from Steve's Northampton Heritage Archive (/Volumes/steve2/Northampton_Heritage_Archive/10_MEMORY_MAP: buildings.json, cards/, timeline.md, phase5/), written in our own words on 1 Nov 2026. Only facts with a named source and a link are here. Maps: the 1888 Goad sheets are cleared (public domain, HACKATHON_READY/RIGHTS_AND_CREDITS.md). HER, NIAG and Historic England research texts are research sources: facts are restated, nothing is quoted or copied, no images. Left out (see ASK-AGENT-REPORT-1NOV.md): provisional name readings (B008-B010, B013, B016), the 1899 sheets (rights REVIEW), dates where the sources disagree (Unicorn Works, Speedwell's build date, Hornby & West's build date), Geograph photos (P5-007 to P5-010) and the timeline's non-shoe events.",
+ "passages": [
+  {
+   "record": "B002",
+   "place": "works-manfield",
+   "name": "Manfield & Sons, Campbell Square",
+   "text": "The fire-insurance plan of June 1888 names Manfield & Sons' boot and shoe factory beside Campbell Square, by Newland and Victoria Street. Part of the plot was marked as being built in March 1888.",
+   "kind": "record",
+   "sources": ["https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-3_(BL_148663).tiff"]
+  },
+  {
+   "record": "B003",
+   "place": null,
+   "name": "H. P. Chandler's boot factory, Wood Street",
+   "text": "The fire-insurance plan of June 1888 names H. P. Chandler's boot factory on Wood Street, between Princess Street and Abington Street. Its street number, and whether the building still stands, are not known.",
+   "kind": "record",
+   "sources": ["https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-1_(BL_148654).tiff"]
+  },
+  {
+   "record": "B004",
+   "place": null,
+   "name": "Latimer & Crick's boot and shoe factory, St Giles Street",
+   "text": "The fire-insurance plan of June 1888 names Latimer & Crick's boot and shoe factory near St Giles Street and Hazelwood Road. Whether the building still stands is not known.",
+   "kind": "record",
+   "sources": ["https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-2_(BL_148662).tiff"]
+  },
+  {
+   "record": "B006",
+   "place": "works-hawkins",
+   "name": "G. T. Hawkins",
+   "text": "The fire-insurance plan of June 1888 names G. T. Hawkins' boot and shoe factory by Overstone Road and Dunster Street, and Hornby & West's boot and shoe factory at the corner of Overstone Road and St Michael's Road.",
+   "kind": "record",
+   "sources": ["https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-4_(BL_148664).tiff"]
+  },
+  {
+   "record": "B011, B012",
+   "place": null,
+   "name": "Turner Bros and F. Bostock, Victoria Street",
+   "text": "The fire-insurance plan of June 1888 names two more boot and shoe factories near Victoria Street and Upper Newland Terrace: Turner Bros and F. Bostock. Their modern addresses are not known.",
+   "kind": "record",
+   "sources": ["https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-3_(BL_148663).tiff"]
+  },
+  {
+   "record": "B014, B015",
+   "place": null,
+   "name": "Curriers and a leather warehouse, Dunster Street",
+   "text": "The fire-insurance plan of June 1888 shows H. Draper's curriers' works and J. Collier's leather warehouse on Dunster Street. It is not confirmed that Collier's warehouse stood on the same site as the later Globe Leather Works.",
+   "kind": "record",
+   "sources": ["https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-4_(BL_148664).tiff"]
+  },
+  {
+   "record": "B005",
+   "place": null,
+   "name": "54 Dunster Street, former shoe factory",
+   "text": "A 2017 building survey recorded on the Northamptonshire HER dates the shoe factory at 54 Dunster Street to the early 1890s. Facer & White were recorded there in 1896. It has three- and two-storey blocks of orange-red brick with slate roofs, and doors and a hand crane on the upper floors for taking in goods. By 1912 M. Moss & Sons used it as a leather warehouse.",
+   "kind": "record",
+   "sources": ["https://her.northamptonshire.gov.uk/Source/SNN110971"]
+  },
+  {
+   "record": "B001",
+   "place": null,
+   "name": "Church & Co.'s first factory, Duke Street",
+   "text": "A 2004 building survey recorded on the Northamptonshire HER dates Church's first Duke Street factory to 1874, with later additions. It describes an L-shaped block of three storeys with a pitched slate roof. Other sources give other dates for the move to Duke Street.",
+   "kind": "record",
+   "sources": ["https://her.northamptonshire.gov.uk/Source/SNN104862"]
+  },
+  {
+   "record": "P5-001",
+   "place": null,
+   "name": "Shakespeare House factory",
+   "text": "The Northamptonshire HER records Shakespeare House as an L-shaped factory by 1884, later extended. A Historic England study of Northampton's shoe buildings says Charles Dorman submitted the designs in May 1882 for Henry Martin, and that each of its paired units had rough-stuff and riveters' rooms reached from a lobby.",
+   "kind": "record",
+   "sources": ["https://her.northamptonshire.gov.uk/Monument/MNN170975", "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-281-1/dissemination/pdf/RR140.pdf"]
+  },
+  {
+   "record": "P5-006",
+   "place": "speedwell-works-oliver-street",
+   "name": "Speedwell Works (now Westminster Works)",
+   "text": "The Northamptonshire HER records clicking benches set by the windows at Speedwell Works, and a hoist inside the building.",
+   "kind": "record",
+   "sources": ["https://her.northamptonshire.gov.uk/Monument/MNN135065/"]
+  }
+ ]
+}

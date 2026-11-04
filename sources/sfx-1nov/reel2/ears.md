@@ -1,0 +1,4 @@
+- **Clip A (0.0 s):** A deep, stuttering sub-bass rumble with heavy, erratic low-end thuds, rhythmic knocking, and pulsing volume drops that make it sound bumpy rather than continuous.
+- **Clip B (3.7 s):** A smoother, steady low-mid rumble with a gentle rocky, granular texture; no harsh clicks, knocks, or heavy thuds, only a very light, natural friction hiss that blends cleanly.
+
+**Winner: Clip B.** It offers a continuous, even rumble that conveys a structure rising smoothly without the distracting low-end thuds and rhythmic bumping found in Clip A, making it much safer to sit quietly under narration.

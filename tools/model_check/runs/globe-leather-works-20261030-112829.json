@@ -1,0 +1,114 @@
+{
+  "building": "globe-leather-works",
+  "model": "meta-models/muse-spark-open-1026",
+  "seconds": 44.0,
+  "usage": {
+    "completion_tokens": 12260,
+    "prompt_tokens": 3718,
+    "total_tokens": 15978,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 8759,
+      "audio_tokens": 0,
+      "reasoning_tokens": 11088,
+      "rejected_prediction_tokens": 15748,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cache_write_tokens": null,
+      "cached_tokens": 128,
+      "image_tokens": null,
+      "text_tokens": null
+    }
+  },
+  "images": [
+    "globe-leather-works-model-v1-three-quarter.png",
+    "globe-leather-works-model-v1-front.png",
+    "chris-allen-2026.jpg"
+  ],
+  "answer": {
+    "reference_photos": [
+      {
+        "file": "chris-allen-2026.jpg",
+        "shows_this_building": true,
+        "side_shown": "main street front on Dunster Street, from the south-east (oblique street-level view)",
+        "useful_for": "overall three-gable form, storey count, window rhythm and bay count, roof and skylights, brick detailing"
+      }
+    ],
+    "best_front": {
+      "photo": "chris-allen-2026.jpg",
+      "side": "main street front (south-east elevation)",
+      "why": "only photo that shows the building; clear oblique view of all three gables, all window rows and roof slopes"
+    },
+    "overall_match": "5/10",
+    "differences": [
+      {
+        "what": "Extra basement storey with small arched windows at pavement level",
+        "category": "storeys",
+        "where": "entire front at street level, below ground floor",
+        "model_shows": "continuous row of 12 small arched basement windows with white trim and sills at the base of the facade",
+        "photo_shows": "no basement; ground-floor windows and arched doorways sit directly at pavement level with no small windows below",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Remove the entire basement row and bring ground-floor sills down to pavement level"
+      },
+      {
+        "what": "Centre Dutch-gabled section has too many bays",
+        "category": "bays",
+        "where": "centre section with Dutch gable, all three main floors",
+        "model_shows": "5 windows per floor in centre section, 13 bays total across front (4 left + 5 centre + 4 right)",
+        "photo_shows": "3 windows per floor in centre section, 11 bays total (4 left + 3 centre + 4 right)",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Reduce centre section from 5 bays to 3 bays and narrow the overall facade accordingly"
+      },
+      {
+        "what": "Two extra chimneys on centre gable",
+        "category": "chimney",
+        "where": "centre Dutch gable, left and right edges of gable behind parapet",
+        "model_shows": "two small white-capped chimneys projecting above the roof on either side of the Dutch gable",
+        "photo_shows": "no chimneys on the centre gable; only small stone pinnacles at the gable edges",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Delete both chimneys from the centre gable"
+      },
+      {
+        "what": "Missing skylights on right gable roof",
+        "category": "roof",
+        "where": "right triangular gable, south-east roof slope",
+        "model_shows": "plain grey slate roof with no openings",
+        "photo_shows": "two rectangular rooflights/skylights on the roof slope",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "medium",
+        "fix": "Add two rooflights to the right-hand roof slope"
+      },
+      {
+        "what": "Wrong window surrounds and extra attic windows in side gables",
+        "category": "windows",
+        "where": "all main floors and in the peaks of the left and right triangular gables",
+        "model_shows": "tall windows with prominent white stone surrounds and sills, plus small square white-framed windows in both side gable peaks",
+        "photo_shows": "taller narrower windows with segmental brick arches and stone sills, no white surrounds, and no square windows in gable peaks (right gable plain, left gable plain)",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Replace white surrounds with brick arches and stone sills and remove the square attic windows from both side gables"
+      },
+      {
+        "what": "Building shown as freestanding with exposed side walls",
+        "category": "other",
+        "where": "left and right ends of the three-gable block",
+        "model_shows": "plain exposed brick side elevations visible beyond the front, building appears detached",
+        "photo_shows": "building is part of a terrace, attached to neighbouring buildings on both sides with no exposed side walls",
+        "photo": "chris-allen-2026.jpg",
+        "confidence": "high",
+        "fix": "Remove exposed side walls and show the block as attached to party walls/neighbours on both ends"
+      }
+    ],
+    "matches_well": [
+      "Overall three-gable front with central Dutch (bell-shaped) gable flanked by plain triangular gables",
+      "Red brick facade with three full storeys of tall arched windows",
+      "Three parallel pitched slate roofs behind the gables with correct pitch and valley positions",
+      "Ground-floor door positions roughly correct (left section and far right arched entrance)"
+    ],
+    "fix_first": "Remove the non-existent basement level and reduce the centre Dutch-gabled section from 5 bays to 3 bays."
+  }
+}

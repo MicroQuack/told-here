@@ -1,0 +1,1229 @@
+{
+  "note": "3D factory models on the map. Placement from each model's NOTES.md in out/reconstruction/ (Codex). 'axes' = [a, b, c, d] for the model-to-Mercator rows [a, 0, b], [c, 0, d], [0, 1, 0], scaled by metres. 'bounds' = glTF min/max x and z, and height, in metres. A model shows on its place pin when that place is on the map ('place'), otherwise on a works pin of its own ('pin').",
+  "models": [
+    {
+      "id": "st-james-works",
+      "file": "models/huttons-model-v3-web.glb",
+      "origin": [
+        -0.915982,
+        52.243324
+      ],
+      "origin_fix": "Moved 13 m north-east along Vicarage Road from Codex's estimate [-0.91613, 52.24325] (29 Oct): the OSM landuse=industrial plot traced in 2011 (way 113952834) runs 80 m along Vicarage Road from 17.6 m south-west of the old origin, and the HER centre sits 13 m north-east of it. The model's west end now meets the plot's west edge; its front line already matched the plot's front (within 3.6 m). Rotation unchanged.",
+      "axes": [
+        0.77485003,
+        0.6321451,
+        -0.6321451,
+        0.77485003
+      ],
+      "bounds": {
+        "x": [
+          -30.91,
+          48.64
+        ],
+        "z": [
+          -51.15,
+          0.6
+        ],
+        "height": 8.85
+      },
+      "place": "hutton-baring-road",
+      "label": "Artist's impression: modelled from photos",
+      "note": "Very likely where Hutton's was (1950s-70s), not proved.",
+      "credit": "Front: Steve Hodges' photo, 31 October 2026, and Google Street View, April 2009 (looked at, not copied). East block and yard: Google Earth, April 2017 (looked at, not copied). Layout: <a href=\"https://her.northamptonshire.gov.uk/Monument/MNN171327\" target=\"_blank\" rel=\"noopener\">Northamptonshire HER MNN171327</a>. Only the front block still stands (Street View April 2026; photographed 31 October 2026). Most of the works has gone; newer homes stand where it was. Size, rear and roofs are estimated.",
+      "pin": {
+        "name": "St James' Works",
+        "address": "Vicarage Road, at the corner of Baring Road, St James, Northampton",
+        "facts": [
+          {
+            "text": "Built in 1900 for A. E. Marlow as a large single-storey boot and shoe factory, and extended in 1916. Only the front block on Vicarage Road still stands, with its stone dated 1900.",
+            "kind": "record",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN171327"
+          },
+          {
+            "text": "Northampton Carnival programmes for 1958 and 1960 list Hutton Welted Footwear on Vicarage Road.",
+            "kind": "reported",
+            "source": "http://www.carnivalarchive.org.uk/northamptonshire-archive?browse=CAP%2FNPT%2F24&item=CAP%2FNPT%2F24%2F1%2F5%2F3&uplink=1"
+          },
+          {
+            "text": "From 1966 to 1972 Hutton of Northampton was on the corner of Baring Road and Vicarage Road.",
+            "kind": "reported",
+            "source": "https://www.northamptonchron.co.uk/health/former-northampton-shoe-factory-worker-looks-for-answers-after-falling-ill-with-asbestos-cancer-5371919"
+          },
+          {
+            "text": "Hutton of Northampton won the Queen's Award to Industry for export in 1970.",
+            "kind": "record",
+            "source": "https://www.thegazette.co.uk/London/issue/45080/supplement/4286"
+          }
+        ],
+        "facts_note": "1 Nov (Steve): plain style. Left out: the 'Not proven' line and the January 1979 Chronicle & Echo photo that still calls it A.E. Marlow's (NCEP/26/769). The model's own note in Sources still says the Hutton's link is very likely, not proved.",
+        "firms": [
+          {
+            "name": "A. E. Marlow",
+            "years": "1900 to at least the late 1920s",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN171327"
+          },
+          {
+            "name": "Hutton of Northampton and Hutton Welted Footwear",
+            "years": "directories 1952-1960; 1966-1972",
+            "source": "https://www.northamptonchron.co.uk/health/former-northampton-shoe-factory-worker-looks-for-answers-after-falling-ill-with-asbestos-cancer-5371919",
+            "source_note": "Kelly's Directory of Northampton, 1952 and 1960 (West Northamptonshire Archives, DIR/KEL30 and DIR/KEL33)"
+          }
+        ],
+        "photos": [
+          {
+            "src": "img/st-james-works-front-steve-2026.jpg",
+            "thumb": "img/thumbs/st-james-works-front-steve-2026.jpg",
+            "caption": "St James' Works on Vicarage Road",
+            "date": "31 October 2026",
+            "credit": "Steve Hodges"
+          },
+          {
+            "src": "img/st-james-works-vicarage-road-steve-2026.jpg",
+            "thumb": "img/thumbs/st-james-works-vicarage-road-steve-2026.jpg",
+            "caption": "The front block and its two gables",
+            "date": "31 October 2026",
+            "credit": "Steve Hodges"
+          },
+          {
+            "src": "img/st-james-works-datestone-steve-2026.jpg",
+            "thumb": "img/thumbs/st-james-works-datestone-steve-2026.jpg",
+            "caption": "The stone over the arch, dated AD 1900",
+            "date": "31 October 2026",
+            "credit": "Steve Hodges"
+          }
+        ]
+      },
+      "v2_31oct": "v2 (Claude, 31 Oct, Steve asked for it to look as good as Church's and Barratt's): front rebuilt from Steve's photo (two gables, tiled middle range with dormers, chimney, rubbed-brick arch, cartouche); 1916 east block of short north-lights to Baring Road and the open yard at the corner, from Google Earth April 2017. Same origin as v1. v1 file kept: models/huttons-model-v1-web.glb.",
+      "view": {
+        "parts": [
+          {
+            "swing": 24
+          },
+          {
+            "at": 9.7,
+            "x": 48.6,
+            "z": -37,
+            "face": [
+              1,
+              0
+            ],
+            "w": 30,
+            "swing": 16,
+            "move": 2400
+          },
+          {
+            "at": 13.3,
+            "x": -16.25,
+            "z": 0,
+            "face": [
+              0,
+              1
+            ],
+            "w": 32,
+            "low": 0.1,
+            "swing": 10,
+            "move": 2200
+          },
+          {
+            "at": 15.3,
+            "x": -6.25,
+            "z": 0,
+            "face": [
+              0,
+              1
+            ],
+            "w": 14,
+            "low": 0.45,
+            "pitch": 78,
+            "swing": 6,
+            "move": 1500
+          }
+        ],
+        "parts_why": "Tour, 31 Oct: the whole works, then the 1916 block's gable ends on Baring Road as Eleanor says 'It grew in 1916' (9.7 s), the surviving front at 'the front still stands' (13.3 s), and the arched doorway (15.3 s)."
+      },
+      "v3_31oct": "v3 (Claude, 31 Oct evening): v2 plus real brick joints as geometry on every brick face (front, 1916 extension, west return and its gables, rear wall, east block, Baring Road gable ends, yard walls, chimney). Shapes, origin and bounds as v2."
+    },
+    {
+      "id": "churchs",
+      "file": "models/churchs-model-v5-web.glb",
+      "origin": [
+        -0.9130455,
+        52.237702
+      ],
+      "axes": [
+        -0.64494929,
+        0.76422537,
+        -0.76422537,
+        -0.64494929
+      ],
+      "view": {
+        "bearing": -195,
+        "size": 44,
+        "turn": [
+          -232,
+          -150
+        ],
+        "why": "Steve, 30 Oct (second note): start on the right-hand side (the shaped gable end, -232) and pass it slowly round to the corner and the long side (-150). The 2014 photo is taken from the corner: long side with the tower on the left, shaped gable on the right. Looking at the long side alone (-130) showed the plain tower end (Steve, 30 Oct). Size 44: seen from the corner, both sides must fit.",
+        "parts": [
+          {
+            "name": "The office corner",
+            "x": -12,
+            "z": -5,
+            "face": [
+              0.7,
+              0.7
+            ],
+            "w": 46,
+            "swing": 30
+          },
+          {
+            "name": "The gabled range, chimney and lantern on Sharman Road",
+            "at": 7.5,
+            "x": 1,
+            "z": -48,
+            "face": [
+              1,
+              0
+            ],
+            "w": 70,
+            "swing": 18,
+            "move": 2600,
+            "low": 0.05,
+            "pitch": 48
+          }
+        ],
+        "parts_why": "v5, 31 Oct (Claude): the model now covers the whole works (108 m along Sharman Road), so the stop frames the office corner first (as before), then glides up Sharman Road to the nine-gabled range, the chimney and the Church's lantern as Eleanor reaches the 1950s (7.5 s)."
+      },
+      "bounds": {
+        "x": [
+          -42.25,
+          4.01
+        ],
+        "z": [
+          -108.05,
+          0.81
+        ],
+        "height": 27
+      },
+      "place": "churchs-st-james-road",
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo reference: <a href=\"https://commons.wikimedia.org/wiki/File:Church%27s_Works_in_St_James_Northampton.jpg\" target=\"_blank\" rel=\"noopener\">Cj1340, 2014, CC BY-SA 3.0</a> (the office corner); Steve Hodges' photos and Google Earth views, 31 October 2026 (looked at, not copied): the gabled range on Sharman Road, the chimney, the lantern and the ranges behind. Works outline from OpenStreetMap. Rear walls, heights and roofs are estimated.",
+      "v5_31oct": "v5 (Claude, 31 Oct, late evening): the office corner (Codex v3) unchanged, plus the rest of the works from Steve's 40 photos and Google Earth, placed on the OSM outline: the two-storey range of nine gables along Sharman Road (four windows a floor, blind lunettes, pale gable capping, north-light roof strips), the square brick chimney, the tall far block with its slate-hung lantern and the green tank lettered Church's, four three-storey ranges behind, the factory shop, the wing behind the far block, and the white-fronted gabled building at the west end of St James Road; OFFICES lettering over the tower door. Brick joints with the shared kit."
+    },
+    {
+      "id": "barratt",
+      "file": "models/barratt-model-v5-web.glb",
+      "origin": [
+        -0.89798845,
+        52.25032315
+      ],
+      "axes": [
+        0.22829748,
+        -0.97359142,
+        0.97359142,
+        0.22829748
+      ],
+      "bounds": {
+        "x": [
+          -21.82,
+          20.76
+        ],
+        "z": [
+          -24.18,
+          1.8
+        ],
+        "height": 16.45
+      },
+      "place": "barratt-footshape-kingsthorpe-road",
+      "label": "Artist's impression: modelled from photos and a 1922 drawing",
+      "credit": "Photo reference: <a href=\"https://commons.wikimedia.org/wiki/File:Barratt_Shoe_Factory_2024.jpg\" target=\"_blank\" rel=\"noopener\">Bearas, CC BY 4.0</a>. Drawing: Thomas Wright, <a href=\"https://archive.org/details/romanceofshoebei00wriguoft/page/n340/mode/1up\" target=\"_blank\" rel=\"noopener\"><i>The Romance of the Shoe</i></a>, 1922. Side, back and painted end wall: Steve Hodges' photos, 31 October 2026, and Google Earth (looked at, not copied). Depth, rear blocks and roof height are estimated.",
+      "v4_31oct": "v4 (Claude, 31 Oct, Steve asked for the side and back): v3 front (Codex) unchanged, plus a 12 m deep range with a pitched slate roof, the painted BARRATTS FOOTSHAPE BOOT WORKS north end, the back wall's three storeys of windows, the rear blocks and stair tower, the chimney, and the FOOTSHAPE / BOOT WORKS parapet lettering. Same origin. Older files kept.",
+      "view": {
+        "parts": [
+          {
+            "swing": 24
+          },
+          {
+            "at": 5.9,
+            "x": -21.8,
+            "z": -8,
+            "face": [
+              -1,
+              0
+            ],
+            "w": 26,
+            "low": 0.35,
+            "swing": 14,
+            "move": 2400,
+            "pitch": 74
+          },
+          {
+            "at": 10.3,
+            "swing": 20,
+            "move": 2400
+          }
+        ],
+        "parts_why": "Tour, 31 Oct: the front, then the painted BARRATTS FOOTSHAPE BOOT WORKS end as Eleanor says 'to make Barratt's Footshape boots' (5.9 s), back to the front at 'Today it is a listed building' (10.3 s)."
+      },
+      "v5_31oct": "v5 (Claude, 31 Oct evening): back rebuilt to the Church's standard (real window openings, brick piers between the bays, brick heads, stone band, brick joints); rear blocks placed from Steve's top-down Google Earth view (white block in the middle-south, annex in the middle, two-storey block with an iron fire stair nearer the north end); joints on the ends and chimney. Front unchanged."
+    },
+    {
+      "id": "hawkins",
+      "file": "models/hawkins-model-v7-web.glb",
+      "origin": [
+        -0.890993,
+        52.240992
+      ],
+      "axes": [
+        0.981,
+        0.194,
+        -0.194,
+        0.981
+      ],
+      "view": {
+        "bearing": 58,
+        "turn": [
+          -15,
+          95
+        ],
+        "why": "Steve, 30 Oct: the turn missed the left-hand side. Best front is the chamfered corner (Overstone Road left, St Michael's Road right, Geograph 8417643 from the south). Turn from the St Michael's Road front (-15) past the corner (58, also the card and street view) to the Overstone Road range (95).",
+        "parts": [
+          {
+            "x": 4,
+            "z": -4,
+            "face": [
+              -0.7,
+              0.7
+            ],
+            "w": 44,
+            "swing": 24
+          },
+          {
+            "at": 6.9,
+            "x": 52,
+            "z": -6,
+            "face": [
+              0,
+              1
+            ],
+            "w": 44,
+            "low": 0.45,
+            "swing": 16,
+            "move": 2400,
+            "pitch": 70
+          }
+        ],
+        "parts_why": "Tour, 31 Oct (Steve): the old corner first, then along Hawkins' 1890s St Michael's Road range (now x 37.6-69, v6) as Eleanor says 'Hawkins added more ranges' (6.9 s)."
+      },
+      "bounds": {
+        "x": [
+          2.75,
+          69.45
+        ],
+        "z": [
+          -33.55,
+          1.6
+        ],
+        "height": 21.8
+      },
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo reference: <a href=\"https://www.geograph.org.uk/photo/8417643\" target=\"_blank\" rel=\"noopener\">Chris Allen, Geograph, CC BY-SA 2.0</a>; Steve Hodges' Google Street View and Google Earth views, 31 October 2026 (looked at, not copied). Royal warrant plaque: an older Google Street View, as Steve Hodges saw it every day in 2014-2018. Ranges and dates: <a href=\"https://historicengland.org.uk/listing/the-list/list-entry/1390677\" target=\"_blank\" rel=\"noopener\">Historic England list entry 1390677</a>. Plan: Goad insurance plan of Northampton, April 1899, sheet 13 (British Library). Rear and roofs are estimated.",
+      "pin": {
+        "photo": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Northampton_151_Former_G_T_Hawkins_Factory_(50575874348).jpg?width=900",
+          "caption": "The former G. T. Hawkins factory, 2018",
+          "credit": "Peter O'Connor aka anemoneprojectors, CC BY-SA 2.0",
+          "link": "https://commons.wikimedia.org/wiki/File:Northampton_151_Former_G_T_Hawkins_Factory_(50575874348).jpg"
+        },
+        "name": "G. T. Hawkins",
+        "address": "Corner of Overstone Road and St Michael's Road, Northampton",
+        "facts": [
+          {
+            "text": "The corner range was built about 1875 for Hornby & West. G. T. Hawkins added its own ranges in the late 1880s and 1890s. Listed Grade II.",
+            "kind": "record",
+            "source": "https://historicengland.org.uk/listing/the-list/list-entry/1390677"
+          },
+          {
+            "text": "In 1937 Hawkins made boots for airmen.",
+            "kind": "reported",
+            "source": "https://www.gracesguide.co.uk/G._T._Hawkins"
+          }
+        ],
+        "facts_note": "1 Nov (Steve): plain style. Left out: 'a news report says it is being turned into 89 flats' (business-times.co.uk/?p=30220), not confirmed.",
+        "plan": [
+          {
+            "src": "img/hawkins-overstone-road-1888-plan.jpg",
+            "year": "1888",
+            "sheet": "4-4",
+            "caption": "Goad's fire-insurance plan, June 1888 (sheet 4-4): G. T. Hawkins' and Hornby & West's boot and shoe factories at the corner of Overstone Road and St Michael's Road, with their neighbours",
+            "credit": "Charles E. Goad, 1888, British Library, via Wikimedia Commons, public domain",
+            "link": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-4_(BL_148664).tiff"
+          },
+          {
+            "src": "img/overstone-dunster-1899-plan.jpg",
+            "year": "1899",
+            "sheet": "13",
+            "caption": "Goad's fire-insurance plan, April 1899 (sheet 13): Hornby & West's boot and shoe factory on the corner, and Hawkins' ranges behind it, labelled \"Waukerz Boot Fac.\" (Waukerz was the name of Hawkins' factory), with Globe Leather Works beside them on Dunster Street",
+            "credit": "Charles E. Goad, 1899, British Library, via Wikimedia Commons, public domain",
+            "link": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1899);_sheet_13_(BL_148681).tiff"
+          }
+        ],
+        "firms": [
+          {
+            "name": "Hornby & West (the corner range)",
+            "years": "about 1875",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN13319"
+          },
+          {
+            "name": "G. T. Hawkins",
+            "years": "late 1880s to 1996",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN13319"
+          }
+        ],
+        "firms_today": {
+          "text": "Flats: 89 apartments.",
+          "source": "https://northamptonchron.co.uk/business/take-a-look-inside-this-former-shoe-factory-in-northampton-which-has-reopened-as-89-stylish-apartments-4605486"
+        },
+        "photos": [
+          {
+            "src": "img/hawkins-corner-allen-2026.jpg",
+            "thumb": "img/thumbs/hawkins-corner-allen-2026.jpg",
+            "caption": "The former G. T. Hawkins factory",
+            "credit": "Chris Allen",
+            "licence": "CC BY-SA 2.0",
+            "licence_link": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "link": "https://www.geograph.org.uk/photo/8417643",
+            "date": "18 September 2026"
+          },
+          {
+            "src": "img/hawkins-corner-steve-2026.jpg",
+            "thumb": "img/thumbs/hawkins-corner-steve-2026.jpg",
+            "caption": "The corner of Overstone Road and St Michael's Road",
+            "date": "13 October 2026",
+            "credit": "Steve Hodges"
+          }
+        ]
+      },
+      "fix_31oct": "v3: Dunster Street range cut from 36.5 m to the first 15.1 m from the Overstone Road corner, with its nine bays, to match the Goad insurance plan of April 1899 (sheet 13). The rest of the model is unchanged.",
+      "v4_31oct": "v4 (Claude, 31 Oct): St Michael's Road range rebuilt from Steve's Street View shots: stone-banded decorated gable with pinnacles and round window, stepped plain gable with the WALKER'S BOOT FACTORY doorcase, cart arch, and the long plain four-storey range carried on to about 70 m (Goad 1899). Rest as v3. Same origin.",
+      "v5_31oct": "v5 (Claude, 31 Oct, Steve's review against the card photo): corner range given ten tall narrow round-arched windows a floor on each side, dark brick stripes, buff springing bands, a dentil cornice and a steeper hipped roof. Overstone Road: the side entrance and the upper taking-in door no longer sit over windows.",
+      "v6_1nov": "v6 (Claude, 31 Oct evening): full rebuild to the Church's standard (real window openings, brick joints as geometry, separate dressings). Ranges placed from the 1899 Goad plan fitted to the OSM outline: Hornby & West corner range (10 bays Overstone, 14 St Michael's, two canted bays, corbelled piers, dentil cornice, hipped roof turning the corner); Hawkins' Overstone range with two gables, the WAUKERZ BOOT FACTORY doorcase and the Dunster Street gable end; the Dunster Street range (taking-in bay and four pairs); Hawkins' four-storey St Michael's Road range with two gables. The v4/v5 'St Michael's Road' gables and carriage arch were Globe Leather Works (Dunster Street) and were removed. Same origin and axes.",
+      "v7_2nov": "v7 (Claude, 2 Nov): closed the Dunster Street range's west end (the map looked into it), turned three inside-out walls round, rebuilt the WAUKERZ BOOT FACTORY doorcase from Steve's photo, and showed the corner door bay as in 2014-2018: the G. T. HAWKINS LIMITED panel under the royal warrant plaque (older Google Street View; Steve saw it daily). The plaque has since gone. Same origin, axes and bounds as v6."
+    },
+    {
+      "id": "trickers",
+      "file": "models/trickers-model-v3-web.glb",
+      "origin": [
+        -0.88887,
+        52.241097
+      ],
+      "axes": [
+        -0.981,
+        -0.194,
+        0.194,
+        -0.981
+      ],
+      "bounds": {
+        "x": [
+          -27.25,
+          22.25
+        ],
+        "z": [
+          -25.22,
+          0.34
+        ],
+        "height": 15.82
+      },
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo reference: <a href=\"https://www.geograph.org.uk/photo/8417884\" target=\"_blank\" rel=\"noopener\">Chris Allen, Geograph, CC BY-SA 2.0</a>; Steve Hodges' photos (13 October 2026) and Google Earth views (31 October 2026), looked at, not copied. Ranges: <a href=\"https://historicengland.org.uk/listing/the-list/list-entry/1390673\" target=\"_blank\" rel=\"noopener\">Historic England list entry 1390673</a>. Back ranges and roofs are estimated.",
+      "pin": {
+        "name": "Tricker's",
+        "address": "54-62 St Michael's Road, Northampton",
+        "facts": [
+          {
+            "text": "Built in three ranges: the 1880s (remodelled in the 1930s), about 1912, and the 1930s. Listed Grade II.",
+            "kind": "record",
+            "source": "https://historicengland.org.uk/listing/the-list/list-entry/1390673"
+          },
+          {
+            "text": "Each floor had its own job: making and finishing on the ground floor, closing on the first, clicking on the second.",
+            "kind": "record",
+            "source": "https://historicengland.org.uk/listing/the-list/list-entry/1390673"
+          },
+          {
+            "text": "Tricker's, founded in 1829, still makes shoes here.",
+            "kind": "reported",
+            "source": "https://en.wikipedia.org/wiki/Tricker%27s"
+          }
+        ],
+        "firms": [
+          {
+            "name": "R. E. Tricker",
+            "years": "from 1904",
+            "source": "https://trickers.com/pages/history"
+          },
+          {
+            "name": "Pollard & Son, at No. 62",
+            "years": "recorded 1916, 1928 and 1961",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN135061"
+          }
+        ],
+        "firms_today": {
+          "text": "Tricker's still makes shoes here.",
+          "source": "https://en.wikipedia.org/wiki/Tricker%27s"
+        },
+        "photos": [
+          {
+            "src": "img/trickers-front-steve-2026.jpg",
+            "thumb": "img/thumbs/trickers-front-steve-2026.jpg",
+            "caption": "Tricker's on St Michael's Road",
+            "date": "13 October 2026",
+            "credit": "Steve Hodges"
+          },
+          {
+            "src": "img/trickers-lettering-steve-2026.jpg",
+            "thumb": "img/thumbs/trickers-lettering-steve-2026.jpg",
+            "caption": "The R. E. Tricker Ltd lettering",
+            "date": "13 October 2026",
+            "credit": "Steve Hodges"
+          },
+          {
+            "src": "img/trickers-front-allen-2026.jpg",
+            "thumb": "img/thumbs/trickers-front-allen-2026.jpg",
+            "caption": "Tricker's factory",
+            "credit": "Chris Allen",
+            "licence": "CC BY-SA 2.0",
+            "licence_link": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "link": "https://www.geograph.org.uk/photo/8417884",
+            "date": "18 September 2026"
+          }
+        ]
+      },
+      "view": {
+        "parts": [
+          {
+            "swing": 20
+          },
+          {
+            "at": 5.0,
+            "closer": 1.3,
+            "pitch": 80,
+            "low": 0,
+            "swing": 6,
+            "move": 1600
+          },
+          {
+            "at": 7.2,
+            "closer": 1.3,
+            "pitch": 81,
+            "low": 0.3,
+            "swing": 4,
+            "move": 1200
+          },
+          {
+            "at": 9.0,
+            "closer": 1.3,
+            "pitch": 82,
+            "low": 0.6,
+            "swing": 4,
+            "move": 1200
+          }
+        ],
+        "parts_why": "Tour, 31 Oct (Steve): the camera rises floor by floor as Eleanor says ground floor (5.0 s), first (7.2 s), top (9.0 s)."
+      },
+      "v3_1nov": "v3 (Claude, 1 Nov): rebuilt with real window openings and brick joints from Steve's photos and Google Earth 24-26. East to west: Range 3 (three bays), Range 2 (c.1912, doorcase to taking-in doors), the glazed-brick Range 1 with its roof railing, No. 54. Google Earth's place pin puts the Range 1 / Range 2 joint at x -0.9 on the street front, so origin and axes stay. Behind: the three-storey wing, a white shed, two-storey back blocks (estimated)."
+    },
+    {
+      "id": "crockett-jones",
+      "file": "models/crockett-jones-model-v3-web.glb",
+      "origin": [
+        -0.880106,
+        52.245513
+      ],
+      "axes": [
+        0.24762511,
+        -0.96885592,
+        0.96885592,
+        0.24762511
+      ],
+      "bounds": {
+        "x": [
+          -22.62,
+          23.07
+        ],
+        "z": [
+          -83.3,
+          0.47
+        ],
+        "height": 21.8
+      },
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo reference: <a href=\"https://www.geograph.org.uk/photo/4127399\" target=\"_blank\" rel=\"noopener\">John Sutton, Geograph, CC BY-SA 2.0</a>; Google Street View and Earth, 2023-26 (looked at, not copied). Ranges and dates: <a href=\"https://historicengland.org.uk/listing/the-list/list-entry/1391018\" target=\"_blank\" rel=\"noopener\">Historic England list entry 1391018</a>. Plan measured from aerial views; the yard and back are estimated.",
+      "pin": {
+        "photo": {
+          "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Northampton,_the_Crockett_%5E_Jones_shoe_factory_-_geograph.org.uk_-_4127399.jpg?width=900",
+          "caption": "Crockett & Jones shoe factory, 2014",
+          "credit": "Northampton: the Crockett & Jones shoe factory by John Sutton, CC BY-SA 2.0",
+          "link": "https://commons.wikimedia.org/wiki/File:Northampton,_the_Crockett_%5E_Jones_shoe_factory_-_geograph.org.uk_-_4127399.jpg"
+        },
+        "name": "Crockett & Jones",
+        "address": "Perry Street, between Magee Street and Turner Street, Northampton",
+        "facts": [
+          {
+            "text": "Built in 1889-90, and extended in 1896, 1910 and 1935. Listed Grade II.",
+            "kind": "record",
+            "source": "https://historicengland.org.uk/listing/the-list/list-entry/1391018"
+          },
+          {
+            "text": "Crockett & Jones was founded in 1879 and still makes shoes here.",
+            "kind": "reported",
+            "source": "https://en.wikipedia.org/wiki/Crockett_%26_Jones"
+          }
+        ],
+        "firms": [
+          {
+            "name": "Crockett & Jones",
+            "years": "built for them in 1889-90",
+            "source": "https://britishlistedbuildings.co.uk/101391018-crockett-and-jones-northampton"
+          }
+        ],
+        "firms_today": {
+          "text": "Crockett & Jones still makes shoes here.",
+          "source": "https://en.wikipedia.org/wiki/Crockett_%26_Jones"
+        },
+        "photos": [
+          {
+            "src": "img/crockett-jones-magee-steve-2026.jpg",
+            "thumb": "img/thumbs/crockett-jones-magee-steve-2026.jpg",
+            "caption": "The Magee Street front",
+            "date": "13 October 2026",
+            "credit": "Steve Hodges"
+          },
+          {
+            "src": "img/crockett-jones-magee-2-steve-2026.jpg",
+            "thumb": "img/thumbs/crockett-jones-magee-2-steve-2026.jpg",
+            "caption": "Along Magee Street",
+            "date": "13 October 2026",
+            "credit": "Steve Hodges"
+          }
+        ]
+      },
+      "notes": "v3 (Claude, 1 Nov 2026): rebuilt with lm_build.py from Steve's photos; no OSM outline exists, plan measured from Google Earth top views against OSM street lines (Magee 56906819, Perry 30956894, Turner 56906812). Origin and axes unchanged. 1 Nov fix: the Magee/Perry corner roof's ridge now runs along Perry Street; its hips crossed before and flickered."
+    },
+    {
+      "id": "true-form",
+      "file": "models/true-form-model-v4-web.glb",
+      "origin": [
+        -0.87694,
+        52.24598
+      ],
+      "axes": [
+        0.2315,
+        -0.9728,
+        0.9728,
+        0.2315
+      ],
+      "bounds": {
+        "x": [
+          -25.3,
+          87.45
+        ],
+        "z": [
+          -71.9,
+          0.31
+        ],
+        "height": 20.75
+      },
+      "place": "true-form-stimpson-avenue",
+      "view": {
+        "bearing": 40,
+        "size": 125,
+        "street": false,
+        "why": "No street-level stop: the middle of this view is open ground between the two parts. The two surviving parts are 110 m apart on a north-west to south-east line; looking north-east shows both side by side.",
+        "parts": [
+          {
+            "name": "Stimpson Avenue front",
+            "x": 0,
+            "z": -7,
+            "face": [
+              0,
+              1
+            ],
+            "w": 51
+          },
+          {
+            "name": "Sears House",
+            "x": 80.6,
+            "z": -56,
+            "face": [
+              1,
+              0
+            ],
+            "w": 32,
+            "at": 10.6
+          }
+        ],
+        "parts_why": "Tour, 31 Oct (Steve): the camera looks at the Stimpson Avenue front, then moves to Sears House as Eleanor names it ('at' = seconds into her line). x/z are model metres (glTF), face points out of the front."
+      },
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo references: <a href=\"https://www.geograph.org.uk/photo/5556284\" target=\"_blank\" rel=\"noopener\">John Sutton</a> and <a href=\"https://www.geograph.org.uk/photo/8418813\" target=\"_blank\" rel=\"noopener\">Chris Allen</a>, Geograph, CC BY-SA 2.0; Google Street View, 2024 (looked at, not copied). Records: Northamptonshire HER <a href=\"https://her.northamptonshire.gov.uk/Monument/MNN172422/\" target=\"_blank\" rel=\"noopener\">MNN172422</a> and <a href=\"https://her.northamptonshire.gov.uk/Monument/MNN172423\" target=\"_blank\" rel=\"noopener\">MNN172423</a>. Shows the two parts that survive: the Stimpson Avenue front and Sears House. The works between them is not shown. Stimpson Avenue block today, with its roof and back towers: Steve Hodges' Google Earth views, 31 October 2026 (looked at, not copied). Depth is estimated.",
+      "v2_31oct": "v2 (Claude, 31 Oct): Sears House unchanged; the Stimpson Avenue block rebuilt from Steve's Google Earth views: piers, stone bands, two windows a bay, parapet, today's tall slate roof with dormers, two gabled towers on the back. Same origin.",
+      "v3_31oct": "v3 (Claude, 31 Oct, Steve's review): Stimpson roof brought down to the walls (it floated in v2); Sears House given white render and windows on its back and ends and a tall slate roof with gable ends (Steve's Google Earth views 08 and 09).",
+      "v4_31oct": "v4 (Claude, 31 Oct evening): full rebuild to the Church's standard (real window openings, brick joints as geometry). Stimpson Avenue: twelve bays of paired tall windows with transoms between piers rising to stone caps, 20 dormers on the front slope, open access galleries between three rendered stair towers on the back (Steve's Google Earth 03-07). Sears House: nine bays of one wide window each between tall pilasters with stone caps, cream panels between floors, stone centrepiece with banded piers, arched doorway and curved pediment (Geograph 8418813, GE 08); rendered ends and back. Same origin and axes."
+    },
+    {
+      "id": "manfield",
+      "file": "models/manfield-model-v4-web.glb",
+      "origin": [
+        -0.871435,
+        52.244825
+      ],
+      "axes": [
+        0.5215,
+        0.8533,
+        -0.8533,
+        0.5215
+      ],
+      "bounds": {
+        "x": [
+          -48.35,
+          48.35
+        ],
+        "z": [
+          -14.3,
+          4.58
+        ],
+        "height": 16.35
+      },
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo references: <a href=\"https://commons.wikimedia.org/wiki/File:Burlington_Complex,_Northampton.jpg\" target=\"_blank\" rel=\"noopener\">Bearas, CC BY 4.0</a>; a photo on <a href=\"https://britishlistedbuildings.co.uk/101372229-front-building-of-manfield-shoe-factory-northampton/photos/301970\" target=\"_blank\" rel=\"noopener\">British Listed Buildings</a>. Front: <a href=\"https://historicengland.org.uk/listing/the-list/list-entry/1372229\" target=\"_blank\" rel=\"noopener\">Historic England list entry 1372229</a>. Front and back: Steve Hodges' Google Earth and Street View views, 31 October 2026 (looked at, not copied). The north-lit sheds behind were demolished and are not shown (<a href=\"https://her.northamptonshire.gov.uk/Monument/MNN106440\" target=\"_blank\" rel=\"noopener\">county record</a>). Depth and roofs are estimated.",
+      "pin": {
+        "name": "Manfield's",
+        "address": "369 Wellingborough Road, Northampton",
+        "stories": [
+          {
+            "id": "ward-manfield-town",
+            "status": "example",
+            "title": "Manfield's in the town centre",
+            "quote": "Manfield's factory was partly in Regent Street and partly in Broad Lane",
+            "who": "James Ward, remembering the 1850s and 60s",
+            "summary": "Before the Wellingborough Road works, Manfield's was in the town centre.",
+            "source": {
+              "name": "Trade Memories: The Boot Industry 60 years ago (Miscellanea Edintone)",
+              "link": "https://edintone.com/boot-industry/",
+              "credit": "James Ward, Northampton Daily Echo, 1920. Transcribed by Graham Ward, Miscellanea Edintone",
+              "licence": "Ward's words are out of copyright (he died in 1925)"
+            }
+          }
+        ],
+        "facts": [
+          {
+            "text": "The front carries the date 1890. Charles Dorman designed it. Only this front building still stands; the long single-storey sheds behind it have gone. Listed Grade II.",
+            "kind": "record",
+            "source": "https://historicengland.org.uk/listing/the-list/list-entry/1372229"
+          },
+          {
+            "text": "In 1914 the works covered four acres and employed about 1,700 people.",
+            "kind": "reported",
+            "source": "https://www.gracesguide.co.uk/Manfield_and_Sons"
+          },
+          {
+            "text": "Manfield joined the British Shoe Corporation in 1957. The factory closed in 1992.",
+            "kind": "record",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN106440"
+          }
+        ],
+        "photo": {
+          "src": "img/manfield-campbell-square-1888.jpg",
+          "caption": "Manfield & Sons' earlier factory on Campbell Square, on the fire-insurance plan of June 1888 (part marked as being built in March 1888). The Wellingborough Road works followed in 1890",
+          "credit": "Charles E. Goad, British Library, via Wikimedia Commons, public domain",
+          "link": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-3_(BL_148663).tiff"
+        },
+        "plan": {
+          "src": "img/manfield-campbell-square-1888.jpg",
+          "year": "1888",
+          "sheet": "4-3",
+          "caption": "Goad's fire-insurance plan, June 1888 (sheet 4-3): Manfield & Sons' earlier boot and shoe factory on Campbell Square, part marked as being built in March 1888. The Wellingborough Road works followed in 1890",
+          "credit": "Charles E. Goad, 1888, British Library, via Wikimedia Commons, public domain",
+          "link": "https://commons.wikimedia.org/wiki/File:Insurance_Plan_of_Northampton_(1888);_sheet_4-3_(BL_148663).tiff"
+        },
+        "firms": [
+          {
+            "name": "Manfield & Sons",
+            "years": "1892-1992",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN106440"
+          },
+          {
+            "name": "British Shoe Corporation (Manfield's owner)",
+            "years": "from 1957",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN106440"
+          }
+        ],
+        "photos": [
+          {
+            "src": "img/manfield-bearas-2023.jpg",
+            "thumb": "img/thumbs/manfield-bearas-2023.jpg",
+            "caption": "The former Manfield front building, now the Burlington complex",
+            "credit": "Bearas",
+            "licence": "CC BY 4.0",
+            "licence_link": "https://creativecommons.org/licenses/by/4.0/",
+            "link": "https://commons.wikimedia.org/wiki/File:Burlington_Complex,_Northampton.jpg",
+            "date": "28 December 2023"
+          }
+        ]
+      },
+      "v3_31oct": "v3 (Claude, 31 Oct): rebuilt from Steve's Google Earth and Street View views: two-storey middle block with steep stone-coped end gables and the stone entrance bay under its own gable, stone mullion-and-transom windows, single-storey wings with three gabled bays to the street, wall gables along the back, hipped ends, chimneys. The guessed sheds behind are left out (demolished; car parks today). Same origin.",
+      "v4_31oct": "v4 (Claude, 31 Oct evening): full rebuild to the Church's standard (real window openings, brick joints, stone mullion windows). Massing corrected against the OSM outline (13-15 m deep) and Steve's Google Earth views: a single-storey front range with four gabled bays a side (two pairs) runs the whole length; only the 8 m entrance block is two storeys on the street (round-arched door, six carved figures in niches, curved oriel); the two-storey block stands behind a lean-to with steep end gables. v3 had the whole two-storey block on the street. Same origin and axes."
+    },
+    {
+      "id": "speedwell-works",
+      "file": "models/speedwell-works-model-v4-web.glb",
+      "origin": [
+        -0.87998,
+        52.25177
+      ],
+      "axes": [
+        0.7275,
+        0.6861,
+        0.6861,
+        -0.7275
+      ],
+      "bounds": {
+        "x": [
+          -14.53,
+          14.3
+        ],
+        "z": [
+          -36.8,
+          0.36
+        ],
+        "height": 16.25
+      },
+      "place": "speedwell-works-oliver-street",
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo reference: <a href=\"https://www.geograph.org.uk/photo/5546451\" target=\"_blank\" rel=\"noopener\">John Sutton, 2017, CC BY-SA 2.0</a>. Roof light and yard roof: Google Earth (looked at, not copied). Front and site dimensions are estimated.",
+      "pin": {
+        "name": "Speedwell Works (now Westminster Works)",
+        "short": "Speedwell Works",
+        "kind": "shoe factory",
+        "address": "Oliver Street, Kingsthorpe Hollow, Northampton",
+        "precision": "building",
+        "facts": [
+          {
+            "text": "Built in the late 1800s as a boot and shoe factory. Listed Grade II in 2004.",
+            "kind": "record",
+            "source": "https://britishlistedbuildings.co.uk/101391019-speedwell-works-j-l-and-co-ltd-northampton"
+          },
+          {
+            "text": "Inside, the clicking, making and finishing rooms and the last stores still keep their old layout.",
+            "kind": "record",
+            "source": "https://britishlistedbuildings.co.uk/101391019-speedwell-works-j-l-and-co-ltd-northampton"
+          },
+          {
+            "text": "Today it is Westminster Works, where John Lobb makes its ready-to-wear shoes.",
+            "kind": "record",
+            "source": "https://www.geograph.org.uk/photo/5546451"
+          }
+        ]
+      },
+      "view": {
+        "bearing": -137,
+        "turn": [
+          -172,
+          -102
+        ],
+        "why": "Front-facing survey view; provisional placement from model notes. See map-check-30oct report for limitations."
+      },
+      "v3_31oct": "v3 (Claude, 31 Oct): v2 plus the long glazed roof light along the rear wing's ridge and the glazed roof over the yard block, from Steve's Google Earth views. Same origin and bounds.",
+      "v4_31oct": "v4 (Claude, 31 Oct evening): full rebuild to the Church's standard (real window openings, brick joints). The map placement is mirrored (axes determinant -1), so the front is laid out as seen from Oliver Street: entrance at the chapel (south-east) end, the wide goods door, the top-floor taking-in door near the north-west end (v2/v3 had them mirrored). South-east end hipped; north-west end a gable with a chimney breast through the ridge; rear wing with the ridge roof light; a lower hipped block at the wing's far end; the yard block with a sloping glass roof."
+    },
+    {
+      "id": "vulcan-works",
+      "file": "models/vulcan-works-model-v2-web.glb",
+      "origin": [
+        -0.89437065,
+        52.2357842
+      ],
+      "axes": [
+        0.042,
+        0.999,
+        -0.999,
+        0.042
+      ],
+      "bounds": {
+        "x": [
+          -12.12,
+          12.12
+        ],
+        "z": [
+          -25,
+          0.42
+        ],
+        "height": 9.24
+      },
+      "place": "vulcan-works-guildhall-road",
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo reference: <a href=\"https://www.geograph.org.uk/photo/8418615\" target=\"_blank\" rel=\"noopener\">Chris Allen, 2026, CC BY-SA 2.0</a>. Rear sheds and frontage are estimated.",
+      "pin": {
+        "name": "Vulcan Works",
+        "short": "Vulcan Works",
+        "kind": "shoe machinery works",
+        "address": "34-38 Guildhall Road, Northampton",
+        "precision": "building",
+        "facts": [
+          {
+            "text": "Built in the 1870s for Henry Mobbs, who made boot and shoe machinery. From the late 1890s Phipps & Co. made laces, eyelets and other shoe parts here, and had the whole site by 1937.",
+            "kind": "record",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN134961"
+          },
+          {
+            "text": "Of the county's 14 boot-and-shoe machinery works, this is the best that survives. Listed Grade II.",
+            "kind": "record",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN134961"
+          },
+          {
+            "text": "It reopened in February 2023 as a home for creative and digital businesses.",
+            "kind": "record",
+            "source": "https://www.westnorthants.gov.uk/news/vulcan-works-opens-northampton"
+          }
+        ]
+      },
+      "view": {
+        "bearing": -88,
+        "turn": [
+          -123,
+          -53
+        ],
+        "why": "Front-facing survey view; provisional placement from model notes. See map-check-30oct report for limitations."
+      }
+    },
+    {
+      "id": "miller-last-works",
+      "file": "models/miller-last-works-model-v1-web.glb",
+      "origin": [
+        -0.8958253,
+        52.25238815
+      ],
+      "axes": [
+        -0.903,
+        -0.43,
+        0.43,
+        -0.903
+      ],
+      "bounds": {
+        "x": [
+          -24.18,
+          32.05
+        ],
+        "z": [
+          -11.1,
+          0.48
+        ],
+        "height": 17.25
+      },
+      "place": "miller-last-works-bunting-road",
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Reference: <a href=\"https://historicengland.org.uk/listing/the-list/list-entry/1391020\" target=\"_blank\" rel=\"noopener\">Historic England listing 1391020</a>. Street View was consulted, not copied; dimensions, tower and rear are inferred.",
+      "pin": {
+        "name": "Miller Last Works",
+        "short": "Miller Last Works",
+        "kind": "last works",
+        "address": "Arthur Street and Bunting Road, Northampton",
+        "precision": "building",
+        "facts": [
+          {
+            "text": "Built in 1896 by Oliver Ammi Miller of Brockton, Massachusetts, to make lasts: the foot-shaped blocks a shoe is made on. In 1902 he sold most of the firm to British United Shoe Machinery.",
+            "kind": "record",
+            "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+          },
+          {
+            "text": "Extended in 1903 and 1923. A water tower of 1903 fed the sprinklers. Lasts were made here until the late 1960s.",
+            "kind": "record",
+            "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+          },
+          {
+            "text": "It is the only last works in the county that survives almost complete. Listed Grade II in 2004.",
+            "kind": "record",
+            "source": "https://britishlistedbuildings.co.uk/101391020-miller-last-works-northampton"
+          }
+        ]
+      },
+      "view": {
+        "bearing": 155,
+        "turn": [
+          120,
+          190
+        ],
+        "why": "Front-facing survey view; provisional placement from model notes. See map-check-30oct report for limitations."
+      }
+    },
+    {
+      "id": "express-boot",
+      "file": "models/express-boot-model-v4-web.glb",
+      "origin": [
+        -0.8953271,
+        52.2526052
+      ],
+      "axes": [
+        0.486,
+        -0.874,
+        0.874,
+        0.486
+      ],
+      "bounds": {
+        "x": [
+          -32.99,
+          27.12
+        ],
+        "z": [
+          -57.89,
+          -1.1
+        ],
+        "height": 16.1
+      },
+      "place": "express-boot-factory-bunting-road",
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Reference: <a href=\"https://her.northamptonshire.gov.uk/Monument/MNN136808\" target=\"_blank\" rel=\"noopener\">Northamptonshire HER MNN136808</a>. Steve Hodges' Google Street View and Earth views, 31 October 2026 (looked at, not copied). Works outline from OpenStreetMap. Roofs, the back ranges and the courtyards are estimated.",
+      "pin": {
+        "name": "Express Boot Factory (George Webb & Sons, Mentone Works)",
+        "short": "Express Boot Factory",
+        "kind": "shoe factory",
+        "address": "Bunting Road, Kingsthorpe Hollow, Northampton",
+        "precision": "approximate",
+        "precision_note": "Approximate pin, worked out from the county's grid reference.",
+        "facts": [
+          {
+            "text": "Built in 1896-97 to designs by Mosley & Anderson. From 1927 George Webb & Sons made men's shoes here as Mentone Works. It closed in 1982.",
+            "kind": "record",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN136808"
+          },
+          {
+            "text": "The front has Dutch gables, Anderson's rose patterns and a stone crest on the middle gable. Behind the kept front it is now apartments.",
+            "kind": "record",
+            "source": "https://her.northamptonshire.gov.uk/Monument/MNN136808"
+          },
+          {
+            "text": "The front was added to the local list in 2024.",
+            "kind": "record",
+            "source": "https://her.northamptonshire.gov.uk/Designation/DNN20982"
+          }
+        ]
+      },
+      "view": {
+        "bearing": 61,
+        "turn": [
+          40,
+          110
+        ],
+        "why": "31 Oct: moved to the east side of Bunting Road, facing Arthur Street (county HER grid ref SP 75527 62194 and its 'range fronting Bunting Road on the west'; Street View from the Arthur Street junction looks north-east at it). Front line 6 m from the road centre, middle of the front opposite the junction: estimated, not surveyed. Was on the west side facing away, and mirrored. Turn 40 to 110 (not 26 to 96) so Miller's tower does not cover the front mid-turn on a phone.",
+        "parts": [
+          {
+            "swing": 24
+          },
+          {
+            "at": 5.7,
+            "x": 0,
+            "z": -1.4,
+            "face": [
+              0,
+              1
+            ],
+            "w": 48,
+            "closer": 0.9,
+            "pitch": 80,
+            "low": 0.5,
+            "swing": 6,
+            "move": 1800
+          },
+          {
+            "at": 9.4,
+            "swing": 20,
+            "move": 2200
+          }
+        ],
+        "parts_why": "Tour, 31 Oct (Steve): in close on the gables and crest as Eleanor says 'Look at the Dutch gables' (5.7 s), back out at 'George Webb' (9.4 s). 1 Nov (v3, whole works): the close part aims at the front (x 0, z -1.4), since the centre is now in the courtyards; x 0, not the front's middle (-8.7), keeps the terrace across Bunting Road out of the shot."
+      }
+    },
+    {
+      "id": "globe-leather-works",
+      "file": "models/globe-leather-works-model-v4-web.glb",
+      "origin": [
+        -0.8901034,
+        52.2413503
+      ],
+      "axes": [
+        -0.981,
+        -0.194,
+        0.194,
+        -0.981
+      ],
+      "bounds": {
+        "x": [
+          -17.48,
+          17.48
+        ],
+        "z": [
+          -18.8,
+          0.95
+        ],
+        "height": 17.35
+      },
+      "place": "globe-leather-works-dunster-street",
+      "label": "Artist's impression: modelled from photos",
+      "credit": "Photo reference: <a href=\"https://www.geograph.org.uk/photo/8417663\" target=\"_blank\" rel=\"noopener\">Chris Allen, 2026, CC BY-SA 2.0</a>. Steve Hodges' Google Street View and Google Earth views, 31 October 2026 (looked at, not copied). Depth, roofs and back are estimated.",
+      "pin": {
+        "name": "Former Globe Leather Works",
+        "short": "Globe Leather Works",
+        "kind": "leather works",
+        "address": "4-6 Dunster Street, Northampton",
+        "precision": "building",
+        "facts": [
+          {
+            "text": "Built in the late 1880s. Until the 1950s James Collier & Co. made leather here, dressing hides with oils and finishing fancy leathers.",
+            "kind": "record",
+            "source": "https://britishlistedbuildings.co.uk/101390678-former-globe-leather-works-northampton"
+          },
+          {
+            "text": "Its gables are in the London 'Pont Street Dutch' style. Hides were dried on the upper floors. Listed Grade II in 2003.",
+            "kind": "record",
+            "source": "https://britishlistedbuildings.co.uk/101390678-former-globe-leather-works-northampton"
+          }
+        ]
+      },
+      "view": {
+        "bearing": 170,
+        "turn": [
+          135,
+          205
+        ],
+        "why": "31 Oct: front on the Dunster Street building line (same line as Hawkins), turned so the carriage entrance is at the west end ('far right' in the listing), west end against Hawkins' Dunster range, which the Goad insurance plan of April 1899 (sheet 13) shows ending about 15 m from the Overstone Road corner. Goad shows Globe's front as about 29-33 m; the model's is 35 m, so its east end may run 2-6 m long. Estimated, not surveyed."
+      },
+      "origin_fix_31oct": "Moved 7.1 m east and 5.0 m south (Claude, 31 Oct evening). The Goad plan of April 1899 (sheet 13) and the OSM outline both put the Dunster Street frontage about 5-6 m south of the Hawkins tip at the Overstone Road corner, and Hawkins' Dunster Street range is 14.8 m long after its 8.9 m gable end. The old origin stood Globe's front in the street. Now Globe's west end meets the end of Hawkins' Dunster range.",
+      "v3_1nov": "v3 (Claude, 1 Nov): rebuilt with real window openings and brick joints from Steve's Street View 30-31 and Google Earth 27-29. East to west: lower east bay, plain gable, banded centre gable with pinnacles, gable over the columned doorcase, carriage arch with balcony against Hawkins. Depth (18.5 m), roofs behind and the back are estimated."
+    }
+  ],
+  "landmarks_note": "Landmarks to help people find their way: they stand all the time, are not part of the shoe-trade story, and do not rise. Same 'axes' and 'bounds' rules as the models. Models: out/reconstruction/landmarks/ (Codex, 29 Oct), meshopt-compressed.",
+  "landmarks": [
+    {
+      "id": "guildhall",
+      "file": "models/guildhall-model-v1-web.glb",
+      "origin": [
+        -0.8947967,
+        52.23713655
+      ],
+      "axes": [
+        0.9977711,
+        0.06672961,
+        -0.06672961,
+        0.9977711
+      ],
+      "bounds": {
+        "x": [
+          -22.85,
+          22.85
+        ],
+        "z": [
+          -20.0,
+          1.65
+        ],
+        "height": 37.1
+      },
+      "name": "The Guildhall",
+      "address": "St Giles' Square",
+      "text": "Northampton's town hall, built in 1864 and made bigger in 1892.",
+      "credit": "Photo references: <a href=\"https://commons.wikimedia.org/wiki/File:Northampton_Guildhall_-_geograph.org.uk_-_5363976.jpg\" target=\"_blank\" rel=\"noopener\">Malcolm Neal, 2015, CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Northampton_037_The_Guildhall_(50022454417).jpg\" target=\"_blank\" rel=\"noopener\">Peter O'Connor, 2018, CC BY-SA 2.0</a>. Size, roof and tower height are estimated."
+    },
+    {
+      "id": "all-saints",
+      "file": "models/all-saints-model-v1-web.glb",
+      "origin": [
+        -0.8968227,
+        52.2370176
+      ],
+      "axes": [
+        0.18921044,
+        -0.98193656,
+        0.98193656,
+        0.18921044
+      ],
+      "bounds": {
+        "x": [
+          -12.2,
+          12.2
+        ],
+        "z": [
+          -39.1,
+          1.3
+        ],
+        "height": 35.25
+      },
+      "name": "All Saints' Church",
+      "address": "George Row and the Drapery",
+      "text": "The church in the middle of town, rebuilt after the great fire of 1675. The front with its columns was finished in 1701.",
+      "credit": "Photo reference: <a href=\"https://commons.wikimedia.org/wiki/File:All_Saints_Northampton_front.jpg\" target=\"_blank\" rel=\"noopener\">Stevekraken, 2015, CC BY-SA 4.0</a>. Date of the front: <a href=\"https://historicengland.org.uk/listing/the-list/list-entry/1372129\" target=\"_blank\" rel=\"noopener\">Historic England</a>. Heights and the back of the church are estimated."
+    },
+    {
+      "id": "lift-tower",
+      "file": "models/lift-tower-model-v1-web.glb",
+      "origin": [
+        -0.921958,
+        52.2384521
+      ],
+      "axes": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "bounds": {
+        "x": [
+          -7.2,
+          7.2
+        ],
+        "z": [
+          -14.4,
+          0.0
+        ],
+        "height": 127.45
+      },
+      "view": {
+        "size": 320,
+        "pitch": 45,
+        "bearing": 0
+      },
+      "name": "The Lift Tower",
+      "address": "Tower Square, off Weedon Road",
+      "text": "The National Lift Tower, built in 1982 by Express Lifts to test lifts. At about 127 metres tall, you can see it from most of the town.",
+      "credit": "Photo reference: <a href=\"https://commons.wikimedia.org/wiki/File:Northampton_190_National_Lift_Tower_(50653187923).jpg\" target=\"_blank\" rel=\"noopener\">Peter O'Connor, 2018, CC BY-SA 2.0</a>. Height from OpenStreetMap; the taper and top are estimated."
+    },
+    {
+      "id": "station",
+      "file": "models/railway-station-model-v1-web.glb",
+      "origin": [
+        -0.9062501,
+        52.23689425
+      ],
+      "axes": [
+        0.99997791,
+        -0.00664708,
+        0.00664708,
+        0.99997791
+      ],
+      "bounds": {
+        "x": [
+          -24.965,
+          25.065
+        ],
+        "z": [
+          -35.5,
+          3.2
+        ],
+        "height": 16.715
+      },
+      "name": "Northampton station",
+      "address": "Black Lion Hill",
+      "text": "The railway station. This building opened in 2015.",
+      "credit": "Photo reference: <a href=\"https://commons.wikimedia.org/wiki/File:New_Northampton_station_2015.jpg\" target=\"_blank\" rel=\"noopener\">Cj1340, 2015, CC0</a>. The platforms are left out; depth and roof are estimated."
+    }
+  ]
+}
